@@ -119,6 +119,7 @@ public class ReplayAnticheatTask extends RunnableCronTask {
             default -> ReplayAnalyzer.analyze(osr, osu, nmiss, mods);
         };
         Map<String, Object> checks = AnticheatChecks.run(osr, osu, mods, analysis, mode, game);
+        if (mode == 0) checks.put("similar", similar(mysql, id, (String) s.get("md5"), osu, osr.getFrames(), mods, 15));
         List<Map<String, Object>> reasons = AnticheatChecks.suspiciousReasons(checks);
         if (reasons.isEmpty()) return;
         String what = AnticheatChecks.reasonsText(reasons);
@@ -149,6 +150,56 @@ public class ReplayAnticheatTask extends RunnableCronTask {
         discord.put("name", s.get("name"));
         discord.put("what", "suspicious replay, score " + id + ": " + what);
         App.jedisPool.publish("ex:security", GSON.toJson(discord));
+    }
+
+    /**
+     * Compares an osu! replay with up to {@code limit} other replays on the same map (the best
+     * scores first, Relax and Autopilot included). Returns {"list": [...closest first], "verdict",
+     * and for the closest one "other", "player", "median"}; verdict "suspicious" when one looks
+     * copied, "few" when there was nothing to compare with.
+     */
+    public static Map<String, Object> similar(MySQL mysql, long scoreId, String md5,
+                                              dev.osunolimits.modules.osr.OsuFileParser.OsuData osu,
+                                              List<dev.osunolimits.modules.osr.OsrParser.ReplayFrame> frames,
+                                              int mods, int limit) throws Exception {
+        String replays = dev.osunolimits.utils.BanchoData.replays();
+        ResultSet rs = mysql.Query("SELECT s.id, s.mods, u.name FROM scores s JOIN users u ON u.id = s.userid "
+                + "WHERE s.map_md5 = ? AND s.id <> ? AND s.mode IN (0, 4, 8) ORDER BY s.score DESC LIMIT " + Math.max(1, Math.min(limit, 30)),
+                md5, String.valueOf(scoreId));
+        List<Map<String, Object>> list = new ArrayList<>();
+        while (rs != null && rs.next()) {
+            long other = rs.getLong("id");
+            File f = new File(replays + other + ".osr");
+            if (!f.exists()) continue;
+            try {
+                var b = OsrParser.parse(Files.readAllBytes(f.toPath()), true);
+                var r = dev.osunolimits.modules.osr.ReplaySimilarity.compare(osu, frames, mods, b.getFrames(), rs.getInt("mods"));
+                if (r == null) continue;
+                Map<String, Object> m = new LinkedHashMap<>();
+                m.put("id", other);
+                m.put("player", rs.getString("name"));
+                m.put("median", r.median());
+                m.put("close", r.closeShare());
+                m.put("copied", r.looksCopied());
+                list.add(m);
+            } catch (Exception ignored) {
+                // a broken replay of someone else is not this score's problem
+            }
+        }
+        list.sort((x, y) -> Double.compare((Double) x.get("median"), (Double) y.get("median")));
+        Map<String, Object> out = new LinkedHashMap<>();
+        out.put("list", list);
+        out.put("count", list.size());
+        if (list.isEmpty()) {
+            out.put("verdict", "few");
+        } else {
+            Map<String, Object> best = list.get(0);
+            out.put("other", best.get("id"));
+            out.put("player", best.get("player"));
+            out.put("median", best.get("median"));
+            out.put("verdict", Boolean.TRUE.equals(best.get("copied")) ? "suspicious" : "ok");
+        }
+        return out;
     }
 
     /** Relax scores are modes 4-6 and Autopilot 8 in bancho.py; the replay is the same as in the normal mode. */

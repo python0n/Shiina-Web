@@ -385,7 +385,8 @@ public final class AnticheatChecks {
             "holds", "key holds: deviation {sd} ms, {peak}% in the 3 most common lengths",
             "snaps", "{count} snaps",
             "counts", "{off} objects judged differently by the game",
-            "reaction", "cursor moved before the note appeared {early} of {count} times");
+            "reaction", "cursor moved before the note appeared {early} of {count} times",
+            "similar", "cursor almost the same as in score {other} of {player} ({median} px apart)");
 
     private static final Map<String, String[]> REASON_PARAMS = Map.of(
             "timewarp", new String[]{"ratio"},
@@ -393,7 +394,8 @@ public final class AnticheatChecks {
             "holds", new String[]{"sd", "peak"},
             "snaps", new String[]{"count"},
             "counts", new String[]{"off"},
-            "reaction", new String[]{"early", "count"});
+            "reaction", new String[]{"early", "count"},
+            "similar", new String[]{"other", "player", "median"});
 
     /**
      * The checks that came out suspicious, each as {"key": name, param: value...}; empty when none did.

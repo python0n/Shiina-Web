@@ -237,6 +237,7 @@ public class Analyzer extends Shiina {
         boolean replayJson = "1".equals(req.queryParams("replay"));
 
         int mapId = rs.getInt("map_id");
+        String mapMd5 = rs.getString("map_md5");
         float diff = rs.getFloat("diff");
         Map<String, Object> score = new HashMap<>();
         score.put("id", scoreId);
@@ -340,7 +341,12 @@ public class Analyzer extends Shiina {
             // anticheat hints, only for the staff
             if (staff) {
                 try {
-                    shiina.data.put("anticheatJson", JSON.toJson(AnticheatChecks.run(osr, osu, mods, analysis, mode, gameCounts)));
+                    Map<String, Object> checks = AnticheatChecks.run(osr, osu, mods, analysis, mode, gameCounts);
+                    if (mode == 0) {
+                        checks.put("similar", dev.osunolimits.modules.cron.ReplayAnticheatTask.similar(shiina.mysql, scoreId,
+                                mapMd5, osu, osr.getFrames(), mods, 10));
+                    }
+                    shiina.data.put("anticheatJson", JSON.toJson(checks));
                 } catch (Exception e) {
                     log.error("Anticheat checks failed for {}: {}", scoreId, e.getMessage());
                 }
