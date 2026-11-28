@@ -165,9 +165,19 @@ public final class AnticheatChecks {
         int[] bins = new int[51];
         for (double x : v) bins[(int) Math.min(50, x / 5)]++;
         h.put("hist", bins);
+        // share of the presses under 250 ms that fall into the 3 most common 5 ms lengths: a person
+        // spreads them over a wide hill (14-48% on clean replays here), a tapping script or a made
+        // replay puts them into a few fixed lengths (67-89% on the timewarp replays we tested)
+        int shortOnes = 0;
+        for (int i = 0; i < 50; i++) shortOnes += bins[i];
+        int[] top = Arrays.copyOf(bins, 50);
+        Arrays.sort(top);
+        double peak = shortOnes > 0 ? (top[49] + top[48] + top[47]) * 100.0 / shortOnes : 0;
+        h.put("peak", round1(peak));
         String verdict;
         if (v.length < 100) verdict = "few";
         else if (sd < 4 || mean < 12) verdict = "suspicious";
+        else if (mode != 3 && shortOnes >= 100 && peak >= 60) verdict = "suspicious";
         else verdict = "ok";
         h.put("verdict", verdict);
         return h;
