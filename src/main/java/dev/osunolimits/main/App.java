@@ -222,6 +222,8 @@ shiinaDocs.initializeDocs();
         ShiinaAchievementsSorter.initialize();
 
         cron.registerTimedTask(120, new MultiDetectionTask());
+        // anticheat checks of new replays, reports go to /ap/anticheat
+        cron.registerTimedTask(1, new dev.osunolimits.modules.cron.ReplayAnticheatTask());
         cron.registerTimedTask(30, new DatabaseCleanUpTask());
         cron.registerTimedTask(30, new CountryLeaderboardTask());
         cron.registerTimedTask(30, new DonatorCleanUpTask());

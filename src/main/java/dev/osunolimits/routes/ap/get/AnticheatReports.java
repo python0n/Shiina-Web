@@ -89,7 +89,7 @@ public class AnticheatReports extends Shiina {
         String state = req.queryParamOrDefault("state", "open");
         if (!state.equals("open") && !state.equals("reviewed") && !state.equals("all")) state = "open";
         String source = req.queryParamOrDefault("source", "");
-        if (!source.matches("lastfm|score|token")) source = "";
+        if (!source.matches("lastfm|score|token|replay")) source = "";
         String userParam = req.queryParamOrDefault("user", "");
         int userId = userParam.matches("\\d{1,9}") ? Integer.parseInt(userParam) : 0;
         int page = 0;

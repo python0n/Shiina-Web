@@ -1285,7 +1285,8 @@ if (!window.shiinaNotifInit) (function () {
         password_changed: 'fa-key text-warning',
         ban_evasion: 'fa-user-secret text-danger',
         ac_token: 'fa-shield-halved text-danger',
-        lastfm_flags: 'fa-triangle-exclamation text-warning'
+        lastfm_flags: 'fa-triangle-exclamation text-warning',
+        replay_ac: 'fa-magnifying-glass-chart text-warning'
     };
     function when(sec) {
         var d = new Date(sec * 1000), now = new Date();

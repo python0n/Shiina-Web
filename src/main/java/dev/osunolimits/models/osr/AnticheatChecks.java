@@ -378,6 +378,30 @@ public final class AnticheatChecks {
         return out;
     }
 
+    /**
+     * Short English list of the checks that came out suspicious ("timewarp 67%; UR 14.2; ..."),
+     * empty when nothing did. Used for the automatic reports in ac_reports.
+     */
+    @SuppressWarnings("unchecked")
+    public static String suspiciousSummary(Map<String, Object> checks) {
+        List<String> parts = new ArrayList<>();
+        for (Map.Entry<String, Object> e : checks.entrySet()) {
+            if (!(e.getValue() instanceof Map)) continue;
+            Map<String, Object> c = (Map<String, Object>) e.getValue();
+            if (!"suspicious".equals(c.get("verdict"))) continue;
+            switch (e.getKey()) {
+                case "timewarp" -> parts.add("timewarp " + c.get("ratio") + "% of the normal frame spacing");
+                case "ur" -> parts.add("unstable rate " + c.get("value"));
+                case "holds" -> parts.add("key holds: deviation " + c.get("sd") + " ms, " + c.get("peak") + "% in the 3 most common lengths");
+                case "snaps" -> parts.add(c.get("count") + " snaps");
+                case "counts" -> parts.add(c.get("off") + " objects judged differently by the game");
+                case "reaction" -> parts.add("cursor moved before the note appeared " + c.get("early") + " of " + c.get("count") + " times");
+                default -> parts.add(e.getKey());
+            }
+        }
+        return String.join("; ", parts);
+    }
+
     private static double round1(double v) {
         return Math.round(v * 10.0) / 10.0;
     }

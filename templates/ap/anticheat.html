@@ -5,7 +5,7 @@
     <div class="col">
       <h5 class="mb-0"><i class="fa-solid fa-shield-halved"></i> Anticheat reports
         <span class="badge bg-secondary ms-1" title="Not reviewed yet">${openCount}</span></h5>
-      <small class="text-muted">Flags the game client sends and unusual score tokens. Only hints: nobody is restricted automatically. Check the replay before deciding.</small>
+      <small class="text-muted">Flags the game client sends, unusual score tokens and replays where an anticheat check of the analyzer came out suspicious (checked automatically about a minute after the score). Only hints: nobody is restricted automatically. Check the replay before deciding.</small>
     </div>
     <div class="col-auto d-flex flex-wrap gap-1">
       <#assign q = (source?has_content)?then("&source=" + source, "") + (userFilter?has_content)?then("&user=" + userFilter, "")>
@@ -18,6 +18,7 @@
       <a href="/ap/anticheat?state=${state}&source=score${uq}" class="btn btn-sm <#if source == 'score'>btn-dark<#else>btn-outline-secondary</#if>">Score flags</a>
       <a href="/ap/anticheat?state=${state}&source=lastfm${uq}" class="btn btn-sm <#if source == 'lastfm'>btn-dark<#else>btn-outline-secondary</#if>">lastfm.php</a>
       <a href="/ap/anticheat?state=${state}&source=token${uq}" class="btn btn-sm <#if source == 'token'>btn-dark<#else>btn-outline-secondary</#if>">Score token</a>
+      <a href="/ap/anticheat?state=${state}&source=replay${uq}" class="btn btn-sm <#if source == 'replay'>btn-dark<#else>btn-outline-secondary</#if>">Replay checks</a>
     </div>
   </div>
 </div>
@@ -52,7 +53,7 @@
             <a href="/u/${r.userId?c}" target="_blank">${r.username}</a>
             <a href="/ap/anticheat?state=all&user=${r.userId?c}" class="text-muted ms-1" title="All reports of this player"><i class="fa-solid fa-filter"></i></a>
           </td>
-          <td><span class="badge <#if r.source == 'score'>bg-warning text-dark<#elseif r.source == 'lastfm'>bg-danger<#else>bg-secondary</#if>">${r.source}</span></td>
+          <td><span class="badge <#if r.source == 'score'>bg-warning text-dark<#elseif r.source == 'lastfm'>bg-danger<#elseif r.source == 'replay'>bg-info text-dark<#else>bg-secondary</#if>">${r.source}</span></td>
           <td style="max-width: 520px;">
             <#list r.flagNames as f><span class="badge bg-dark border me-1 font-monospace">${f}</span></#list>
             <div><small>${r.detail}</small></div>
