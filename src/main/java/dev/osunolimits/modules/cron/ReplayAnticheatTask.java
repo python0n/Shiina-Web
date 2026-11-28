@@ -119,8 +119,9 @@ public class ReplayAnticheatTask extends RunnableCronTask {
             default -> ReplayAnalyzer.analyze(osr, osu, nmiss, mods);
         };
         Map<String, Object> checks = AnticheatChecks.run(osr, osu, mods, analysis, mode, game);
-        String what = AnticheatChecks.suspiciousSummary(checks);
-        if (what.isEmpty()) return;
+        List<Map<String, Object>> reasons = AnticheatChecks.suspiciousReasons(checks);
+        if (reasons.isEmpty()) return;
+        String what = AnticheatChecks.reasonsText(reasons);
 
         int userId = (Integer) s.get("userid");
         mysql.Exec("INSERT INTO ac_reports (user_id, source, flags, score_id, map_md5, detail) VALUES (?, 'replay', NULL, ?, ?, ?)",
@@ -133,6 +134,8 @@ public class ReplayAnticheatTask extends RunnableCronTask {
         data.put("user", s.get("name"));
         data.put("map", s.get("map"));
         data.put("what", what);
+        // the site builds the list of reasons in the reader's language from these (notif.ac.*)
+        data.put("reasons", reasons);
         int staffBits = dev.osunolimits.utils.osu.PermissionHelper.Privileges.ADMINISTRATOR.getValue()
                 | dev.osunolimits.utils.osu.PermissionHelper.Privileges.DEVELOPER.getValue();
         ResultSet staff = mysql.Query("SELECT id FROM users WHERE (priv & ?) <> 0", String.valueOf(staffBits));

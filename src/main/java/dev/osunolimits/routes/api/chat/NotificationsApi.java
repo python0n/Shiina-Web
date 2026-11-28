@@ -59,8 +59,11 @@ public final class NotificationsApi {
 
     static String text(Map<String, String> t, String type, JsonObject data) {
         String template = t.getOrDefault("notif." + type, type);
+        String reasons = reasonsText(t, data);
         for (Map.Entry<String, JsonElement> e : data.entrySet()) {
+            if ("reasons".equals(e.getKey())) continue;
             String value = e.getValue().isJsonPrimitive() ? e.getValue().getAsString() : e.getValue().toString();
+            if ("what".equals(e.getKey()) && reasons != null) value = reasons;
             if ("status".equals(e.getKey())) {
                 value = t.getOrDefault("notif.status." + value, value);
             }
@@ -70,6 +73,27 @@ public final class NotificationsApi {
             template = template.replace("{" + e.getKey() + "}", value);
         }
         return template.replaceAll("\\{[a-z_]+\\}", "").trim();
+    }
+
+    /**
+     * Anticheat reasons ([{"key": "timewarp", "ratio": "66.5"}, ...]) in the reader's language
+     * (notif.ac.&lt;key&gt;), joined with "; "; null when the notification has none.
+     */
+    static String reasonsText(Map<String, String> t, JsonObject data) {
+        if (!data.has("reasons") || !data.get("reasons").isJsonArray()) return null;
+        List<String> parts = new ArrayList<>();
+        for (JsonElement el : data.getAsJsonArray("reasons")) {
+            if (!el.isJsonObject()) continue;
+            JsonObject r = el.getAsJsonObject();
+            String key = r.has("key") ? r.get("key").getAsString() : "";
+            String text = t.get("notif.ac." + key);
+            if (text == null) return null; // unknown reason: keep the English text
+            for (Map.Entry<String, JsonElement> p : r.entrySet()) {
+                if (p.getValue().isJsonPrimitive()) text = text.replace("{" + p.getKey() + "}", p.getValue().getAsString());
+            }
+            parts.add(text);
+        }
+        return parts.isEmpty() ? null : String.join("; ", parts);
     }
 
     /** GET /api/v1/notifications - the newest 30 notifications and the unread count. */

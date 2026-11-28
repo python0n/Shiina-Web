@@ -378,28 +378,56 @@ public final class AnticheatChecks {
         return out;
     }
 
+    /** English wording of each reason, for the report list and Discord (the site translates the keys). */
+    private static final Map<String, String> REASON_TEXT = Map.of(
+            "timewarp", "timewarp {ratio}% of the normal frame spacing",
+            "ur", "unstable rate {value}",
+            "holds", "key holds: deviation {sd} ms, {peak}% in the 3 most common lengths",
+            "snaps", "{count} snaps",
+            "counts", "{off} objects judged differently by the game",
+            "reaction", "cursor moved before the note appeared {early} of {count} times");
+
+    private static final Map<String, String[]> REASON_PARAMS = Map.of(
+            "timewarp", new String[]{"ratio"},
+            "ur", new String[]{"value"},
+            "holds", new String[]{"sd", "peak"},
+            "snaps", new String[]{"count"},
+            "counts", new String[]{"off"},
+            "reaction", new String[]{"early", "count"});
+
     /**
-     * Short English list of the checks that came out suspicious ("timewarp 67%; UR 14.2; ..."),
-     * empty when nothing did. Used for the automatic reports in ac_reports.
+     * The checks that came out suspicious, each as {"key": name, param: value...}; empty when none did.
+     * Used for the automatic reports (the notification text is built from it in the reader's language).
      */
     @SuppressWarnings("unchecked")
-    public static String suspiciousSummary(Map<String, Object> checks) {
-        List<String> parts = new ArrayList<>();
+    public static List<Map<String, Object>> suspiciousReasons(Map<String, Object> checks) {
+        List<Map<String, Object>> out = new ArrayList<>();
         for (Map.Entry<String, Object> e : checks.entrySet()) {
             if (!(e.getValue() instanceof Map)) continue;
             Map<String, Object> c = (Map<String, Object>) e.getValue();
             if (!"suspicious".equals(c.get("verdict"))) continue;
-            switch (e.getKey()) {
-                case "timewarp" -> parts.add("timewarp " + c.get("ratio") + "% of the normal frame spacing");
-                case "ur" -> parts.add("unstable rate " + c.get("value"));
-                case "holds" -> parts.add("key holds: deviation " + c.get("sd") + " ms, " + c.get("peak") + "% in the 3 most common lengths");
-                case "snaps" -> parts.add(c.get("count") + " snaps");
-                case "counts" -> parts.add(c.get("off") + " objects judged differently by the game");
-                case "reaction" -> parts.add("cursor moved before the note appeared " + c.get("early") + " of " + c.get("count") + " times");
-                default -> parts.add(e.getKey());
-            }
+            Map<String, Object> r = new LinkedHashMap<>();
+            r.put("key", e.getKey());
+            for (String p : REASON_PARAMS.getOrDefault(e.getKey(), new String[0])) r.put(p, String.valueOf(c.get(p)));
+            out.add(r);
+        }
+        return out;
+    }
+
+    /** The reasons in English, joined with "; " (empty when there are none). */
+    public static String reasonsText(List<Map<String, Object>> reasons) {
+        List<String> parts = new ArrayList<>();
+        for (Map<String, Object> r : reasons) {
+            String text = REASON_TEXT.getOrDefault(String.valueOf(r.get("key")), String.valueOf(r.get("key")));
+            for (Map.Entry<String, Object> e : r.entrySet()) text = text.replace("{" + e.getKey() + "}", String.valueOf(e.getValue()));
+            parts.add(text);
         }
         return String.join("; ", parts);
+    }
+
+    /** Short English list of the checks that came out suspicious, empty when nothing did. */
+    public static String suspiciousSummary(Map<String, Object> checks) {
+        return reasonsText(suspiciousReasons(checks));
     }
 
     private static double round1(double v) {
