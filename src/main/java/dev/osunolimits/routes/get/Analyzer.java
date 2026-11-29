@@ -238,6 +238,10 @@ public class Analyzer extends Shiina {
 
         int mapId = rs.getInt("map_id");
         String mapMd5 = rs.getString("map_md5");
+        int ownerId = rs.getInt("userid");
+        int rawMode = rs.getInt("mode");
+        float scoreAcc = rs.getFloat("acc");
+        String scoreGrade = rs.getString("grade");
         float diff = rs.getFloat("diff");
         Map<String, Object> score = new HashMap<>();
         score.put("id", scoreId);
@@ -331,10 +335,11 @@ public class Analyzer extends Shiina {
                 return ReplayPlayerData.json(mode, osr, osu, mods, analysis);
             }
 
-            List<Map<String, Object>> recommendedMaps = mode == 0
-                ? getRecommendedMaps(shiina, analysis, mapId, diff)
-                : getRecommendedMapsSameMode(shiina, mode, mapId, diff);
+            Map<String, Object> recInfo = new HashMap<>();
+            List<Map<String, Object>> recommendedMaps = getRecommendedMaps(shiina, analysis, mapId, diff, mode, rawMode,
+                    mods, ownerId, scoreAcc, scoreGrade, recInfo);
             analysis.setRecommendedMaps(recommendedMaps);
+            shiina.data.put("recInfo", recInfo);
 
             shiina.data.put("analysis", analysis);
             shiina.data.put("noteResultsJson", buildNoteResultsJson(analysis));
@@ -368,92 +373,113 @@ public class Analyzer extends Shiina {
         return renderTemplate("analyzer/view.html", shiina, res, req);
     }
 
-    private List<Map<String, Object>> getRecommendedMaps(ShiinaRequest shiina, AnalysisResult analysis, int currentMapId, float currentDiff) {
-        float minDiff = Math.max(0, currentDiff - 0.7f);
-        float maxDiff = currentDiff + 0.7f;
+    /** Star rating multiplier of the mods that change difficulty, roughly as the game's own numbers go. */
+    static float modStarFactor(int mods, int mode) {
+        float f = 1f;
+        if ((mods & (64 | 512)) != 0) f *= 1.4f;          // DT / NC
+        else if ((mods & 256) != 0) f *= 0.75f;           // HT
+        if (mode == 0 || mode == 2) {
+            if ((mods & 16) != 0) f *= 1.1f;              // HR
+            if ((mods & 2) != 0) f *= 0.8f;               // EZ
+        }
+        return f;
+    }
+
+    /** The mods that change difficulty, for the label next to the stars ("DT", "HDHR" is shown as "HR"). */
+    static String difficultyMods(int mods, int mode) {
+        StringBuilder sb = new StringBuilder();
+        if ((mods & 2) != 0 && (mode == 0 || mode == 2)) sb.append("EZ");
+        if ((mods & 16) != 0 && (mode == 0 || mode == 2)) sb.append("HR");
+        if ((mods & 512) != 0) sb.append("NC");
+        else if ((mods & 64) != 0) sb.append("DT");
+        else if ((mods & 256) != 0) sb.append("HT");
+        return sb.toString();
+    }
+
+    /**
+     * Maps to play next: ranked or loved maps of the same mode that the player of this score has not
+     * played, around their level. The level is the stars of this score (with its mods), moved towards
+     * the median of their 20 best scores when this map was far below it, a bit up when this play went
+     * well and down when it did not or when timing or aim was the problem. Maps are picked for the
+     * same difficulty mods, so a DT score gets maps that fit with DT. In osu! weak streams or jumps
+     * narrow the pick to maps of that kind. recInfo gets what the page shows above the list.
+     */
+    private List<Map<String, Object>> getRecommendedMaps(ShiinaRequest shiina, AnalysisResult analysis, int currentMapId,
+                                                         float currentDiff, int mode, int rawMode, int mods, int ownerId,
+                                                         float acc, String grade, Map<String, Object> recInfo) {
+        List<Map<String, Object>> result = new ArrayList<>();
         try {
-            // pobierz skillset aktualnej mapy
-            ResultSet cur = shiina.mysql.Query(
-                "SELECT bpm, ar, max_combo, total_length FROM maps WHERE id = ? AND mode = 0 LIMIT 1", currentMapId);
-            float curBpm = 0; float curAr = 0; float curNps = 0;
-            if (cur != null && cur.next()) {
-                curBpm = cur.getFloat("bpm");
-                curAr = cur.getFloat("ar");
-                int mc = cur.getInt("max_combo");
-                int tl = cur.getInt("total_length");
-                curNps = tl > 0 ? (float) mc / tl : 0;
+            float factor = modStarFactor(mods, mode);
+            String dmods = difficultyMods(mods, mode);
+            float thisStars = currentDiff * factor;
+            float center = thisStars;
+
+            // the player's usual level: median stars (with mods) of their 20 best scores in this mode
+            List<Float> best = new ArrayList<>();
+            ResultSet top = shiina.mysql.Query(
+                "SELECT m.diff, s.mods FROM scores s JOIN maps m ON m.md5 = s.map_md5 "
+                + "WHERE s.userid = ? AND s.mode = ? AND s.status = 2 ORDER BY s.pp DESC, s.score DESC LIMIT 20",
+                String.valueOf(ownerId), String.valueOf(rawMode));
+            while (top != null && top.next()) best.add(top.getFloat("diff") * modStarFactor(top.getInt("mods"), mode));
+            if (best.size() >= 5) {
+                java.util.Collections.sort(best);
+                float level = best.get(best.size() / 2);
+                if (thisStars < level - 1.0f) center = level - 0.2f; // an easy map played for fun says little
             }
 
-            // klasyfikuj aktualną mapę
-            String curSkillset = classifySkillset(curNps, curAr);
-
-            // zdecyduj jaki skillset rekomendować
-            // domyślnie: ten sam skillset co aktualna mapa
-            // nadpisz tylko jeśli gracz ma SPECYFICZNE słabości skillsetowe
             List<String> wk = analysis.getWeaknesses();
-            String targetSkillset = curSkillset;
-            if (wk.contains("weak_streams")) targetSkillset = "stream";
-            else if (wk.contains("weak_jumps")) targetSkillset = "jump";
+            boolean failed = "F".equals(grade);
+            String focus = "level";
+            String target = null; // osu! only: "stream" or "jump"
+            if (mode == 0 && wk.contains("weak_streams")) { focus = "streams"; target = "stream"; }
+            else if (mode == 0 && wk.contains("weak_jumps")) { focus = "jumps"; target = "jump"; }
+            else if (wk.contains("unstable_timing") || wk.contains("poor_aim")) { focus = "acc"; center -= 0.4f; }
+            else if (!failed && acc >= 97f) { focus = "up"; center += 0.3f; }
+            else if (failed || acc < 90f) { focus = "down"; center -= 0.3f; }
+            center = Math.max(0.5f, center);
 
-            // zbuduj warunek SQL dla skillsetu
-            String skillsetCondition = buildSkillsetCondition(targetSkillset);
-
+            // the stars wanted with the mods of this score, turned back into stars without mods
+            float lo = (center - 0.4f) / factor, hi = (center + 0.4f) / factor;
+            String skill = target == null ? "1=1" : buildSkillsetCondition(target);
             String sql = String.format(java.util.Locale.US,
-                "SELECT m.id, m.title, m.artist, m.version, m.diff, m.set_id, m.bpm, m.ar, m.max_combo, m.total_length " +
-                "FROM maps m " +
-                "WHERE m.id != %d AND m.mode = 0 " +
-                "AND m.diff BETWEEN %.3f AND %.3f " +
-                "AND m.status IN (2,5) " +
-                "AND (%s) " +
-                "AND m.md5 NOT IN (SELECT map_md5 FROM scores WHERE userid = %d) " +
-                "ORDER BY RAND() LIMIT 5",
-                currentMapId, minDiff, maxDiff, skillsetCondition, shiina.user.id
-            );
-            ResultSet rs = shiina.mysql.Query(sql);
-            List<Map<String, Object>> result = new ArrayList<>();
-            while (rs != null && rs.next()) {
-                Map<String, Object> m = new HashMap<>();
-                m.put("id", rs.getInt("id"));
-                m.put("title", rs.getString("title"));
-                m.put("artist", rs.getString("artist"));
-                m.put("version", rs.getString("version"));
-                m.put("diff", String.format("%.2f", rs.getFloat("diff")));
-                m.put("set_id", rs.getInt("set_id"));
-                m.put("bpm", String.format("%.0f", rs.getFloat("bpm")));
-                float nps = rs.getInt("total_length") > 0 ? (float)rs.getInt("max_combo") / rs.getInt("total_length") : 0;
-                m.put("skillset", classifySkillset(nps, rs.getFloat("ar")));
-                result.add(m);
+                "SELECT m.id, m.title, m.artist, m.version, m.diff, m.set_id, m.bpm, m.ar, m.max_combo, m.total_length "
+                + "FROM maps m WHERE m.id != %d AND m.mode = %d AND m.diff BETWEEN %.3f AND %.3f AND m.status IN (2,5) "
+                + "AND (%s) AND m.md5 NOT IN (SELECT map_md5 FROM scores WHERE userid = %d) ORDER BY RAND() LIMIT 5",
+                currentMapId, mode, lo, hi, skill, ownerId);
+            readRecommendations(shiina.mysql.Query(sql), result, factor, mode);
+            if (result.isEmpty() && target != null) {
+                // nothing of that kind at this level: any map at the level
+                focus = "level";
+                sql = String.format(java.util.Locale.US,
+                    "SELECT m.id, m.title, m.artist, m.version, m.diff, m.set_id, m.bpm, m.ar, m.max_combo, m.total_length "
+                    + "FROM maps m WHERE m.id != %d AND m.mode = %d AND m.diff BETWEEN %.3f AND %.3f AND m.status IN (2,5) "
+                    + "AND m.md5 NOT IN (SELECT map_md5 FROM scores WHERE userid = %d) ORDER BY RAND() LIMIT 5",
+                    currentMapId, mode, lo, hi, ownerId);
+                readRecommendations(shiina.mysql.Query(sql), result, factor, mode);
             }
-            // fallback — jeśli brak wyników ze skillsetem, daj RAND po diff
-            if (result.isEmpty()) {
-                String sqlFallback = String.format(java.util.Locale.US,
-                    "SELECT m.id, m.title, m.artist, m.version, m.diff, m.set_id, m.bpm, m.ar, m.max_combo, m.total_length " +
-                    "FROM maps m WHERE m.id != %d AND m.mode = 0 " +
-                    "AND m.diff BETWEEN %.3f AND %.3f AND m.status IN (2,5) " +
-                    "AND m.md5 NOT IN (SELECT map_md5 FROM scores WHERE userid = %d) " +
-                    "ORDER BY RAND() LIMIT 5",
-                    currentMapId, minDiff, maxDiff, shiina.user.id
-                );
-                ResultSet rs2 = shiina.mysql.Query(sqlFallback);
-                while (rs2 != null && rs2.next()) {
-                    Map<String, Object> m = new HashMap<>();
-                    m.put("id", rs2.getInt("id"));
-                    m.put("title", rs2.getString("title"));
-                    m.put("artist", rs2.getString("artist"));
-                    m.put("version", rs2.getString("version"));
-                    m.put("diff", String.format("%.2f", rs2.getFloat("diff")));
-                    m.put("set_id", rs2.getInt("set_id"));
-                    m.put("bpm", String.format("%.0f", rs2.getFloat("bpm")));
-                    int tl2 = rs2.getInt("total_length");
-                    float nps2 = tl2 > 0 ? (float) rs2.getInt("max_combo") / tl2 : 0;
-                    m.put("skillset", classifySkillset(nps2, rs2.getFloat("ar")));
-                    result.add(m);
-                }
-            }
-            return result;
+            recInfo.put("stars", String.format(java.util.Locale.US, "%.1f", center));
+            recInfo.put("mods", dmods);
+            recInfo.put("focus", focus);
         } catch (Exception e) {
             log.warn("Failed to get recommended maps: {}", e.getMessage(), e);
-            return new ArrayList<>();
+        }
+        return result;
+    }
+
+    private void readRecommendations(ResultSet rs, List<Map<String, Object>> out, float factor, int mode) throws Exception {
+        while (rs != null && rs.next()) {
+            Map<String, Object> m = new HashMap<>();
+            m.put("id", rs.getInt("id"));
+            m.put("title", rs.getString("title"));
+            m.put("artist", rs.getString("artist"));
+            m.put("version", rs.getString("version"));
+            m.put("diff", String.format(java.util.Locale.US, "%.2f", rs.getFloat("diff") * factor));
+            m.put("set_id", rs.getInt("set_id"));
+            m.put("bpm", String.format(java.util.Locale.US, "%.0f", rs.getFloat("bpm")));
+            int tl = rs.getInt("total_length");
+            float nps = tl > 0 ? (float) rs.getInt("max_combo") / tl : 0;
+            m.put("skillset", mode == 0 ? classifySkillset(nps, rs.getFloat("ar")) : "");
+            out.add(m);
         }
     }
 
@@ -528,33 +554,4 @@ public class Analyzer extends Shiina {
         return JSON.toJson(out);
     }
 
-    private List<Map<String, Object>> getRecommendedMapsSameMode(ShiinaRequest shiina, int mode, int currentMapId, float currentDiff) {
-        List<Map<String, Object>> result = new ArrayList<>();
-        try {
-            String sql = String.format(java.util.Locale.US,
-                "SELECT m.id, m.title, m.artist, m.version, m.diff, m.set_id, m.bpm " +
-                "FROM maps m WHERE m.id != %d AND m.mode = %d " +
-                "AND m.diff BETWEEN %.3f AND %.3f AND m.status IN (2,5) " +
-                "AND m.md5 NOT IN (SELECT map_md5 FROM scores WHERE userid = %d) " +
-                "ORDER BY RAND() LIMIT 5",
-                currentMapId, mode, Math.max(0, currentDiff - 0.5f), currentDiff + 0.5f, shiina.user.id
-            );
-            ResultSet rs = shiina.mysql.Query(sql);
-            while (rs != null && rs.next()) {
-                Map<String, Object> m = new HashMap<>();
-                m.put("id", rs.getInt("id"));
-                m.put("title", rs.getString("title"));
-                m.put("artist", rs.getString("artist"));
-                m.put("version", rs.getString("version"));
-                m.put("diff", String.format("%.2f", rs.getFloat("diff")));
-                m.put("set_id", rs.getInt("set_id"));
-                m.put("bpm", String.format("%.0f", rs.getFloat("bpm")));
-                m.put("skillset", "");
-                result.add(m);
-            }
-        } catch (Exception e) {
-            log.warn("Failed to get recommended maps: {}", e.getMessage(), e);
-        }
-        return result;
-    }
 }

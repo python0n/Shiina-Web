@@ -363,12 +363,19 @@
           <h6 class="mb-0 fw-semibold">
   <i class="fa-solid fa-map me-2 text-info"></i>${t["analyzer.recommended"]}
   <span data-bs-toggle="tooltip" data-bs-placement="right"
-    title="${(mode == 0)?then(t["analyzer.recommended_tip"], t["analyzer.recommended_tip_other"])}">
+    title="${t["analyzer.recommended_tip"]}">
     <i class="fa-solid fa-circle-info text-muted ms-1" style="font-size:0.8rem;cursor:help;"></i>
   </span>
 </h6>
         </div>
         <div class="card-body p-0">
+          <#if recInfo?? && recInfo.stars?? && analysis.recommendedMaps?has_content>
+            <#assign recMods = (recInfo.mods?has_content)?then(" " + t["analyzer.rec_with"]?replace("{mods}", recInfo.mods), "")>
+            <div class="px-4 py-2 border-bottom small text-muted">
+              ${t["analyzer.rec_level"]?replace("{stars}", recInfo.stars)?replace("{mods}", recMods)}
+              ${t["analyzer.rec_focus_" + recInfo.focus]!""}
+            </div>
+          </#if>
           <#if !analysis.recommendedMaps?has_content>
             <div class="text-center text-muted py-4 small">${t["analyzer.no_recommendations"]}</div>
           <#else>
@@ -379,7 +386,7 @@
                    onerror="this.style.display='none'">
               <div class="flex-grow-1">
                 <div class="fw-semibold small">${m.artist} - ${m.title}</div>
-                <div class="text-muted" style="font-size:0.75rem;">[${m.version}] &#9733; ${m.diff} &nbsp;&bull;&nbsp; ${m.bpm} BPM</div>
+                <div class="text-muted" style="font-size:0.75rem;">[${m.version}] &#9733; ${m.diff}<#if recInfo?? && recInfo.mods?has_content> ${recInfo.mods}</#if> &nbsp;&bull;&nbsp; ${m.bpm} BPM</div>
               </div>
               <#if m.skillset == "stream">
                 <span class="badge" style="background:#3b82f6;">Stream</span>
