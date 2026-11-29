@@ -1184,7 +1184,8 @@ function togglePinScore(scoreId, btn) {
 function ensureSortable(cb) {
     if (window.Sortable) { cb(); return; }
     const s = document.createElement('script');
-    s.src = 'https://cdnjs.cloudflare.com/ajax/libs/Sortable/1.15.6/Sortable.min.js';
+    // served from our own static files like the other vendor scripts (CSP allows only 'self')
+    s.src = '/js/vendor/Sortable-1.15.6.min.js';
     s.onload = cb;
     document.head.appendChild(s);
 }
