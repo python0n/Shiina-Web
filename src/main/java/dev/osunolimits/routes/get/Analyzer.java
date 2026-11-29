@@ -440,22 +440,30 @@ public class Analyzer extends Shiina {
 
             // the stars wanted with the mods of this score, turned back into stars without mods
             float lo = (center - 0.4f) / factor, hi = (center + 0.4f) / factor;
-            String skill = target == null ? "1=1" : buildSkillsetCondition(target);
             String sql = String.format(java.util.Locale.US,
-                "SELECT m.id, m.title, m.artist, m.version, m.diff, m.set_id, m.bpm, m.ar, m.max_combo, m.total_length "
+                "SELECT m.id, m.title, m.artist, m.version, m.diff, m.set_id, m.bpm "
                 + "FROM maps m WHERE m.id != %d AND m.mode = %d AND m.diff BETWEEN %.3f AND %.3f AND m.status IN (2,5) "
-                + "AND (%s) AND m.md5 NOT IN (SELECT map_md5 FROM scores WHERE userid = %d) ORDER BY RAND() LIMIT 5",
-                currentMapId, mode, lo, hi, skill, ownerId);
-            readRecommendations(shiina.mysql.Query(sql), result, factor, mode);
-            if (result.isEmpty() && target != null) {
-                // nothing of that kind at this level: any map at the level
-                focus = "level";
-                sql = String.format(java.util.Locale.US,
-                    "SELECT m.id, m.title, m.artist, m.version, m.diff, m.set_id, m.bpm, m.ar, m.max_combo, m.total_length "
-                    + "FROM maps m WHERE m.id != %d AND m.mode = %d AND m.diff BETWEEN %.3f AND %.3f AND m.status IN (2,5) "
-                    + "AND m.md5 NOT IN (SELECT map_md5 FROM scores WHERE userid = %d) ORDER BY RAND() LIMIT 5",
-                    currentMapId, mode, lo, hi, ownerId);
-                readRecommendations(shiina.mysql.Query(sql), result, factor, mode);
+                + "AND m.md5 NOT IN (SELECT map_md5 FROM scores WHERE userid = %d) ORDER BY RAND() LIMIT %d",
+                currentMapId, mode, lo, hi, ownerId, mode == 0 ? 40 : 5);
+            List<Map<String, Object>> candidates = new ArrayList<>();
+            readRecommendations(shiina.mysql.Query(sql), candidates, factor);
+            if (mode == 0) {
+                // styles worked out from the map files; the missing ones are worked out in the background
+                List<Integer> ids = new ArrayList<>();
+                for (Map<String, Object> m : candidates) ids.add((Integer) m.get("id"));
+                Map<Integer, String> styles = dev.osunolimits.modules.osr.MapStyleCache.known(shiina.mysql, ids);
+                for (Map<String, Object> m : candidates) {
+                    String st = styles.get((Integer) m.get("id"));
+                    m.put("skillset", st == null ? "" : st);
+                    if (st == null) dev.osunolimits.modules.osr.MapStyleCache.request((Integer) m.get("id"));
+                }
+                if (target != null) {
+                    for (Map<String, Object> m : candidates) if (target.equals(m.get("skillset")) && result.size() < 5) result.add(m);
+                    if (result.isEmpty()) focus = "level"; // none of that kind known yet at this level
+                }
+                for (Map<String, Object> m : candidates) if (result.size() < 5 && !result.contains(m)) result.add(m);
+            } else {
+                result.addAll(candidates);
             }
             recInfo.put("stars", String.format(java.util.Locale.US, "%.1f", center));
             recInfo.put("mods", dmods);
@@ -466,7 +474,7 @@ public class Analyzer extends Shiina {
         return result;
     }
 
-    private void readRecommendations(ResultSet rs, List<Map<String, Object>> out, float factor, int mode) throws Exception {
+    private void readRecommendations(ResultSet rs, List<Map<String, Object>> out, float factor) throws Exception {
         while (rs != null && rs.next()) {
             Map<String, Object> m = new HashMap<>();
             m.put("id", rs.getInt("id"));
@@ -476,9 +484,7 @@ public class Analyzer extends Shiina {
             m.put("diff", String.format(java.util.Locale.US, "%.2f", rs.getFloat("diff") * factor));
             m.put("set_id", rs.getInt("set_id"));
             m.put("bpm", String.format(java.util.Locale.US, "%.0f", rs.getFloat("bpm")));
-            int tl = rs.getInt("total_length");
-            float nps = tl > 0 ? (float) rs.getInt("max_combo") / tl : 0;
-            m.put("skillset", mode == 0 ? classifySkillset(nps, rs.getFloat("ar")) : "");
+            m.put("skillset", "");
             out.add(m);
         }
     }
@@ -495,23 +501,6 @@ public class Analyzer extends Shiina {
         }
         return sb.toString();
     }
-
-    private String classifySkillset(float nps, float ar) {
-        if (nps >= 8.0f) return "stream";
-        if (ar >= 9.0f) return "jump";
-        if (nps >= 6.0f) return "burst";
-        return "tech";
-    }
-
-    private String buildSkillsetCondition(String skillset) {
-        switch (skillset) {
-            case "stream": return "(m.max_combo / m.total_length) >= 8.0";
-            case "jump":   return "m.ar >= 9.0 AND (m.max_combo / m.total_length) < 8.0";
-            case "burst":  return "(m.max_combo / m.total_length) >= 6.0 AND (m.max_combo / m.total_length) < 8.0 AND m.ar < 9.0";
-            default:       return "(m.max_combo / m.total_length) < 6.0 AND m.ar < 9.0";
-        }
-    }
-
 
     private String buildNoteResultsJson(AnalysisResult analysis) {
         List<Map<String, Object>> out = new ArrayList<>();
