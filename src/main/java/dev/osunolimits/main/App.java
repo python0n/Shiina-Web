@@ -239,6 +239,9 @@ shiinaDocs.initializeDocs();
         WebServer.get("/hypo", new Hypo());
         WebServer.get("/reworks", new Reworks());
         WebServer.get("/pp", new dev.osunolimits.routes.get.PpCalc());
+        WebServer.get("/wrapped", new dev.osunolimits.routes.get.Wrapped());
+        WebServer.get("/wrapped/:year", new dev.osunolimits.routes.get.Wrapped());
+        WebServer.get("/wrapped/:year/u/:id", new dev.osunolimits.routes.get.Wrapped());
 
         WebServer.get("/clans", new Clans());
         WebServer.get("/clan/:id", new Clan());

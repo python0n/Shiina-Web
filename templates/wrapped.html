@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="${lang!"en"}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#120a1f">
+    <meta name="robots" content="noindex">
+    <link rel="icon" href="/favicon.ico?v=2" type="image/x-icon">
+    <title>${seo.title}</title>
+    <meta property="og:title" content="${seo.title}">
+    <meta property="og:description" content="${seo.description!""}">
+    <link rel="stylesheet" href="/css/wrapped.css?v=${assetV!""}">
+</head>
+<body>
+    <main id="wr-app" class="wr-app" data-state="${wrappedState}" data-year="${wrappedYear?c}" data-lang="${lang!"en"}" data-avatar="${avatarServer}" data-avatar-v="${avatarV!""}">
+        <noscript><p class="wr-noscript">TSG Wrapped needs JavaScript.</p></noscript>
+    </main>
+    <script id="wr-t" type="application/json"><#noautoesc>${wrappedT}</#noautoesc></script>
+    <script id="wr-data" type="application/json"><#noautoesc>${wrappedJson}</#noautoesc></script>
+    <script src="/js/wrapped.js?v=${assetV!""}"></script>
+</body>
+</html>
