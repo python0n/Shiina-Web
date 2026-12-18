@@ -40,6 +40,8 @@ public final class AnticheatChecks {
 
     private static final double FRAME_MS = 1000.0 / 60.0;
     private static final int MAX_SNAPS = 200;
+    /** .osr files written by lazer have a game version of 30000000 and up (stable uses dates like 20240721). */
+    static final int LAZER_VERSION = 30000000;
 
     public static Map<String, Object> run(OsrData osr, OsuData osu, int mods, AnalysisResult analysis, int mode) {
         return run(osr, osu, mods, analysis, mode, null);
@@ -60,9 +62,163 @@ public final class AnticheatChecks {
         if (mode == 0 && !autopilot) {
             out.put("snaps", snaps(osr.getFrames(), analysis));
         }
-        if (game != null) out.put("counts", counts(analysis, osu, mode, game));
+        if (game != null) {
+            Map<String, Object> c = counts(analysis, osu, mode, game);
+            // lazer judges notes its own way (no notelock like stable, sliders scored differently), so
+            // where the player falls behind in a stream the analyzer finds misses that lazer gave as
+            // 100s or 50s: the difference says nothing about the player there
+            if (osr.getGameVersion() >= LAZER_VERSION) {
+                c.put("lazer", true);
+                if ("suspicious".equals(c.get("verdict"))) c.put("verdict", "info");
+            }
+            out.put("counts", c);
+        }
         if (mode == 0 && !autopilot) out.put("reaction", reaction(osr.getFrames(), osu, mods, analysis));
+        if (mode == 0 && !relax) out.put("tapping", tapping(osr.getFrames(), analysis, rate));
         return out;
+    }
+
+    // ---- tapping in streams ----
+
+    /** Streams of at least this many notes count as long ones (deathstreams and the like). */
+    static final int LONG_STREAM = 16;
+
+    /**
+     * How the player taps in streams. Speed alone proves nothing (the best players stream 280+ BPM),
+     * so this looks at what a tapping script or a made replay does differently from a hand:
+     * - timing in streams: people get less steady in fast and long streams than on the rest of
+     *   the map, a script stays just as steady (or steadier, because streams are easy for it);
+     * - press lengths in streams: a hand at 250+ BPM gives short, uneven presses, a script
+     *   presses for nearly the same time every note;
+     * - key pattern: alternation and presses that overlap (both keys down for a moment) are
+     *   only shown, people do both and so do scripts.
+     */
+    static Map<String, Object> tapping(List<ReplayFrame> frames, AnalysisResult a, double rate) {
+        Map<String, Object> out = new LinkedHashMap<>();
+        // every key press: song time -> {key, real hold length (-1 until released), other key down}
+        Map<Long, double[]> presses = new java.util.HashMap<>();
+        long[] down = {-1, -1, -1, -1};
+        for (ReplayFrame f : frames) {
+            int k = f.getKeys();
+            for (int i = 0; i < 4; i++) {
+                boolean pressed = keyPressed(k, i, 0);
+                if (pressed && down[i] < 0) {
+                    boolean other = false;
+                    for (int j = 0; j < 4; j++) if (j != i && down[j] >= 0) other = true;
+                    down[i] = f.getTimeMs();
+                    presses.putIfAbsent(f.getTimeMs(), new double[]{i, -1, other ? 1 : 0});
+                } else if (!pressed && down[i] >= 0) {
+                    double[] p = presses.get(down[i]);
+                    if (p != null && (int) p[0] == i) p[1] = (f.getTimeMs() - down[i]) / rate;
+                    down[i] = -1;
+                }
+            }
+        }
+
+        // the stream notes split into streams: a stream goes on while the next note is a stream
+        // note about a 1/4 beat later
+        List<NoteResult> notes = a.getNoteResults();
+        List<List<NoteResult>> runs = new ArrayList<>();
+        List<NoteResult> cur = null;
+        for (int i = 0; i < notes.size(); i++) {
+            NoteResult n = notes.get(i);
+            if (!n.isInStream() || n.getBpmAtNote() <= 0) { cur = null; continue; }
+            double quarter = 15000.0 * rate / n.getBpmAtNote(); // 1/4 beat in song ms
+            if (cur != null) {
+                NoteResult prev = cur.get(cur.size() - 1);
+                if (n.getNoteTimeMs() - prev.getNoteTimeMs() > quarter * 1.35) cur = null;
+            }
+            if (cur == null) { cur = new ArrayList<>(); runs.add(cur); }
+            cur.add(n);
+        }
+
+        List<Double> streamErr = new ArrayList<>(), longErr = new ArrayList<>(), restErr = new ArrayList<>();
+        List<Double> holds = new ArrayList<>();
+        int pairs = 0, alternated = 0, overlaps = 0, pressesSeen = 0;
+        double topBpm = 0;
+        int longest = 0;
+        double longestBpm = 0;
+        int longNotes = 0;
+        java.util.Set<NoteResult> inRuns = new java.util.HashSet<>();
+        for (List<NoteResult> run : runs) {
+            inRuns.addAll(run);
+            double bpm = run.get(run.size() / 2).getBpmAtNote();
+            boolean isLong = run.size() >= LONG_STREAM;
+            if (isLong) { topBpm = Math.max(topBpm, bpm); longNotes += run.size(); }
+            if (run.size() > longest) { longest = run.size(); longestBpm = bpm; }
+            int prevKey = -1;
+            for (NoteResult n : run) {
+                if (!hitNote(n)) { prevKey = -1; continue; }
+                streamErr.add(n.getTimingError());
+                if (isLong) longErr.add(n.getTimingError());
+                double[] p = presses.get(n.getClickTimeMs());
+                if (p == null) { prevKey = -1; continue; }
+                pressesSeen++;
+                if (p[1] > 0 && p[1] < 500) holds.add(p[1]);
+                if (p[2] > 0) overlaps++;
+                int key = (int) p[0];
+                if (prevKey >= 0) { pairs++; if (key != prevKey) alternated++; }
+                prevKey = key;
+            }
+        }
+        for (NoteResult n : notes) if (!inRuns.contains(n) && hitNote(n)) restErr.add(n.getTimingError());
+
+        double streamUr = ur(streamErr), longUr = ur(longErr), restUr = ur(restErr);
+        out.put("streams", runs.size());
+        out.put("streamHits", streamErr.size());
+        out.put("longNotes", longNotes);
+        out.put("longHits", longErr.size());
+        out.put("longest", longest);
+        out.put("longestBpm", Math.round(longestBpm));
+        out.put("topBpm", Math.round(topBpm));
+        out.put("streamUr", round1(streamUr));
+        out.put("longUr", longErr.size() >= 20 ? String.valueOf(round1(longUr)) : "-");
+        out.put("restUr", restErr.size() >= 20 ? String.valueOf(round1(restUr)) : "-");
+        out.put("alternation", pairs > 0 ? Math.round(100.0 * alternated / pairs) : -1);
+        out.put("overlap", pressesSeen > 0 ? Math.round(100.0 * overlaps / pressesSeen) : -1);
+        double holdMean = 0, holdSd = 0;
+        if (!holds.isEmpty()) {
+            holdMean = holds.stream().mapToDouble(Double::doubleValue).average().orElse(0);
+            double var = 0;
+            for (double h : holds) var += (h - holdMean) * (h - holdMean);
+            holdSd = Math.sqrt(var / holds.size());
+            int[] bins = new int[41]; // 2.5 ms steps up to 100 ms
+            for (double h : holds) bins[(int) Math.min(40, h / 2.5)]++;
+            out.put("hist", bins);
+        }
+        out.put("holdCount", holds.size());
+        out.put("holdMean", round1(holdMean));
+        out.put("holdSd", round1(holdSd));
+
+        // a long stream is when people show it most: their timing spreads out compared to the rest
+        // of the map; ratio < 100 means steadier in streams than elsewhere
+        boolean longOk = longErr.size() >= 100 && restErr.size() >= 50 && restUr > 0;
+        out.put("ratio", longOk ? Math.round(100.0 * longUr / restUr) : -1);
+
+        String verdict;
+        if (streamErr.size() < 60) verdict = "few";
+        else if (holds.size() >= 60 && holdSd < 3) verdict = "suspicious";
+        else if (streamErr.size() >= 80 && streamUr < 45) verdict = "suspicious";
+        else if (longOk && topBpm >= 220 && longUr < 70 && longUr < restUr * 0.75) verdict = "suspicious";
+        else if (topBpm >= 260 && longErr.size() >= 100) verdict = "info";
+        else verdict = "ok";
+        out.put("verdict", verdict);
+        return out;
+    }
+
+    private static boolean hitNote(NoteResult n) {
+        String v = n.getVerdict();
+        return v != null && !v.equals("miss") && !v.equals("slider_miss");
+    }
+
+    private static double ur(List<Double> err) {
+        if (err.size() < 2) return 0;
+        double m = 0;
+        for (double e : err) m += e;
+        m /= err.size();
+        double var = 0;
+        for (double e : err) var += (e - m) * (e - m);
+        return Math.sqrt(var / err.size()) * 10;
     }
 
     // ---- timewarp ----
@@ -386,6 +542,7 @@ public final class AnticheatChecks {
             "snaps", "{count} snaps",
             "counts", "{off} objects judged differently by the game",
             "reaction", "cursor moved before the note appeared {early} of {count} times",
+            "tapping", "tapping in streams: UR {streamUr}, press deviation {holdSd} ms, top {topBpm} BPM",
             "similar", "cursor almost the same as in score {other} of {player} ({median} px apart)");
 
     private static final Map<String, String[]> REASON_PARAMS = Map.of(
@@ -395,6 +552,7 @@ public final class AnticheatChecks {
             "snaps", new String[]{"count"},
             "counts", new String[]{"off"},
             "reaction", new String[]{"early", "count"},
+            "tapping", new String[]{"streamUr", "holdSd", "topBpm"},
             "similar", new String[]{"other", "player", "median"});
 
     /**

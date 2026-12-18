@@ -69,7 +69,7 @@ public class Analyzer extends Shiina {
     }
 
     /** Gives the request's database connection back to the pool (safe to call twice). */
-    static void release(ShiinaRequest shiina) {
+    public static void release(ShiinaRequest shiina) {
         if (shiina.mysql != null) {
             shiina.mysql.close();
             shiina.mysql = null;
@@ -489,7 +489,7 @@ public class Analyzer extends Shiina {
         }
     }
 
-    private static String modString(int mods) {
+    public static String modString(int mods) {
         int[][] order = {{1, 0}, {2, 1}, {8, 2}, {16, 3}, {512, 4}, {64, 5}, {256, 6}, {1024, 7}, {32, 8}, {16384, 9}, {4096, 10}};
         String[] names = {"NF", "EZ", "HD", "HR", "NC", "DT", "HT", "FL", "SD", "PF", "SO"};
         StringBuilder sb = new StringBuilder();
@@ -502,7 +502,7 @@ public class Analyzer extends Shiina {
         return sb.toString();
     }
 
-    private String buildNoteResultsJson(AnalysisResult analysis) {
+    public static String buildNoteResultsJson(AnalysisResult analysis) {
         List<Map<String, Object>> out = new ArrayList<>();
         boolean hasHit;
         for (var n : analysis.getNoteResults()) {

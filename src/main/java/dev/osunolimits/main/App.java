@@ -225,6 +225,8 @@ shiinaDocs.initializeDocs();
         // anticheat checks of new replays, reports go to /ap/anticheat
         cron.registerTimedTask(1, new dev.osunolimits.modules.cron.ReplayAnticheatTask());
         cron.registerTimedTask(30, new DatabaseCleanUpTask());
+        // replays uploaded in /ap/replaycheck are kept 30 days
+        cron.registerTimedTask(60, new dev.osunolimits.modules.cron.ReplayCheckCleanupTask());
         cron.registerTimedTask(30, new CountryLeaderboardTask());
         cron.registerTimedTask(30, new DonatorCleanUpTask());
         cron.registerFixedRateTask(9, 59, new ShiinaRankCache());
@@ -381,6 +383,10 @@ shiinaDocs.initializeDocs();
         WebServer.get("/ap/multiaccs", new Multiaccounts());
         WebServer.get("/ap/anticheat", new AnticheatReports());
         WebServer.post("/ap/anticheat/review", new HandleAnticheatReview());
+        WebServer.get("/ap/replaycheck", new dev.osunolimits.routes.ap.get.ReplayChecks());
+        WebServer.post("/ap/replaycheck/upload", new dev.osunolimits.routes.ap.post.HandleReplayCheck(false));
+        WebServer.post("/ap/replaycheck/delete", new dev.osunolimits.routes.ap.post.HandleReplayCheck(true));
+        WebServer.get("/ap/replaycheck/:id", new dev.osunolimits.routes.ap.get.ReplayChecks());
         WebServer.get("/ap/audit", new Audit());
         WebServer.get("/ap/chat", new ChatExplorer());
         WebServer.get("/ap/start", new Start());

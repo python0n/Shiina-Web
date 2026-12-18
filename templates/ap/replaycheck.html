@@ -1,0 +1,91 @@
+<#include "assets/base.html">
+
+<div class="container-fluid bg-body-tertiary border-bottom p-3">
+  <h5 class="mb-0"><i class="fa-solid fa-magnifying-glass-chart"></i> ${t["ap.rc.title"]}</h5>
+  <small class="text-muted">${t["ap.rc.intro"]?replace("{days}", keepDays?c)}</small>
+</div>
+
+<div class="container-fluid p-3">
+  <#if error?has_content><div class="alert alert-danger py-2">${t["ap.rc.err_" + error]}</div></#if>
+  <#if done><div class="alert alert-success py-2">${t["ap.rc.deleted"]}</div></#if>
+
+  <form data-turbo="false" method="post" action="/ap/replaycheck/upload" enctype="multipart/form-data" class="card card-body mb-3">
+    <div class="row g-2 align-items-end">
+      <div class="col-md-4">
+        <label class="form-label small mb-1" for="rcFile">${t["ap.rc.file"]}</label>
+        <input type="file" name="replay" id="rcFile" accept=".osr" required class="form-control form-control-sm">
+      </div>
+      <div class="col-md-6">
+        <label class="form-label small mb-1" for="rcNote">${t["ap.rc.note"]}</label>
+        <input type="text" name="note" id="rcNote" maxlength="255" class="form-control form-control-sm">
+      </div>
+      <div class="col-md-2 d-grid">
+        <button type="submit" class="btn btn-sm btn-primary"><i class="fa-solid fa-upload me-1"></i>${t["ap.rc.upload"]}</button>
+      </div>
+    </div>
+  </form>
+
+  <div class="table-responsive mb-4">
+    <table class="table table-sm table-hover align-middle">
+      <thead>
+        <tr>
+          <th>${t["ap.rc.col_date"]}</th>
+          <th>${t["ap.rc.col_player"]}</th>
+          <th>${t["ap.rc.col_map"]}</th>
+          <th>${t["ap.rc.col_play"]}</th>
+          <th>${t["ap.rc.col_flags"]}</th>
+          <th>${t["ap.rc.col_left"]}</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+      <#if !checks?has_content>
+        <tr><td colspan="7" class="text-muted text-center py-3">${t["ap.rc.empty"]}</td></tr>
+      </#if>
+      <#list checks as c>
+        <tr>
+          <td class="text-nowrap"><small>${c.uploadedAt}<br><span class="text-muted">${c.uploader}</span></small></td>
+          <td class="text-nowrap">${c.player}</td>
+          <td style="max-width: 420px;">
+            <small><#if c.mapId gt 0><a href="/b/${c.mapId?c}" target="_blank">${c.map}</a><#else>${c.map}</#if></small>
+            <#if c.mode == 1> <span class="badge text-bg-secondary">taiko</span><#elseif c.mode == 2> <span class="badge text-bg-secondary">catch</span><#elseif c.mode == 3> <span class="badge text-bg-secondary">mania</span></#if>
+            <#if c.note?has_content><div><small class="fst-italic text-muted">${c.note}</small></div></#if>
+          </td>
+          <td class="text-nowrap"><small>${c.mods} ${c.acc}% ${c.combo?c}x<#if c.nmiss gt 0> ${c.nmiss?c} miss</#if></small></td>
+          <td style="max-width: 360px;">
+            <#if !c.flags?has_content><small class="text-muted">${t["ap.rc.not_opened"]}</small>
+            <#elseif c.flags == "-"><span class="badge bg-success">${t["ap.rc.nothing"]}</span>
+            <#else><small class="text-warning">${c.flags}</small></#if>
+          </td>
+          <td class="text-nowrap"><small>${t["ap.rc.days"]?replace("{n}", c.daysLeft?c)}</small></td>
+          <td class="text-nowrap">
+            <a href="/ap/replaycheck/${c.id?c}" class="btn btn-sm btn-outline-primary"><i class="fa-solid fa-chart-line me-1"></i>${t["ap.rc.open"]}</a>
+            <a href="/ap/replaycheck/${c.id?c}?download=1" class="btn btn-sm btn-outline-secondary" title=".osr"><i class="fa-solid fa-download"></i></a>
+            <form data-turbo="false" method="post" action="/ap/replaycheck/delete" class="d-inline" onsubmit="return confirm(this.dataset.q)" data-q="${t["ap.rc.delete_confirm"]}">
+              <input type="hidden" name="id" value="${c.id?c}">
+              <button type="submit" class="btn btn-sm btn-outline-danger" title="${t["ap.rc.delete"]}"><i class="fa-solid fa-trash"></i></button>
+            </form>
+          </td>
+        </tr>
+      </#list>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card mb-4">
+    <div class="card-header"><h6 class="mb-0"><i class="fa-solid fa-book me-2"></i>${t["ap.rc.guide_title"]}</h6></div>
+    <div class="card-body">
+      <#list 1..9 as i>
+        <div class="mb-3">
+          <div class="fw-semibold">${t["ap.rc.g" + i + "_t"]}</div>
+          <#list t["ap.rc.g" + i + "_b"]?split("|") as p>
+          <div class="small mt-1">${p}</div>
+          </#list>
+        </div>
+      </#list>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

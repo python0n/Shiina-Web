@@ -10,12 +10,21 @@
         <div class="d-flex justify-content-between align-items-start">
           <div>
             <h5 class="fw-bold mb-1">${score.artist} - ${score.title} [${score.version}]</h5>
-            <div class="opacity-75 small"><#if (score.mode!0) == 1><span class="badge text-bg-secondary me-1">taiko</span><#elseif (score.mode!0) == 3><span class="badge text-bg-secondary me-1">mania</span></#if><span class="js-stars" data-map="${score.map_id?c}" data-mods="${score.mods?c}" data-nomod="${t["analyzer.nomod"]}">★ ${score.diff}</span><#if score.mods_str?has_content> &nbsp;|&nbsp; +${score.mods_str}</#if> &nbsp;|&nbsp; ${t["stats.score"]}: ${score.score?string(",##0")} &nbsp;|&nbsp; ${score.acc}% &nbsp;|&nbsp; ${score.pp}pp</div>
+            <div class="opacity-75 small"><#if (score.mode!0) == 1><span class="badge text-bg-secondary me-1">taiko</span><#elseif (score.mode!0) == 3><span class="badge text-bg-secondary me-1">mania</span></#if><span class="js-stars" data-map="${score.map_id?c}" data-mods="${score.mods?c}" data-nomod="${t["analyzer.nomod"]}">★ ${score.diff}</span><#if score.mods_str?has_content> &nbsp;|&nbsp; +${score.mods_str}</#if> &nbsp;|&nbsp; ${t["stats.score"]}: ${score.score?string(",##0")} &nbsp;|&nbsp; ${score.acc}%<#if score.pp?has_content> &nbsp;|&nbsp; ${score.pp}pp</#if></div>
           </div>
-          <a href="/analyzer" class="btn btn-sm btn-outline-light"><i class="fa-solid fa-arrow-left me-1"></i>${t["common.back"]}</a>
+          <a href="${backUrl!"/analyzer"}" class="btn btn-sm btn-outline-light"><i class="fa-solid fa-arrow-left me-1"></i>${t["common.back"]}</a>
         </div>
       </div>
     </div>
+  </div>
+  </#if>
+
+  <#if upload??>
+  <!-- replay wrzucony do sprawdzenia w /ap/replaycheck -->
+  <div class="alert alert-info small py-2">
+    <i class="fa-solid fa-upload me-2"></i>${t["analyzer.rc_banner"]?replace("{player}", upload.player)?replace("{uploader}", upload.uploader)?replace("{date}", upload.uploadedAt)?replace("{days}", upload.daysLeft?c)}
+    <#if upload.playedAt?has_content><br>${t["analyzer.rc_played"]?replace("{date}", upload.playedAt)?replace("{version}", upload.gameVersion?c)}</#if>
+    <#if upload.note?has_content><br><span class="fst-italic">${upload.note}</span></#if>
   </div>
   </#if>
 
@@ -182,7 +191,7 @@
       <button type="button" class="btn btn-sm btn-primary" id="playerLoad"><i class="fa-solid fa-play me-1"></i>${t["analyzer.player_load"]}</button>
     </div>
     <div class="card-body">
-      <#assign rpId = "analyzerPlayer"><#assign rpBase = "/analyzer/" + score.id?c><#assign rpStaff = anticheatJson??>
+      <#assign rpId = "analyzerPlayer"><#assign rpBase = rpBaseUrl!("/analyzer/" + score.id?c)><#assign rpStaff = anticheatJson??>
       <#include "/freemarker/replayplayer.ftl">
     </div>
   </div>
@@ -201,7 +210,7 @@
   <script><#noautoesc>
   (function () {
     const AC = ${anticheatJson};
-    const T = {<#list ["ac_timewarp", "ac_timewarp_desc", "ac_tiny", "ac_ur", "ac_ur_low", "ac_ur_info", "ac_holds", "ac_holds_desc", "ac_snaps", "ac_snaps_desc", "ac_ok", "ac_suspicious", "ac_few", "ac_info", "ac_show", "ac_angle", "ac_counts", "ac_counts_desc", "ac_counts_better", "ac_col_game", "ac_col_replay", "ac_reaction", "ac_reaction_desc", "ac_lead", "ac_counts_rx", "ac_how", "ac_timewarp_how", "ac_ur_how", "ac_holds_how", "ac_snaps_how", "ac_counts_how", "ac_reaction_how", "ac_similar", "ac_similar_desc", "ac_similar_none", "ac_similar_how", "ac_similar_item"] as k>"${k}": "${t["analyzer." + k]?js_string}"<#sep>, </#list>};
+    const T = {<#list ["ac_timewarp", "ac_timewarp_desc", "ac_tiny", "ac_ur", "ac_ur_low", "ac_ur_info", "ac_holds", "ac_holds_desc", "ac_snaps", "ac_snaps_desc", "ac_ok", "ac_suspicious", "ac_few", "ac_info", "ac_show", "ac_angle", "ac_counts", "ac_counts_desc", "ac_counts_better", "ac_col_game", "ac_col_replay", "ac_reaction", "ac_reaction_desc", "ac_lead", "ac_counts_rx", "ac_how", "ac_timewarp_how", "ac_ur_how", "ac_holds_how", "ac_snaps_how", "ac_counts_how", "ac_reaction_how", "ac_similar", "ac_similar_desc", "ac_similar_none", "ac_similar_how", "ac_similar_item", "ac_tapping", "ac_tapping_desc", "ac_tapping_long", "ac_tapping_keys", "ac_tapping_fast", "ac_tapping_holds", "ac_tapping_how", "ac_counts_lazer"] as k>"${k}": "${t["analyzer." + k]?js_string}"<#sep>, </#list>};
     const box = document.getElementById('acRows');
     if (!box) return;
     const fill = (s, o) => s.replace(/\{(\w+)\}/g, (m, k) => o[k] !== undefined ? o[k] : m);
@@ -298,13 +307,23 @@
       tbl += '</tr><tr><td class="text-muted">' + esc(T.ac_col_replay) + '</td>';
       ct.rows.forEach(r => { tbl += '<td class="text-center' + (r.game !== r.replay ? ' text-warning' : '') + '">' + esc(r.replay) + '</td>'; });
       tbl += '</tr></tbody></table>';
-      row(T.ac_counts, ct.verdict, esc(fill(T.ac_counts_desc, ct)) + (ct.relax ? '<br><span class="text-muted">' + esc(T.ac_counts_rx) + '</span>' : '') + (ct.gameBetter && ct.verdict !== 'ok' ? '<br><span class="text-warning">' + esc(T.ac_counts_better) + '</span>' : '') + tbl, T.ac_counts_how);
+      row(T.ac_counts, ct.verdict, esc(fill(T.ac_counts_desc, ct)) + (ct.relax ? '<br><span class="text-muted">' + esc(T.ac_counts_rx) + '</span>' : '') + (ct.lazer ? '<br><span class="text-muted">' + esc(T.ac_counts_lazer) + '</span>' : '') + (ct.gameBetter && ct.verdict !== 'ok' ? '<br><span class="text-warning">' + esc(T.ac_counts_better) + '</span>' : '') + tbl, T.ac_counts_how);
     }
     const re = AC.reaction;
     if (re) {
       const r = row(T.ac_reaction, re.verdict, esc(fill(T.ac_reaction_desc, re)), T.ac_reaction_how);
       const early = (re.list || []).filter(p => p.lead > 50).map(p => Object.assign({seek: p.t - 1500}, p));
       if (early.length) seekButtons(r, early, p => clock(p.t), p => fill(T.ac_lead, p));
+    }
+    const tp = AC.tapping;
+    if (tp) {
+      let html = esc(fill(T.ac_tapping_desc, tp));
+      if (tp.ratio >= 0) html += '<br>' + esc(fill(T.ac_tapping_long, tp));
+      if (tp.holdCount) html += '<br>' + esc(fill(T.ac_tapping_holds, tp));
+      if (tp.alternation >= 0) html += '<br><span class="text-muted">' + esc(fill(T.ac_tapping_keys, tp)) + '</span>';
+      if (tp.verdict === 'info') html += '<br><span class="text-warning">' + esc(T.ac_tapping_fast) + '</span>';
+      const r = row(T.ac_tapping, tp.verdict, html, T.ac_tapping_how);
+      if (tp.hist) bars(r, tp.hist, 2.5);
     }
     const sim = AC.similar;
     if (sim) {
@@ -357,6 +376,7 @@
     </div>
 
     <!-- rekomendacje map -->
+    <#if !upload??>
     <div class="col-md-6">
       <div class="card rounded h-100">
         <div class="card-header bg-body border-bottom px-4 py-3">
@@ -403,6 +423,7 @@
         </div>
       </div>
     </div>
+    </#if>
   </div>
 
   </#if>
