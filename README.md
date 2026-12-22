@@ -48,6 +48,16 @@ still applies. This page lists what the fork changes and the extra settings it n
   downloaded once from the mirror and only the audio and background are kept (`data/analyzer-media`,
   the last 300 sets).
 
+### TSG lazer
+- `/cheat` (TSG!cheat): rankings, best and latest plays of the cheat modes of our lazer client (bancho modes
+  12 and 16), with a page for each player. They are not shown anywhere else on the site.
+- Scores from lazer are marked on their page, with the mods as lazer sent them (e.g. `NC 1.25x`). The replay
+  player and the analyzer use the speed set by the player.
+- `/ap/lazer`: errors of the client (the same error is one entry with a counter, reopened when it comes back
+  in another version) and reports of players and comments.
+- `/ss/<file>`: screenshots uploaded from the game, saved by bancho.
+- Everything about TSG lazer stays hidden from players until `LAZER_PUBLIC=true`.
+
 ### Beatmaps
 - Interface for bancho.py-ex's beatmap submission (BSS): maps can be uploaded straight from the editor.
 - One tile per mapset on the beatmap list, newest first.
@@ -138,6 +148,7 @@ still applies. This page lists what the fork changes and the extra settings it n
 | `BANCHO_DATA_DIR` | bancho's `.data` folder (replays, `.osu` files) |
 | `INTERNAL_API_KEY` | same value as in bancho's `.env`; lets Shiina see restricted players through the API and save accepted replays |
 | `DISALLOWED_NAMES`, `DISALLOWED_PASSWORDS` | comma separated, checked on registration and nick changes |
+| `LAZER_PUBLIC` | `true` shows the TSG lazer pages to everybody; otherwise only developers see them |
 | `CRON_THREADS` | threads for the background jobs (default 3) |
 | `CHAT_WS_URL` | address of bancho's chat WebSocket, e.g. `wss://api.taksiegra.ovh/ws/chat`; empty = `/ws/chat` on the site's own host |
 | `BREVO_API_KEY`, `MAIL_FROM`, `MAIL_FROM_NAME` | sending password reset e-mails through the Brevo API; without them the reset form only says that e-mail reset is unavailable |

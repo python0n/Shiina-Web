@@ -10,7 +10,7 @@ behindLogin:false
 taksiegra is a private osu! server run by one person for friends and anyone who wants to join. There are only a few rules and most of them are common sense. By creating an account you accept them.
 
 > [!NOTE]
-> These rules apply from 30.10.2026, last changed 27.11.2026. Scores and accounts from before 30.10.2026 stay as they are.
+> These rules apply from 30.10.2026, last changed 24.12.2026. Scores and accounts from before 30.10.2026 stay as they are.
 
 ## Accounts
 
@@ -21,13 +21,23 @@ taksiegra is a private osu! server run by one person for friends and anyone who 
 
 ## Fair play
 
-- No cheats or anything that plays for you or changes gameplay: aim assist, relax/autopilot in normal modes, game speed changers, edited replays, faked scores.
-- No modified osu! clients. Play on the normal client with the `-devserver` flag, as described in the connection guide.
+- No cheats or anything that plays for you or changes gameplay: aim assist, relax/autopilot in normal modes, game speed changers, edited replays, faked scores. The only exception is [TSG!cheat](#tsgcheat), described below.
+- Play on normal osu! with the `-devserver` flag or on our own client, [TSG lazer](/docs/lazer), as described in the [connection guide](/docs/connect). Other modified clients are not allowed, and neither is a changed TSG lazer.
 - Skins, tablets, mice, any keyboard and overlays that only read data from the game (such as tosu) are fine.
 - The server's Relax and Autopilot modes have their own rankings and only count there.
 
 > [!TIP]
 > Not sure if something is allowed? Ask the admin before you use it.
+
+### TSG!cheat
+
+TSG lazer has cheats of its own (such as aim assist and timewarp) that you turn on like mods. It is separate fun with a separate ranking, and nobody gets restricted for it as long as you:
+
+- use only the cheats built into TSG lazer, turned on in mod select,
+- don't try to sneak such a score into the normal rankings,
+- don't use them in tournaments or matches unless the host clearly allows it.
+
+Scores with cheats are marked, show up only in the [TSG!cheat rankings](/cheat) and give no medals or #1s. A cheat used in any other way is ordinary cheating.
 
 ## Names, avatars, clans and comments
 
@@ -85,6 +95,10 @@ The server only collects what it needs to run and to enforce these rules. Data i
 | Comments and private messages | Comments on the website, delivering messages, conversation history in the website chat |
 | Latest messages of public channels (7 days) | Channel history in the website chat |
 | Chat of multiplayer matches | Match history, visible only to the staff |
+| Tags you give to maps in TSG lazer | Describing maps in the game. Others see the number of votes, not names. |
+| Screenshots uploaded from the game | A link to show to others. Anyone who knows the address can see it. |
+| Reports of players and comments from TSG lazer | Reviewed by the staff |
+| TSG lazer errors: description of the error, game version, system, map, mods and the last lines of the game log | Fixing the game. The game sends them on its own when something breaks. The name of your user folder is removed before a report leaves your computer. |
 | Notifications (e.g. an accepted replay or a lost #1) | The bell on the website |
 | IP address and client version when you log in from the game (last 90 days) | Security and abuse detection |
 | Hashes of hardware identifiers sent by the osu! client (network adapter, disk, installation) | Detecting undeclared second accounts. The server only receives hashes, never the raw values. |
@@ -108,6 +122,7 @@ There are no advertising or tracking cookies, which is why there is no cookie ba
 - **catboy.best and osu.direct**: the sources of beatmaps downloaded in game and on the website. Downloads go through the taksiegra server, so they see the server's address, not yours.
 - **DB-IP**: the server looks up your country from your IP address in their database, which is stored on the taksiegra server, so your address isn't sent anywhere. Database: [IP Geolocation by DB-IP](https://db-ip.com), licensed under CC BY 4.0.
 - **Brevo**: sends the password reset and password changed e-mails. It receives your e-mail address, username and the e-mail itself.
+- **osu! (ppy.sh)**: map covers and music previews on the website and in TSG lazer load straight from the osu! servers, so they see your IP address.
 - **YouTube**: videos that players put on their profile pages load from YouTube's servers (youtube-nocookie.com). When you view such a profile, YouTube sees your IP address.
 
 ### Your data

@@ -1,0 +1,80 @@
+placeholder
+icon:fa-solid fa-gamepad
+route:lazer
+krz  :TSG lazer
+title:TSG lazer
+navbar:true
+footer:true
+behindLogin:false
+
+TSG lazer is taksiegra's own client, based on osu!lazer. You play on it with the same account as in stable, and your scores go to the same rankings. It also has the [TSG!cheat](/cheat) mode.
+
+## Download
+
+| System | File |
+|---|---|
+| Windows 10 and 11 (64-bit) | [TsgLazer-win-Setup.exe](https://taksiegra.ovh/downloads/lazer/TsgLazer-win-Setup.exe) |
+| Linux (64-bit) | [TsgLazer.AppImage](https://taksiegra.ovh/downloads/lazer/TsgLazer.AppImage) |
+
+Each file is about 190 MB. There is no version for macOS or phones for now.
+
+**Windows:** run the file. The game installs itself without administrator rights and adds a **TSG lazer** shortcut to the desktop and the Start Menu. Windows may show "Windows protected your PC", because the installer has no paid signature. Click "More info" and then "Run anyway".
+
+**Linux:** make the file executable and run it:
+
+```bash
+chmod +x TsgLazer.AppImage
+./TsgLazer.AppImage
+```
+
+If you get an error about FUSE, run it like this: `APPIMAGE_EXTRACT_AND_RUN=1 ./TsgLazer.AppImage`.
+
+### Updates
+
+The game checks for a new version by itself and downloads it in the background. After that click the notification or just start the game again. Usually only what changed is downloaded.
+
+### Separate from other osu!
+
+TSG lazer has its own folder for maps, skins and settings. It does not touch normal osu! or the official osu!lazer, and you can have all of them at once. On the first start a wizard offers to import maps and skins from osu! (stable).
+
+## What is shared with stable
+
+- **Account and password**: the same as on the website and in stable. You create a new account [on the website](/register).
+- **Scores, pp and rankings**: score is counted with the formula of stable, so scores from both clients are on one list. Relax and Autopilot switch rankings and the profile like in stable.
+- **Replays**: you can watch scores from lazer on the website, and scores from stable in lazer.
+- **Friends, blocks, favourites, comments and clans.**
+- **The list of online players**: players of both clients see each other.
+- **Maps from the server**, also the ones uploaded by players (BSS).
+
+## Mods
+
+A score is saved with every lazer mod. Mods from stable and the ones the official server counts are ranked, and so are **Daycore** and **any speed** in DT, NC, HT and DC: NC at 1.25x gives pp counted for 1.25x. Other mods (such as changed difficulty or Magnetised) are saved on your profile without pp and without a place on the leaderboard.
+
+## TSG!cheat
+
+You turn cheats on in mod select. They have a group of their own and for now work only in osu!:
+
+- **Aim Assist**: helps the cursor hit the notes, in a few kinds.
+- **Relax Cheat**: the game taps for you. It is not the Relax mod: pp is counted as usual.
+- **Timewarp**: the speed you play at, from 0.5x to 2.0x. It does not change pp.
+- **AR Changer**: your own AR.
+- **Hidden Remover and Flashlight Remover**: the mod counts, but you see everything.
+
+pp is counted as if there were no cheats. These scores are only in the [TSG!cheat rankings](/cheat): **cheat** and separately **cheat + relax** (cheats together with the normal Relax mod). They never go to the normal rankings, your profile, medals or #1s. The rules are [here](/docs/rules#tsgcheat).
+
+## What is not there yet
+
+- Multiplayer and the chat in the game say "Work in progress". The chat is [on the website](/chat), and matches are in stable.
+- You can't spectate a lazer player from stable, or the other way round.
+- Playlists, daily challenge, quick play and ranked play are hidden, because taksiegra does not have them.
+
+## Something is broken?
+
+Errors of the game are sent by themselves and reach the admin. The [rules](/docs/rules#what-the-server-stores) say what exactly is in a report. If you want to add something, message Python- or write to **python@taksiegra.ovh**.
+
+- **A score was not saved**: the reason is in a notification in the game. Most often the map on your disk is another version than the one on the server: download it again.
+- **"Incorrect credentials"**: use your taksiegra account, not the one from official osu!.
+
+---
+
+TSG lazer is based on [osu!](https://github.com/ppy/osu) by ppy and the community, under the MIT licence. It is not an official osu! client, so please don't report its bugs to ppy.

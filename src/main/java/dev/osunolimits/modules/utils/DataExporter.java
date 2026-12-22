@@ -46,6 +46,16 @@ public class DataExporter {
             rs = mysql.Query("SELECT * FROM `favourites` WHERE `userid` = ?", userId);
             exportResultSetAsCSVZip("favourites", rs);
 
+            rs = mysql.Query("SELECT * FROM `lazer_map_tags` WHERE `userid` = ?", userId);
+            exportResultSetAsCSVZip("lazer_map_tags", rs);
+
+            rs = mysql.Query("SELECT `id`, `reported`, `target_type`, `target_id`, `reason`, `comment`, `created_at` "
+                    + "FROM `lazer_reports` WHERE `reporter` = ?", userId);
+            exportResultSetAsCSVZip("lazer_reports", rs);
+
+            rs = mysql.Query("SELECT l.* FROM `lazer_scores` l JOIN `scores` s ON s.`id` = l.`score_id` WHERE s.`userid` = ?", userId);
+            exportResultSetAsCSVZip("lazer_scores", rs);
+
             rs = mysql.Query("SELECT * FROM `ingame_logins` WHERE `userid` = ?", userId);
             exportResultSetAsCSVZip("ingame_logins", rs);
 

@@ -65,7 +65,8 @@ public class UserScore extends Shiina {
         File osrFile = new File(BanchoData.replays() + id + ".osr");
         File osuFile = new File(BanchoData.beatmaps() + mapId + ".osu");
         // osu! (also relax and autopilot) on osu! maps, taiko and mania on maps made for them (no converts)
-        int playerMode = mode == 4 || mode == 8 ? 0 : mode;
+        // 12 and 16 are plays with cheats from TSG lazer
+        int playerMode = mode == 4 || mode == 8 || mode == 12 || mode == 16 ? 0 : mode;
         boolean canWatch = (playerMode == 0 || playerMode == 1 || playerMode == 2 || playerMode == 3)
             && (mapMode == playerMode || (playerMode == 2 && mapMode == 0))
             && osrFile.exists() && osuFile.exists();
@@ -114,6 +115,18 @@ public class UserScore extends Shiina {
         boolean staff = shiina.loggedIn && dev.osunolimits.utils.osu.PermissionHelper.hasPrivileges(shiina.user.priv,
                 dev.osunolimits.utils.osu.PermissionHelper.Privileges.MODERATOR);
         shiina.data.put("canAnalyze", canWatch && shiina.loggedIn && (shiina.user.id == s.getUserId() || staff));
+
+        if (dev.osunolimits.utils.LazerRelease.visible(shiina)) {
+            java.sql.ResultSet lazerRs = shiina.mysql.Query("SELECT JSON_EXTRACT(data, '$.mods') AS mods FROM lazer_scores WHERE score_id = ?", id);
+            if (lazerRs != null && lazerRs.next()) {
+                shiina.data.put("lazerMods", dev.osunolimits.utils.osu.LazerMods.labels(lazerRs.getString("mods")));
+            }
+        }
+        // the ranking of these plays is on another page
+        shiina.data.put("cheatPlay", mode == 12 || mode == 16);
+        if (mode >= 12 && !dev.osunolimits.utils.LazerRelease.visible(shiina)) {
+            return notFound(res, shiina);
+        }
 
         shiina.data.put("score", s);
         if (shiina.loggedIn && shiina.user.id == s.getUserId()) {

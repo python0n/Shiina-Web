@@ -10,7 +10,7 @@ behindLogin:false
 taksiegra to prywatny serwer osu! prowadzony przez jedną osobę dla znajomych i wszystkich chętnych. Zasad jest niewiele i większość z nich to zdrowy rozsądek. Zakładając konto, akceptujesz poniższe punkty.
 
 > [!NOTE]
-> Regulamin obowiązuje od 30.10.2026, ostatnia zmiana 27.11.2026. Wyniki i konta sprzed 30.10.2026 zostają bez zmian.
+> Regulamin obowiązuje od 30.10.2026, ostatnia zmiana 24.12.2026. Wyniki i konta sprzed 30.10.2026 zostają bez zmian.
 
 ## Konto
 
@@ -21,13 +21,23 @@ taksiegra to prywatny serwer osu! prowadzony przez jedną osobę dla znajomych i
 
 ## Uczciwa gra
 
-- Zakazane są cheaty i wszystko, co gra za ciebie albo zmienia rozgrywkę: aim assist, relax/autopilot w zwykłych trybach, zmiana prędkości gry, edytowanie powtórek, podrabianie wyników.
-- Zakazane są zmodyfikowane klienty osu!. Graj na zwykłym kliencie z flagą `-devserver`, tak jak opisuje instrukcja łączenia.
+- Zakazane są cheaty i wszystko, co gra za ciebie albo zmienia rozgrywkę: aim assist, relax/autopilot w zwykłych trybach, zmiana prędkości gry, edytowanie powtórek, podrabianie wyników. Jedyny wyjątek to [TSG!cheat](#tsgcheat), opisany niżej.
+- Grasz na zwykłym osu! z flagą `-devserver` albo na naszym kliencie [TSG lazer](/docs/lazer), tak jak opisuje [instrukcja łączenia](/docs/connect). Inne zmodyfikowane klienty są zakazane, przerobiony TSG lazer też.
 - Dozwolone są skórki, tablet, mysz, dowolna klawiatura oraz nakładki, które tylko odczytują dane z gry (np. tosu).
 - Tryby Relax i Autopilot na serwerze mają osobne rankingi i liczą się tylko tam.
 
 > [!TIP]
 > Jeśli nie wiesz, czy coś jest dozwolone, zapytaj admina, zanim tego użyjesz.
+
+### TSG!cheat
+
+TSG lazer ma własne cheaty (np. aim assist i timewarp), które włącza się jak mody. To osobna zabawa z osobnym rankingiem i nikt nie dostanie za nią restrykcji, o ile:
+
+- używasz tylko cheatów wbudowanych w TSG lazer, włączonych w wyborze modów,
+- nie próbujesz przemycić takiego wyniku do zwykłych rankingów,
+- nie używasz ich w turniejach ani meczach, chyba że organizator wyraźnie na to pozwoli.
+
+Wyniki z cheatami są oznaczone, widać je tylko w [rankingach TSG!cheat](/cheat) i nie dają medali ani miejsc #1. Cheat użyty w jakikolwiek inny sposób to zwykłe oszustwo.
 
 ## Nicki, avatary, klany i komentarze
 
@@ -85,6 +95,10 @@ Serwer zbiera tylko to, czego potrzebuje do działania i pilnowania tych zasad. 
 | Komentarze i wiadomości prywatne | Komentarze na stronie, dostarczanie wiadomości, historia rozmów w czacie na stronie |
 | Ostatnie wiadomości z kanałów publicznych (7 dni) | Historia kanałów w czacie na stronie |
 | Czat meczów multiplayer | Historia meczu, widoczna tylko dla obsługi |
+| Tagi, które dajesz mapom w TSG lazer | Opisy map w grze. Inni widzą liczbę głosów, nie nicki. |
+| Zrzuty ekranu wysłane z gry | Link do pokazania innym. Zobaczy go każdy, kto zna adres. |
+| Zgłoszenia graczy i komentarzy z TSG lazer | Rozpatruje je obsługa |
+| Błędy TSG lazer: opis błędu, wersja gry, system, mapa, mody i ostatnie linie logu gry | Naprawianie gry. Gra wysyła je sama, gdy coś się zepsuje. Nazwa twojego folderu użytkownika jest usuwana, zanim raport opuści komputer. |
 | Powiadomienia (np. o zaakceptowanym replayu albo zabranym #1) | Dzwonek na stronie |
 | Adres IP i wersja klienta przy logowaniu z gry (z ostatnich 90 dni) | Bezpieczeństwo i wykrywanie nadużyć |
 | Skróty identyfikatorów sprzętu wysyłane przez klienta osu! (karty sieciowej, dysku, instalacji) | Wykrywanie niezgłoszonych drugich kont. Serwer dostaje tylko skróty (hashe), nie same numery. |
@@ -108,6 +122,7 @@ Nie ma ciasteczek reklamowych ani śledzących, dlatego strona nie pokazuje bane
 - **catboy.best i osu.direct** - źródła map pobieranych w grze i na stronie. Pobieranie idzie przez serwer taksiegra, więc widzą adres serwera, nie twój.
 - **DB-IP** - kraj na podstawie adresu IP serwer sprawdza w ich bazie, która leży na serwerze taksiegra, więc twój adres nie jest nigdzie wysyłany. Baza: [IP Geolocation by DB-IP](https://db-ip.com), licencja CC BY 4.0.
 - **Brevo** - wysyła maile z resetem hasła i potwierdzeniem zmiany hasła. Dostaje twój adres e-mail, nick i treść maila.
+- **osu! (ppy.sh)** - okładki i podglądy muzyki map na stronie i w TSG lazer ładują się prosto z serwerów osu!, więc widzą one twój adres IP.
 - **YouTube** - filmy, które gracze wstawiają na swoje strony profilu, ładują się z serwerów YouTube (youtube-nocookie.com). Gdy oglądasz taki profil, YouTube widzi twój adres IP.
 
 ### Twoje dane

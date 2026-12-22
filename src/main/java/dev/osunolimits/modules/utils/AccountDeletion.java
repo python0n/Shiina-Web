@@ -28,8 +28,9 @@ public class AccountDeletion {
         // Delete all sessions
         SessionBuilder.deleteAllSessions(userId);
 
-        for(int i = 0; i < 8; i++) {
-            if (i == 7) continue;
+        // 8: Autopilot, 12 and 16: TSG!cheat
+        final int[] modes = {0, 1, 2, 3, 4, 5, 6, 8, 12, 16};
+        for (int i : modes) {
             App.jedisPool.zrem("bancho:leaderboard:" + i, String.valueOf(userId));
         }
 
@@ -37,8 +38,7 @@ public class AccountDeletion {
         getUserCountryRs.next();
         String country = getUserCountryRs.getString("country");
 
-        for(int i = 0; i < 8; i++) {
-            if (i == 7) continue;
+        for (int i : modes) {
             App.jedisPool.zrem("bancho:leaderboard:" + i + ":" + country, String.valueOf(userId));
         }
 
@@ -81,6 +81,11 @@ public class AccountDeletion {
             mysql.Exec("DELETE FROM `sh_password_reset` WHERE `user_id` = ?", userId);
             mysql.Exec("DELETE FROM `comments` WHERE `userid` = ?", userId);
             mysql.Exec("DELETE FROM `favourites` WHERE `userid` = ?", userId);
+            // sent from TSG lazer; an error stays for the staff, but without a name
+            mysql.Exec("DELETE FROM `lazer_map_tags` WHERE `userid` = ?", userId);
+            mysql.Exec("DELETE FROM `lazer_reports` WHERE `reporter` = ? OR `reported` = ?", userId, userId);
+            mysql.Exec("DELETE FROM `lazer_error_users` WHERE `userid` = ?", userId);
+            mysql.Exec("UPDATE `lazer_errors` SET `last_user` = 0 WHERE `last_user` = ?", userId);
             mysql.Exec("DELETE FROM `ingame_logins` WHERE `userid` = ?", userId);
             // TSG-28: moderation logs (restrictions, privilege changes) stay after the account is deleted
             mysql.Exec("DELETE FROM `mail` WHERE `from_id` = ? OR `to_id` = ?", userId, userId);

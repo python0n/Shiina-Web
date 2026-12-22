@@ -12,7 +12,14 @@ behindLogin:false
 ### 1. Create an account
 Register at **https://osu.taksiegra.ovh**. Registering from inside the game is disabled.
 
-### 2. Launch osu! with the devserver flag
+### 2. Pick a client
+
+- **osu! (stable)**: your normal install with one flag, described below.
+- **TSG lazer**: our own client based on osu!lazer. The installer and a guide are on the [TSG lazer](/docs/lazer) page.
+
+Your account, scores, friends and rankings are shared, so you can use both. The official osu!lazer does not connect to taksiegra.
+
+### 3. osu! (stable) with the devserver flag
 
 You keep your normal osu! install, skins and beatmaps. The flag only changes which server the game connects to.
 
@@ -45,7 +52,7 @@ bash <(curl -fsSL https://taksiegra.ovh/downloads/setuptaksiegra.sh)
 
 Add `-devserver taksiegra.ovh` to the launch arguments of `osu!.exe`.
 
-### 3. Log in
+### 4. Log in
 Use the username and password you registered with. On your first successful login,
 your account status will automatically change from **Pending** to active.
 

@@ -5,6 +5,7 @@
             <div class="row m-2 m-lg-0 justify-content-center justify-content-lg-start">
                 <#include "/freemarker/selector.ftl">
                 <#include "/freemarker/rx-selector.ftl">
+                <#if lazerVisible?? && lazerVisible><div class="my-2 my-lg-0 col-auto d-flex align-items-center"><a class="btn btn-secondary" href="/cheat/u/${u.player.info.id?c}">TSG!cheat</a></div></#if>
             </div>
         </div>
 

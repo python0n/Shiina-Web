@@ -29,11 +29,16 @@
                                     ${score.playTime}
                                 </span>
                             </div>
-                            <#if score.mods?size != 0>
+                            <#if lazerMods??>
+                            <div class="d-flex align-items-center bg-dark bg-opacity-20 rounded px-3 py-2" title="${t["score.lazer_title"]}">
+                                <i class="fas fa-gamepad me-2"></i><span class="fw-medium">lazer</span>
+                            </div>
+                            </#if>
+                            <#if score.mods?size != 0 || (lazerMods?? && lazerMods?size != 0)>
                             <div class="d-flex align-items-center bg-danger bg-opacity-20 rounded px-3 py-2">
                                 <i class="fas fa-m me-1"></i> <i class="fas fa-o me-1"></i>  <i class="fas fa-d me-1"></i>  <i class="fas fa-s me-1"></i>
                                 <span class="fw-medium">
-                                    <#assign passedMods=score.mods>
+                                    <#assign passedMods=(lazerMods?? && lazerMods?size != 0)?then(lazerMods!, score.mods)>
                                     <#include "/freemarker/modconvert.ftl">
                                 </span>
                             </div>
@@ -194,7 +199,7 @@
                 <div class="col-md-6">
                     <div style="background: rgba(0,0,0,0.1);" class="card border-0 h-100">
                         <div class="card-body p-0">
-                            <a href="/u/${score.userId?c}?mode=${score.mode}" class="d-block border rounded text-decoration-none">
+                            <a href="<#if cheatPlay?? && cheatPlay>/cheat/u/${score.userId?c}<#if score.mode == 16>?relax=1</#if><#else>/u/${score.userId?c}?mode=${score.mode}</#if>" class="d-block border rounded text-decoration-none">
                                 <div class="d-flex align-items-center p-3 h-100 text-decoration-none text-white hover-bg-light">
                                     <div class="me-3">
                                         <img src="${avatarServer}/${score.userId?c}?v=${avatarV!""}" alt="${score.username}" 

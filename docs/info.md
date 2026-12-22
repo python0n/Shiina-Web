@@ -82,4 +82,43 @@ IRC came back about seven weeks later. On **12 February 2026** I decided to go w
 
 ### Where it ended up
 
-After those three days the server was ready for players: logging in, the website, avatars, osu!direct with downloads, previews and backgrounds, and score submission with pp. IRC joined in March 2026. Everything after that is in the [changelog](https://taksiegra.ovh/changelog).
+After those three days the server was ready for players: logging in, the website, avatars, osu!direct with downloads, previews and backgrounds, and score submission with pp. IRC joined in March 2026.
+
+## What came next
+
+Over the next year the server put together over the holidays grew into something much bigger. In short:
+
+- **February 2026**: our own system for uploading maps (BSS) straight from the osu! editor, plus replays, match history and the first replay analyzer.
+- **March 2026**: IRC together with the `!mp` commands.
+- **May and June 2026**: the end of CGNAT. The server got its own public IP and a certificate, and support for the tournament client opened the way to tournaments on taksiegra.
+- **October 2026**: the [status page](https://taksiegra.ovh/status/), rules, API documentation, pp reworks and a big clean-up of scores, maps and accounts.
+- **November 2026**: the [pp calculator](/pp), [chat on the website](/chat), encrypted IRC, notifications, password reset by e-mail and a full security review. The system disk died too: the server ran from a spare one for a while and then moved to a new SSD without losing any data. The [replay analyzer](/analyzer) learned all four modes and got a player in the browser and anticheat hints for the staff.
+- **December 2026**: TSG lazer.
+
+## TSG lazer
+
+A year after the server started, on Christmas Eve again, taksiegra gets a client of its own: [TSG lazer](/docs/lazer).
+
+The official osu!lazer can't connect to servers like this one, and lazer and stable talk to a server in completely different ways. A second server with separate accounts and rankings could have been put next to the first one, but then everybody would have two profiles. Instead there is a **gateway**: a small server that speaks lazer to the client and takes the data from the same bancho as stable. It keeps no scores of its own.
+
+Most of the work went into details:
+
+- **Scores**: lazer counts points differently from stable, so a score is counted again from the replay with the formula of stable. This way both clients share one leaderboard.
+- **Replays**: a play in lazer becomes an ordinary `.osr` file, which can be watched on the website and in the analyzer.
+- **The client**: its own name, folder and updates, so it stays out of the way of the official install, plus Relax and Autopilot rankings and a score counted during the play like in stable.
+- **TSG!cheat**: cheats that are open, work like mods and have [rankings of their own](/cheat), so the normal ones stay clean.
+
+## What it runs on today
+
+- **bancho.py-ex** (Python): logging in, scores, pp, multiplayer, IRC and the API.
+- **Shiina-Web** (Java): this website, with profiles, rankings, maps, chat, the analyzer and the staff panel.
+- **tsg-lazer** (Python and C#): the gateway for TSG lazer and the engine that counts scores from lazer.
+- **TSG lazer** (C#): the client based on osu!lazer.
+- **pp-lab**: the pp calculator and reworks.
+- **osz2-service**: handles maps sent from the editor.
+- **The Discord bot**, the status page and daily backups.
+- **MySQL, Redis, Docker and nginx** underneath, on one server at home.
+
+The projects it is built on have their own authors: [bancho.py](https://github.com/osuAkatsuki/bancho.py) (cmyui and osu!Akatsuki), [bancho.py-ex and Shiina-Web](https://github.com/osu-NoLimits) (osu!NoLimits) and [osu!](https://github.com/ppy/osu) (ppy).
+
+All changes day by day are in the [changelog](https://taksiegra.ovh/changelog/).

@@ -1,0 +1,80 @@
+placeholder
+icon:fa-solid fa-gamepad
+route:lazer-pl
+krz  :TSG lazer
+title:TSG lazer
+navbar:false
+footer:true
+behindLogin:false
+
+TSG lazer to własny klient taksiegra, zrobiony na bazie osu!lazer. Grasz na nim tym samym kontem co w stable, a wyniki trafiają do tych samych rankingów. Do tego ma tryb [TSG!cheat](/cheat).
+
+## Pobieranie
+
+| System | Plik |
+|---|---|
+| Windows 10 i 11 (64-bit) | [TsgLazer-win-Setup.exe](https://taksiegra.ovh/downloads/lazer/TsgLazer-win-Setup.exe) |
+| Linux (64-bit) | [TsgLazer.AppImage](https://taksiegra.ovh/downloads/lazer/TsgLazer.AppImage) |
+
+Każdy plik ma około 190 MB. Na macOS i telefony na razie nie ma wersji.
+
+**Windows:** uruchom plik. Gra zainstaluje się sama, bez uprawnień administratora, i doda skrót **TSG lazer** na pulpicie i w menu Start. Windows może pokazać ostrzeżenie „System Windows ochronił ten komputer”, bo instalator nie ma płatnego podpisu. Kliknij „Więcej informacji”, a potem „Uruchom mimo to”.
+
+**Linux:** nadaj plikowi prawo do uruchamiania i go włącz:
+
+```bash
+chmod +x TsgLazer.AppImage
+./TsgLazer.AppImage
+```
+
+Jeśli pojawi się błąd o FUSE, uruchom go tak: `APPIMAGE_EXTRACT_AND_RUN=1 ./TsgLazer.AppImage`.
+
+### Aktualizacje
+
+Gra sama sprawdza, czy jest nowa wersja, i pobiera ją w tle. Po pobraniu kliknij powiadomienie albo po prostu uruchom grę ponownie. Zwykle pobiera się tylko to, co się zmieniło.
+
+### Oddzielnie od innych osu!
+
+TSG lazer ma własny folder na mapy, skiny i ustawienia. Nie rusza zwykłego osu! ani oficjalnego osu!lazer i możesz mieć wszystkie naraz. Przy pierwszym uruchomieniu kreator proponuje import map i skinów z osu! (stable).
+
+## Co jest wspólne ze stable
+
+- **Konto i hasło** - te same co na stronie i w stable. Nowe konto zakładasz [na stronie](/register).
+- **Wyniki, pp i rankingi** - punkty są liczone wzorem ze stable, więc wyniki z obu klientów leżą na jednej liście. Relax i Autopilot przełączają rankingi i profil tak jak w stable.
+- **Powtórki** - wyniki z lazera obejrzysz na stronie, a wyniki ze stable w lazerze.
+- **Znajomi, blokady, ulubione, komentarze i klany.**
+- **Lista osób online** - gracze obu klientów widzą się nawzajem.
+- **Mapy z serwera** - także te wysłane przez graczy (BSS).
+
+## Mody
+
+Zapisuje się wynik z każdym modem lazera. Rankingowe są mody ze stable oraz te, które liczy oficjalny serwer, do tego **Daycore** i **dowolne tempo** w DT, NC, HT i DC: NC na 1.25x daje pp policzone dla 1.25x. Pozostałe mody (np. zmieniona trudność albo Magnetised) zapisują się na profilu bez pp i bez miejsca w rankingu.
+
+## TSG!cheat
+
+Cheaty włączasz w wyborze modów. Są w osobnej grupie i na razie działają tylko w osu!:
+
+- **Aim Assist** - pomaga trafić kursorem w nuty, w kilku rodzajach.
+- **Relax Cheat** - gra klika za ciebie. To nie jest mod Relax: pp liczy się normalnie.
+- **Timewarp** - tempo, w którym grasz, od 0.5x do 2.0x. Nie zmienia pp.
+- **AR Changer** - własne AR.
+- **Hidden Remover i Flashlight Remover** - mod się liczy, ale widzisz wszystko.
+
+pp liczy się tak, jakby cheatów nie było. Takie wyniki są tylko w [rankingach TSG!cheat](/cheat): **cheat** i osobno **cheat + relax** (cheaty razem ze zwykłym modem Relax). Do zwykłych rankingów, na profil, do medali i miejsc #1 nie trafiają nigdy. Zasady są w [regulaminie](/docs/rules#tsgcheat).
+
+## Czego jeszcze nie ma
+
+- Multiplayer i czat w grze pokazują „Work in progress”. Czat jest [na stronie](/chat), a mecze w stable.
+- Gracza lazera nie da się oglądać na żywo ze stable ani odwrotnie.
+- Playlisty, daily challenge, quick play i ranked play są ukryte, bo taksiegra ich nie ma.
+
+## Coś nie działa?
+
+Błędy gry wysyłają się same i trafiają do admina. Co dokładnie jest w raporcie, opisuje [regulamin](/docs/rules#co-serwer-przechowuje). Jeśli chcesz coś dodać, napisz do Python- albo na **python@taksiegra.ovh**.
+
+- **Wynik się nie zapisał** - powód widać w powiadomieniu w grze. Najczęściej mapa na dysku jest inną wersją niż ta na serwerze: pobierz ją jeszcze raz.
+- **„Incorrect credentials”** - użyj konta taksiegra, nie konta z oficjalnego osu!.
+
+---
+
+TSG lazer jest zrobiony na bazie [osu!](https://github.com/ppy/osu) od ppy i społeczności, na licencji MIT. Nie jest oficjalnym klientem osu!, więc błędów z niego nie zgłaszaj do ppy.

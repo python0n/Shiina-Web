@@ -12,7 +12,14 @@ behindLogin:false
 ### 1. Załóż konto
 Zarejestruj się na **https://osu.taksiegra.ovh**. Rejestracja z poziomu gry jest wyłączona.
 
-### 2. Uruchom osu! z flagą devserver
+### 2. Wybierz klienta
+
+- **osu! (stable)** - twoja zwykła instalacja z jedną flagą, opisana niżej.
+- **TSG lazer** - nasz własny klient na bazie osu!lazer. Instalator i opis są na stronie [TSG lazer](/docs/lazer).
+
+Konto, wyniki, znajomi i rankingi są wspólne, możesz używać obu. Oficjalny osu!lazer nie łączy się z taksiegra.
+
+### 3. osu! (stable) z flagą devserver
 
 Zostajesz przy swojej zwykłej instalacji osu!, skinach i mapach. Flaga zmienia tylko serwer, z którym łączy się gra.
 
@@ -45,7 +52,7 @@ bash <(curl -fsSL https://taksiegra.ovh/downloads/setuptaksiegra.sh)
 
 Dodaj `-devserver taksiegra.ovh` do argumentów uruchamiania `osu!.exe`.
 
-### 3. Zaloguj się
+### 4. Zaloguj się
 Użyj nazwy i hasła podanych przy rejestracji. Po pierwszym udanym logowaniu
 status konta automatycznie zmieni się z **Pending** na aktywny.
 

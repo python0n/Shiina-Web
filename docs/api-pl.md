@@ -52,6 +52,8 @@ Parametr `mode` przyjmuje:
 
 Wartości `7`, `9`, `10` i `11` nie istnieją w grze i endpointy z wynikami lub rankingami zwracają dla nich błąd `400`.
 
+Wyniki z [TSG lazer](/docs/lazer) są w tych samych trybach co wyniki ze stable. Wyników i rankingów TSG!cheat nie ma w API, są tylko [na stronie](/cheat).
+
 ### Mody
 
 Parametr `mods` przyjmuje skróty (`HDDT`) albo liczbę z osu! (`72`). Domyślnie zwracane są wyniki zawierające **wszystkie** podane mody (mogą mieć też inne). Z prefiksem `~` (np. `~HDHR`) wystarczy **dowolny** z nich.
@@ -60,7 +62,7 @@ Parametr `mods` przyjmuje skróty (`HDDT`) albo liczbę z osu! (`72`). Domyślni
 
 Status mapy (`status` w mapie): `-1` niewysłana, `0` pending, `1` dostępna aktualizacja, `2` rankingowa, `3` zatwierdzona, `4` kwalifikowana, `5` uwielbiana.
 
-Status wyniku (`status` w wyniku): `0` niezaliczony, `1` wysłany, `2` najlepszy wynik gracza na mapie.
+Status wyniku (`status` w wyniku): `0` niezaliczony, `1` wysłany, `2` najlepszy wynik gracza na mapie, `4` zagrany w TSG lazer z modami, które się nie liczą (bez pp).
 
 ## Gracze
 

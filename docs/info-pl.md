@@ -82,4 +82,43 @@ IRC wróciło po około siedmiu tygodniach. **12 lutego 2026** zdecydowałem si�
 
 ### Na czym stanęło
 
-Po tych trzech dniach serwer był gotowy dla graczy: logowanie, strona, avatary, osu!direct z pobieraniem, podglądem muzyki i tłami oraz wysyłanie wyników z pp. IRC dołączyło w marcu 2026. Wszystko, co działo się później, jest w [changelogu](https://taksiegra.ovh/changelog).
+Po tych trzech dniach serwer był gotowy dla graczy: logowanie, strona, avatary, osu!direct z pobieraniem, podglądem muzyki i tłami oraz wysyłanie wyników z pp. IRC dołączyło w marcu 2026.
+
+## Co było potem
+
+Przez następny rok z postawionego w święta serwera zrobiło się coś dużo większego. W skrócie:
+
+- **Luty 2026** - własny system wysyłania map (BSS) prosto z edytora osu!, do tego powtórki, historia meczów i pierwszy analizator powtórek.
+- **Marzec 2026** - IRC razem z komendami `!mp`.
+- **Maj i czerwiec 2026** - koniec CGNAT. Serwer dostał własne publiczne IP i certyfikat, a obsługa klienta turniejowego otworzyła drogę do turniejów na taksiegra.
+- **Październik 2026** - [strona statusu](https://taksiegra.ovh/status/), regulamin, dokumentacja API, reworki pp i duże porządki w wynikach, mapach i kontach.
+- **Listopad 2026** - [kalkulator pp](/pp), [czat na stronie](/chat), szyfrowany IRC, powiadomienia, reset hasła przez e-mail i pełny przegląd bezpieczeństwa. Padł też dysk systemowy: serwer przez chwilę działał z zapasowego, a potem przeniósł się na nowy SSD bez utraty danych. [Analizator powtórek](/analyzer) nauczył się wszystkich czterech trybów i dostał odtwarzacz w przeglądarce oraz wskazówki anticheatu dla obsługi.
+- **Grudzień 2026** - TSG lazer.
+
+## TSG lazer
+
+Rok po starcie serwera, znowu w wigilię, taksiegra dostaje własnego klienta: [TSG lazer](/docs/lazer).
+
+Oficjalny osu!lazer nie umie łączyć się z serwerami takimi jak ten, a lazer i stable rozmawiają z serwerem w zupełnie inny sposób. Można było postawić drugi serwer obok, z osobnymi kontami i rankingami, ale wtedy każdy miałby dwa profile. Zamiast tego powstała **bramka**: mały serwer, który z lazerem rozmawia po lazerowemu, a dane bierze z tego samego bancho co stable. Sam nie trzyma żadnych wyników.
+
+Najwięcej pracy poszło w szczegóły:
+
+- **Wyniki** - lazer liczy punkty inaczej niż stable, więc wynik jest liczony jeszcze raz z powtórki, wzorem ze stable. Dzięki temu oba klienty mają wspólną listę wyników.
+- **Powtórki** - z rozgrywki w lazerze powstaje zwykły plik `.osr`, który da się obejrzeć na stronie i w analizatorze.
+- **Klient** - własna nazwa, folder i aktualizacje, żeby nie wchodził w drogę oficjalnej instalacji, do tego rankingi Relax i Autopilot oraz punkty w trakcie gry liczone tak jak w stable.
+- **TSG!cheat** - cheaty, które są jawne, działają jak mody i mają [osobne rankingi](/cheat), żeby zwykłe zostały czyste.
+
+## Na czym to stoi dzisiaj
+
+- **bancho.py-ex** (Python) - logowanie, wyniki, pp, multiplayer, IRC i API.
+- **Shiina-Web** (Java) - ta strona: profile, rankingi, mapy, czat, analizator i panel obsługi.
+- **tsg-lazer** (Python i C#) - bramka dla TSG lazer i silnik, który liczy wyniki z lazera.
+- **TSG lazer** (C#) - klient na bazie osu!lazer.
+- **pp-lab** - kalkulator pp i reworki.
+- **osz2-service** - obsługa map wysyłanych z edytora.
+- **Bot na Discorda**, strona statusu i codzienne kopie zapasowe.
+- **MySQL, Redis, Docker i nginx** pod spodem, na jednym serwerze w domu.
+
+Projekty, na których to stoi, mają swoich autorów: [bancho.py](https://github.com/osuAkatsuki/bancho.py) (cmyui i osu!Akatsuki), [bancho.py-ex i Shiina-Web](https://github.com/osu-NoLimits) (osu!NoLimits) i [osu!](https://github.com/ppy/osu) (ppy).
+
+Wszystkie zmiany dzień po dniu są w [changelogu](https://taksiegra.ovh/changelog/).
