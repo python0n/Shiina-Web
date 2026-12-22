@@ -28,6 +28,10 @@ public final class BanchoData {
         return dir() + "osr/pending/";
     }
 
+    public static String screenshots() {
+        return dir() + "ss/";
+    }
+
     public static String beatmaps() {
         return dir() + "osu/";
     }
