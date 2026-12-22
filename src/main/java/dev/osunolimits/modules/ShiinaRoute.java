@@ -77,6 +77,7 @@ public class ShiinaRoute {
         request.data.put("currentPath", req.pathInfo() + (query == null ? "" : "?" + query));
 
         request.data.put("loggedIn", request.loggedIn);
+        request.data.put("lazerVisible", dev.osunolimits.utils.LazerRelease.visible(request));
         return request;
     }
 

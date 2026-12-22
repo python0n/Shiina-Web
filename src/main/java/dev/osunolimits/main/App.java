@@ -238,6 +238,8 @@ shiinaDocs.initializeDocs();
         WebServer.get("/lang/:code", dev.osunolimits.modules.utils.I18n::handleSwitch);
         WebServer.get("/beatmaps", new Beatmaps());
         WebServer.get("/leaderboard", new Leaderboard());
+        WebServer.get("/cheat", new dev.osunolimits.routes.get.CheatMode());
+        WebServer.get("/cheat/u/:id", new dev.osunolimits.routes.get.CheatMode());
         WebServer.get("/hypo", new Hypo());
         WebServer.get("/reworks", new Reworks());
         WebServer.get("/pp", new dev.osunolimits.routes.get.PpCalc());
