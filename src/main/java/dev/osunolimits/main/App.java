@@ -383,6 +383,8 @@ shiinaDocs.initializeDocs();
         WebServer.get("/ap/multiaccs", new Multiaccounts());
         WebServer.get("/ap/anticheat", new AnticheatReports());
         WebServer.post("/ap/anticheat/review", new HandleAnticheatReview());
+        WebServer.get("/ap/lazer", new dev.osunolimits.routes.ap.get.LazerFeedback());
+        WebServer.post("/ap/lazer/review", new dev.osunolimits.routes.ap.post.HandleLazerFeedback());
         WebServer.get("/ap/replaycheck", new dev.osunolimits.routes.ap.get.ReplayChecks());
         WebServer.post("/ap/replaycheck/upload", new dev.osunolimits.routes.ap.post.HandleReplayCheck(false));
         WebServer.post("/ap/replaycheck/delete", new dev.osunolimits.routes.ap.post.HandleReplayCheck(true));

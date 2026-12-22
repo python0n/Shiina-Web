@@ -104,6 +104,7 @@ public class ReplayAnalyzer {
     private static final float PLAYFIELD_HEIGHT = 384f;
 
     public static double clockRate(int mods) {
+        if (LazerSpeed.current() != null) return LazerSpeed.current();
         if ((mods & (MOD_DOUBLETIME | MOD_NIGHTCORE)) != 0) return 1.5;
         if ((mods & MOD_HALFTIME) != 0) return 0.75;
         return 1.0;

@@ -71,6 +71,7 @@ public class UserScore extends Shiina {
             && osrFile.exists() && osuFile.exists();
         String media = req.queryParams("media");
         if ("1".equals(req.queryParams("replay")) || media != null) {
+            Double speed = dev.osunolimits.modules.osr.LazerSpeed.of(shiina.mysql, id);
             // no page is rendered, so the database connection goes back to the pool here
             Analyzer.release(shiina);
             if (!canWatch) {
@@ -85,7 +86,7 @@ public class UserScore extends Shiina {
                 }
                 return BeatmapMedia.serve(req, res, file);
             }
-            try {
+            try (var lazer = new dev.osunolimits.modules.osr.LazerSpeed(speed)) {
                 OsrParser.OsrData osr = OsrParser.parse(Files.readAllBytes(osrFile.toPath()), true);
                 OsuFileParser.OsuData osu = OsuFileParser.parse(osuFile.getAbsolutePath());
                 // verdicts for the player; with Relax the analyzer clicks where the game would

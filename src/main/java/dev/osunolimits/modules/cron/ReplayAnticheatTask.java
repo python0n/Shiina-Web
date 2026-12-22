@@ -65,7 +65,8 @@ public class ReplayAnticheatTask extends RunnableCronTask {
                     "SELECT s.id, s.userid, s.mode, s.mods, s.map_md5, s.nmiss, s.n300, s.n100, s.n50, s.ngeki, s.nkatu, "
                     + "m.id AS map_id, m.artist, m.title, m.version, u.name "
                     + "FROM scores s JOIN maps m ON m.md5 = s.map_md5 JOIN users u ON u.id = s.userid "
-                    + "WHERE s.id > ? AND s.play_time < NOW() - INTERVAL 30 SECOND ORDER BY s.id LIMIT " + PER_RUN,
+                    // status 4: played in lazer with mods that do not count, some of them change the map itself
+                    + "WHERE s.id > ? AND s.status <> 4 AND s.play_time < NOW() - INTERVAL 30 SECOND ORDER BY s.id LIMIT " + PER_RUN,
                     String.valueOf(last));
             List<Map<String, Object>> scores = new ArrayList<>();
             while (rs != null && rs.next()) {
@@ -85,7 +86,8 @@ public class ReplayAnticheatTask extends RunnableCronTask {
             }
             for (Map<String, Object> s : scores) {
                 long id = (Long) s.get("id");
-                try {
+                try (var speed = new dev.osunolimits.modules.osr.LazerSpeed(
+                        dev.osunolimits.modules.osr.LazerSpeed.of(mysql, id))) {
                     check(mysql, s);
                 } catch (Exception e) {
                     logger.warn("Replay checks failed for score {}: {}", id, e.getMessage());

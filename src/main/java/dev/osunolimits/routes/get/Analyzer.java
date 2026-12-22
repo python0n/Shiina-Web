@@ -61,7 +61,11 @@ public class Analyzer extends Shiina {
             } else if (scoreIdParam == null) {
                 return handleList(req, res, shiina);
             } else {
-                return handleAnalysis(req, res, shiina, scoreIdParam);
+                Double speed = scoreIdParam.matches("\\d{1,10}")
+                        ? dev.osunolimits.modules.osr.LazerSpeed.of(shiina.mysql, Long.parseLong(scoreIdParam)) : null;
+                try (var lazer = new dev.osunolimits.modules.osr.LazerSpeed(speed)) {
+                    return handleAnalysis(req, res, shiina, scoreIdParam);
+                }
             }
         } finally {
             if (dataRequest) release(shiina);
