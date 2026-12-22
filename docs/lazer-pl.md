@@ -70,7 +70,7 @@ pp liczy się tak, jakby cheatów nie było. Takie wyniki są tylko w [rankingac
 
 ## Coś nie działa?
 
-Błędy gry wysyłają się same i trafiają do admina. Co dokładnie jest w raporcie, opisuje [regulamin](/docs/rules#co-serwer-przechowuje). Jeśli chcesz coś dodać, napisz do Python- albo na **python@taksiegra.ovh**.
+Błędy gry wysyłają się same i trafiają do admina. Co dokładnie jest w raporcie, opisuje [Prywatność](/docs/privacy#co-serwer-przechowuje). Jeśli chcesz coś dodać, napisz do Python- albo na **python@taksiegra.ovh**.
 
 - **Wynik się nie zapisał** - powód widać w powiadomieniu w grze. Najczęściej mapa na dysku jest inną wersją niż ta na serwerze: pobierz ją jeszcze raz.
 - **„Incorrect credentials”** - użyj konta taksiegra, nie konta z oficjalnego osu!.

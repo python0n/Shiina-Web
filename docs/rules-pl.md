@@ -7,7 +7,7 @@ navbar:false
 footer:true
 behindLogin:false
 
-taksiegra to prywatny serwer osu! prowadzony przez jedną osobę dla znajomych i wszystkich chętnych. Zasad jest niewiele i większość z nich to zdrowy rozsądek. Zakładając konto, akceptujesz poniższe punkty.
+taksiegra to prywatny serwer osu! prowadzony przez jedną osobę dla znajomych i wszystkich chętnych. Zasad jest niewiele i większość z nich to zdrowy rozsądek. Zakładając konto, akceptujesz poniższe punkty. Co serwer o tobie zapisuje, opisuje osobny dokument [Prywatność](/docs/privacy).
 
 > [!NOTE]
 > Regulamin obowiązuje od 30.10.2026, ostatnia zmiana 24.12.2026. Wyniki i konta sprzed 30.10.2026 zostają bez zmian.
@@ -48,14 +48,13 @@ Nick, avatar, baner, opis profilu, nazwa i tag klanu oraz komentarze widzi każd
 - pornografii ani treści niezgodnych z polskim prawem,
 - podszywania się pod innych graczy lub admina.
 
-Przekleństwa i czarny humor są w porządku, dopóki nie celują w konkretne grupy ludzi. Admin może zmienić albo usunąć taką treść bez ostrzeżenia, a przy powtórce nałożyć restrykcję.
+Przekleństwa i czarny humor są w porządku, dopóki nie celują w konkretne grupy ludzi. Admin może zmienić albo usunąć taką treść bez ostrzeżenia.
 
 ## Czat
 
 - Bez spamu, nękania innych graczy i wklejania cudzych danych osobowych.
-- Wiadomości prywatne są zapisywane na serwerze bez limitu czasu: dzięki temu docierają do osób offline, a w czacie na stronie widzisz historię swoich rozmów. Historię rozmowy widzą tylko jej uczestnicy.
-- Ostatnie wiadomości z kanałów publicznych (np. #osu) są widoczne w czacie na stronie przez 7 dni.
-- Czat meczów multiplayer (z gry, ze strony i z IRC, także w pokojach z hasłem) jest zapisywany przy historii meczu. Widzi go tylko obsługa serwera, na przykład przy sprawdzaniu zgłoszeń.
+- Bez linków do wirusów, oszustw i stron, które wyłudzają hasła.
+- Te same zasady obowiązują na czacie w grze, na stronie i na IRC. Kto ma dostęp do wiadomości, opisuje [Prywatność](/docs/privacy#czat-i-wiadomości).
 
 ## Mapy wysyłane na serwer
 
@@ -68,11 +67,30 @@ Przekleństwa i czarny humor są w porządku, dopóki nie celują w konkretne gr
 ## Wyniki i pp
 
 - pp i rankingi liczy serwer. Po zmianie wzoru albo naprawie błędu wyniki mogą zostać przeliczone, a twoje pp może się zmienić.
-- Wynik zdobyty dzięki błędowi serwera albo mapy może zostać usunięty.
 
-## Restrykcje
+## Błędy i luki
 
-Za złamanie regulaminu admin może nałożyć restrykcję. Konto z restrykcją:
+- Znalazłeś błąd, który daje pp, miejsce w rankingu albo dostęp do cudzych rzeczy? Napisz do admina i nie korzystaj z niego. Za samo zgłoszenie nikt nie dostanie kary.
+- Nie próbuj zepsuć ani przeciążyć serwera i nie testuj jego zabezpieczeń na kontach innych graczy.
+
+## Co grozi za złamanie zasad
+
+O karze decyduje admin, a antycheat tylko podpowiada, co sprawdzić. Jedyny wyjątek: konto, które wyśle wynik bez powtórki, dostaje restrykcję od razu i admin sprawdza ją potem. Zanim zapadnie decyzja, możesz pokazać, że grałeś uczciwie, np. nagraniem z gry.
+
+| Za co | Kara |
+|---|---|
+| Cheaty poza TSG!cheat, pierwszy raz | Wyczyszczenie wyników konta i ostrzeżenie |
+| Cheaty poza TSG!cheat, kolejny raz | Restrykcja |
+| Edytowanie powtórek i podrabianie wyników | Restrykcja od razu |
+| Obchodzenie restrykcji drugim kontem | Restrykcja nowego konta i dłuższa na pierwszym |
+| Wykorzystywanie błędów serwera albo mapy | Usunięcie zdobytych wyników, w poważnych sprawach restrykcja |
+| Obraźliwe treści i zachowanie na czacie | Usunięcie treści albo wyciszenie, przy powtórce restrykcja |
+
+W wyjątkowych sprawach kara może być łagodniejsza albo surowsza.
+
+### Restrykcja
+
+Konto z restrykcją:
 
 - znika z rankingów, a jego nowe wyniki nie trafiają do rankingów map,
 - w grze jest niewidoczne dla innych graczy i nie może pisać na czacie,
@@ -80,58 +98,9 @@ Za złamanie regulaminu admin może nałożyć restrykcję. Konto z restrykcją:
 
 Restrykcja może być czasowa albo stała, zależnie od sytuacji.
 
-**Odwołanie:** napisz do admina (Python-) w grze, przez Discorda podanego na jego profilu albo na adres z sekcji [Kontakt](#kontakt). Napisz, o które konto chodzi i dlaczego uważasz, że restrykcja była niesłuszna.
+### Odwołanie
 
-## Co serwer przechowuje
-
-Serwer zbiera tylko to, czego potrzebuje do działania i pilnowania tych zasad. Danych nie sprzedajemy i nie przekazujemy nikomu dalej.
-
-| Co | Po co |
-|---|---|
-| Nick, e-mail, kraj, data rejestracji | Konto. E-mail nie jest pokazywany publicznie. |
-| Hasło | Logowanie. Zapisane wyłącznie w postaci zaszyfrowanej, admin go nie widzi. |
-| Wyniki, powtórki, statystyki, ulubione mapy, oceny map | Rankingi i profil |
-| Avatar, baner, opis profilu, nick Discorda (jeśli go podasz) | Profil |
-| Komentarze i wiadomości prywatne | Komentarze na stronie, dostarczanie wiadomości, historia rozmów w czacie na stronie |
-| Ostatnie wiadomości z kanałów publicznych (7 dni) | Historia kanałów w czacie na stronie |
-| Czat meczów multiplayer | Historia meczu, widoczna tylko dla obsługi |
-| Tagi, które dajesz mapom w TSG lazer | Opisy map w grze. Inni widzą liczbę głosów, nie nicki. |
-| Zrzuty ekranu wysłane z gry | Link do pokazania innym. Zobaczy go każdy, kto zna adres. |
-| Zgłoszenia graczy i komentarzy z TSG lazer | Rozpatruje je obsługa |
-| Błędy TSG lazer: opis błędu, wersja gry, system, mapa, mody i ostatnie linie logu gry | Naprawianie gry. Gra wysyła je sama, gdy coś się zepsuje. Nazwa twojego folderu użytkownika jest usuwana, zanim raport opuści komputer. |
-| Powiadomienia (np. o zaakceptowanym replayu albo zabranym #1) | Dzwonek na stronie |
-| Adres IP i wersja klienta przy logowaniu z gry (z ostatnich 90 dni) | Bezpieczeństwo i wykrywanie nadużyć |
-| Skróty identyfikatorów sprzętu wysyłane przez klienta osu! (karty sieciowej, dysku, instalacji) | Wykrywanie niezgłoszonych drugich kont. Serwer dostaje tylko skróty (hashe), nie same numery. |
-| Adres IP, przeglądarka i przybliżony kraj przy logowaniu na stronę | Lista aktywnych sesji w ustawieniach konta |
-
-Logi serwera i strony, w których jest adres IP, są usuwane najpóźniej po 30 dniach.
-
-### Ciasteczka
-
-Strona używa tylko trzech ciasteczek, wszystkie są niezbędne do działania:
-
-- `shiina` - utrzymuje zalogowanie. Wygasa po 1 dniu bez wizyty na stronie, a z opcją „Zapamiętaj mnie” po 30 dniach bez wizyty.
-- `lang` - zapamiętuje wybrany język strony. Wygasa po roku.
-- `tsg_known` - zapamiętuje, jakie konto było ostatnio używane w tej przeglądarce (także po wylogowaniu), żeby przed ponowną rejestracją przypomnieć o zasadzie jednego konta. Wygasa po 2 latach.
-
-Nie ma ciasteczek reklamowych ani śledzących, dlatego strona nie pokazuje banera o ciasteczkach.
-
-### Usługi zewnętrzne
-
-- **Cloudflare** - część ruchu do strony przechodzi przez ich serwery, a ich weryfikacja Turnstile chroni formularze przed botami.
-- **catboy.best i osu.direct** - źródła map pobieranych w grze i na stronie. Pobieranie idzie przez serwer taksiegra, więc widzą adres serwera, nie twój.
-- **DB-IP** - kraj na podstawie adresu IP serwer sprawdza w ich bazie, która leży na serwerze taksiegra, więc twój adres nie jest nigdzie wysyłany. Baza: [IP Geolocation by DB-IP](https://db-ip.com), licencja CC BY 4.0.
-- **Brevo** - wysyła maile z resetem hasła i potwierdzeniem zmiany hasła. Dostaje twój adres e-mail, nick i treść maila.
-- **osu! (ppy.sh)** - okładki i podglądy muzyki map na stronie i w TSG lazer ładują się prosto z serwerów osu!, więc widzą one twój adres IP.
-- **YouTube** - filmy, które gracze wstawiają na swoje strony profilu, ładują się z serwerów YouTube (youtube-nocookie.com). Gdy oglądasz taki profil, YouTube widzi twój adres IP.
-
-### Twoje dane
-
-- Kopię swoich danych pobierzesz w ustawieniach konta, w sekcji danych.
-- O usunięcie konta poprosisz w ustawieniach albo pisząc do admina. Admin sprawdza prośbę i usuwa konto razem z wynikami, statystykami i wiadomościami. Potem nie da się tego cofnąć, ale do czasu rozpatrzenia możesz anulować prośbę.
-- Wpisy o działaniach obsługi (restrykcje, zmiany uprawnień, czyszczenie wyników, akcje w panelu) zostają po usunięciu konta, przypisane do numeru konta. Są potrzebne, żeby dało się sprawdzić, kto i dlaczego coś zrobił.
-- Jeśli usuwane konto ma restrykcję, przez rok zostają jego nick i skróty identyfikatorów sprzętu, żeby nie dało się obejść restrykcji nowym kontem. Po roku znikają same. Przy kontach bez restrykcji nic nie zostaje.
-- Serwer codziennie robi kopię zapasową i trzyma 7 ostatnich. Usunięte dane znikają z kopii zapasowych najpóźniej po 7 dniach.
+Odwołać możesz się w każdej chwili, nie trzeba czekać. Napisz do admina (Python-) w grze, przez Discorda podanego na jego profilu albo na adres z sekcji [Kontakt](#kontakt). Podaj, o które konto chodzi i dlaczego uważasz, że kara była niesłuszna.
 
 ## Działanie serwera
 

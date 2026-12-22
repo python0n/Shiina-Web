@@ -70,7 +70,7 @@ pp is counted as if there were no cheats. These scores are only in the [TSG!chea
 
 ## Something is broken?
 
-Errors of the game are sent by themselves and reach the admin. The [rules](/docs/rules#what-the-server-stores) say what exactly is in a report. If you want to add something, message Python- or write to **python@taksiegra.ovh**.
+Errors of the game are sent by themselves and reach the admin. [Privacy](/docs/privacy#what-the-server-stores) says what exactly is in a report. If you want to add something, message Python- or write to **python@taksiegra.ovh**.
 
 - **A score was not saved**: the reason is in a notification in the game. Most often the map on your disk is another version than the one on the server: download it again.
 - **"Incorrect credentials"**: use your taksiegra account, not the one from official osu!.
