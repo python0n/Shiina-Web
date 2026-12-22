@@ -49,8 +49,8 @@ still applies. This page lists what the fork changes and the extra settings it n
   the last 300 sets).
 
 ### TSG lazer
-- `/cheat` (TSG!cheat): rankings, best and latest plays of the cheat modes of our lazer client (bancho modes
-  12 and 16), with a page for each player. They are not shown anywhere else on the site.
+- TSG!cheat: rankings of the cheat modes of our lazer client (bancho modes 12 and 16) as Cheat and Cheat + Relax
+  on `/leaderboard`, with a page for each player (`/cheat/u/<id>`). They are not shown anywhere else on the site.
 - Scores from lazer are marked on their page, with the mods as lazer sent them (e.g. `NC 1.25x`). The replay
   player and the analyzer use the speed set by the player.
 - `/ap/lazer`: errors of the client (the same error is one entry with a counter, reopened when it comes back

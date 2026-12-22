@@ -1,6 +1,5 @@
 <#include "assets/base.html">
-<#macro who id name country=""><a class="text-decoration-none" href="/cheat/u/${id?c}<#if relax>?relax=1</#if>"><#if country?has_content><img src="/img/flags/${country}.svg" alt="${country}" width="20" height="15" class="rounded me-1"></#if>${name}</a></#macro>
-<#macro playlist rows withPlayer=true>
+<#macro playlist rows>
   <#if rows?size == 0>
     <div class="p-4 text-center text-muted">${t["cheat.empty"]}</div>
   <#else>
@@ -11,7 +10,7 @@
       <div class="flex-grow-1" style="min-width: 0;">
         <div class="text-truncate"><a class="text-decoration-none" href="/scores/${s.id?c}">${s.map} <span class="text-muted">[${s.version}]</span></a></div>
         <div class="small text-muted">
-          <#if withPlayer><@who id=s.userId name=s.name /> · </#if>${s.acc}% · ${s.combo}x<#if s.misses gt 0> · ${s.misses} ${t["cheat.miss"]}</#if> · <span data-timestamp-format="date" data-timestamp="${s.time}">${s.time}</span>
+          ${s.acc}% · ${s.combo}x<#if s.misses gt 0> · ${s.misses} ${t["cheat.miss"]}</#if> · <span data-timestamp-format="date" data-timestamp="${s.time}">${s.time}</span>
         </div>
         <div class="d-flex flex-wrap gap-1 mt-1"><#list s.mods as mod><span class="badge bg-secondary">${mod}</span></#list></div>
       </div>
@@ -21,95 +20,33 @@
   </div>
   </#if>
 </#macro>
-<#assign self><#if player??>/cheat/u/${player.id?c}<#else>/cheat</#if></#assign>
+<#assign self="/cheat/u/" + player.id?c>
 <div class="container mb-4">
   <#if !released>
   <div class="alert alert-warning py-2">${t["cheat.hidden"]}</div>
   </#if>
   <div class="card p-4">
     <div class="d-flex flex-wrap align-items-center gap-3">
-      <#if player??>
         <img src="${avatarServer}/${player.id?c}?v=${avatarV!""}" alt="" width="64" height="64" class="rounded">
         <div class="flex-grow-1">
           <h1 class="h3 mb-1"><img src="/img/flags/${player.country}.svg" alt="${player.country}" width="26" height="20" class="rounded me-2">${player.name}</h1>
-          <a href="/cheat<#if relax>?relax=1</#if>">TSG!cheat</a> · <a href="/u/${player.id?c}">${t["cheat.normal_profile"]}</a>
+          <a href="/leaderboard?mode=<#if relax>16<#else>12</#if>">${t["cheat.ranking"]}</a> · <a href="/u/${player.id?c}">${t["cheat.normal_profile"]}</a>
         </div>
-      <#else>
-        <div class="flex-grow-1">
-          <h1 class="h3 mb-1">TSG!cheat</h1>
-          <p class="mb-0 text-muted">${t["cheat.intro"]}</p>
-        </div>
-      </#if>
       <div class="btn-group" role="group">
         <a href="${self}" class="btn btn-<#if !relax>primary<#else>secondary</#if>">Cheat</a>
         <a href="${self}?relax=1" class="btn btn-<#if relax>primary<#else>secondary</#if>">Cheat + Relax</a>
       </div>
     </div>
-    <#if player??>
     <div class="row g-2 mt-3 text-center">
       <#list [[t["cheat.place"], (player.place gt 0)?then("#" + player.place?c, "-")], ["pp", player.pp?c], [t["stats.accuracy"], player.acc + "%"], [t["cheat.plays"], player.plays?c], [t["stats.playtime"], player.hours?c + " h"]] as stat>
       <div class="col"><div class="border rounded p-2"><div class="h5 fw-bold mb-0">${stat[1]}</div><div class="small text-muted">${stat[0]}</div></div></div>
       </#list>
     </div>
-    </#if>
   </div>
 
   <div class="row g-4 mt-0">
-    <#if player??>
-    <div class="col-lg-7"><div class="card"><h2 class="h5 p-3 mb-0 border-bottom">${t["cheat.best"]}</h2><@playlist rows=best withPlayer=false /></div></div>
-    <div class="col-lg-5"><div class="card"><h2 class="h5 p-3 mb-0 border-bottom">${t["cheat.recent"]}</h2><@playlist rows=recent withPlayer=false /></div></div>
-    <#else>
-    <div class="col-lg-6">
-      <div class="card">
-        <h2 class="h5 p-3 mb-0 border-bottom">${t["cheat.ranking"]}</h2>
-        <#if ranking?size == 0>
-          <div class="p-4 text-center text-muted">${t["cheat.empty"]}</div>
-        <#else>
-        <div class="list-group list-group-flush">
-          <#list ranking as p>
-          <div class="list-group-item d-flex align-items-center gap-3 py-2">
-            <span class="badge bg-dark rounded-pill px-3 py-2">#${(offset + p?index + 1)?c}</span>
-            <img src="${avatarServer}/${p.id?c}?v=${avatarV!""}" alt="" width="36" height="36" class="rounded">
-            <div class="flex-grow-1">
-              <div><#if p.clan?has_content><span class="badge bg-secondary me-1">[${p.clan}]</span></#if><@who id=p.id name=p.name country=p.country /></div>
-              <div class="small text-muted">${p.acc}% · ${t["cheat.plays"]}: ${p.plays?c}</div>
-            </div>
-            <div class="h5 mb-0 fw-bold text-primary">${p.pp?c}<small class="text-muted ms-1">pp</small></div>
-          </div>
-          </#list>
-        </div>
-        </#if>
-        <#if page gt 1 || hasNextPage>
-        <div class="d-flex justify-content-between p-2">
-          <a class="btn btn-secondary btn-sm <#if page == 1>disabled</#if>" href="?page=${(page - 1)?c}<#if relax>&relax=1</#if>"><i class="fa-solid fa-arrow-left"></i></a>
-          <a class="btn btn-secondary btn-sm <#if !hasNextPage>disabled</#if>" href="?page=${(page + 1)?c}<#if relax>&relax=1</#if>"><i class="fa-solid fa-arrow-right"></i></a>
-        </div>
-        </#if>
-      </div>
-      <div class="card mt-4">
-        <h2 class="h5 p-3 mb-0 border-bottom">${t["cheat.recent"]}</h2>
-        <@playlist rows=recent />
-      </div>
-    </div>
-    <div class="col-lg-6">
-      <div class="card">
-        <h2 class="h5 p-3 mb-0 border-bottom">${t["cheat.best"]}</h2>
-        <@playlist rows=best />
-      </div>
-      <div class="card mt-4 p-3">
-        <h2 class="h5">${t["cheat.list"]}</h2>
-        <dl class="mb-0">
-          <#list ["aa", "rxc", "tw", "arc", "hdr", "flr"] as cheat>
-          <dt>${t["cheat." + cheat]}</dt><dd class="text-muted">${t["cheat." + cheat + "_desc"]}</dd>
-          </#list>
-        </dl>
-        <h2 class="h5 mt-2">${t["cheat.how"]}</h2>
-        <ul class="mb-0 text-muted">
-          <li>${t["cheat.how_1"]}</li><li>${t["cheat.how_2"]}</li><li>${t["cheat.how_3"]}</li><li>${t["cheat.how_4"]}</li>
-        </ul>
-      </div>
-    </div>
-    </#if>
+    <div class="col-lg-7"><div class="card"><h2 class="h5 p-3 mb-0 border-bottom">${t["cheat.best"]}</h2><@playlist rows=best /></div></div>
+    <div class="col-lg-5"><div class="card"><h2 class="h5 p-3 mb-0 border-bottom">${t["cheat.recent"]}</h2><@playlist rows=recent /></div></div>
   </div>
 </div>
 <#include "assets/footer.html">

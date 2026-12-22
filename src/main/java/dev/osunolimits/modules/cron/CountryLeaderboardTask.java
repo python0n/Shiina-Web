@@ -23,10 +23,7 @@ public class CountryLeaderboardTask extends RunnableCronTask {
 
     @Override
     public void run() {
-        for (int mode = 0; mode <= 8; mode++) {
-
-            if (mode == 7)
-                continue;
+        for (int mode : new int[] { 0, 1, 2, 3, 4, 5, 6, 8, 12, 16 }) {
 
             try (MySQL mysql = Database.getConnection()) {
                 CountryLeaderboardResponse cacheObject = new CountryLeaderboardResponse();

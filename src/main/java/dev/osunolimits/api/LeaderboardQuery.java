@@ -111,6 +111,58 @@ public class LeaderboardQuery extends APIQueryGson {
             Response response = client.newCall(request).execute();
             JsonElement element = JsonParser.parseString(response.body().string());
             LeaderboardResponse leaderboardResponse = gson.fromJson(element, LeaderboardResponse.class);
+            addBadges(leaderboardResponse);
+            return leaderboardResponse;
+        } catch (Exception e) {
+            App.log.error("Failed to get Leaderboard", e);
+            return null;
+        }
+    }
+
+    /** Rankings of TSG!cheat (modes 12 and 16). The public API doesn't have them, so they come from the database. */
+    public LeaderboardResponse getCheatLeaderboard(String sort, int mode, int limit, int offset, Optional<String> country) {
+        LeaderboardResponse leaderboardResponse = new LeaderboardResponse();
+        List<LeaderboardItem> items = new java.util.ArrayList<>();
+        String column = List.of("tscore", "rscore", "pp", "acc", "plays", "playtime").contains(sort) ? sort : "pp";
+        List<Object> params = new java.util.ArrayList<>(List.of(mode));
+        country.ifPresent(params::add);
+        params.add(limit);
+        params.add(offset);
+        try (MySQL mysql = Database.getConnection()) {
+            ResultSet rs = mysql.Query("SELECT u.id, u.name, u.country, s.tscore, s.rscore, s.pp, s.plays, s.playtime, s.acc, "
+                    + "s.max_combo, c.id AS clan_id, c.name AS clan_name, c.tag AS clan_tag FROM stats s "
+                    + "JOIN users u ON u.id = s.id LEFT JOIN clans c ON c.id = u.clan_id "
+                    + "WHERE s.mode = ? AND u.priv & 1 AND s." + column + " > 0" + (country.isPresent() ? " AND u.country = ?" : "")
+                    + " ORDER BY s." + column + " DESC, u.id LIMIT ? OFFSET ?", params.toArray());
+            while (rs != null && rs.next()) {
+                LeaderboardItem item = new LeaderboardItem();
+                item.setPlayerId(rs.getInt("id"));
+                item.setName(rs.getString("name"));
+                item.setCountry(rs.getString("country"));
+                item.setTotalScore(rs.getLong("tscore"));
+                item.setRankedScore(rs.getLong("rscore"));
+                item.setPp(rs.getInt("pp"));
+                item.setPlays(rs.getInt("plays"));
+                item.setPlaytime(rs.getInt("playtime"));
+                item.setAccuracy(rs.getDouble("acc"));
+                item.setMaxCombo(rs.getInt("max_combo"));
+                if (rs.getString("clan_tag") != null) {
+                    item.setClanId(rs.getInt("clan_id"));
+                    item.setClanName(rs.getString("clan_name"));
+                    item.setClanTag(rs.getString("clan_tag"));
+                }
+                items.add(item);
+            }
+        } catch (Exception e) {
+            App.log.error("Failed to get the cheat Leaderboard", e);
+        }
+        leaderboardResponse.setLeaderboard(items.toArray(new LeaderboardItem[0]));
+        addBadges(leaderboardResponse);
+        return leaderboardResponse;
+    }
+
+    private void addBadges(LeaderboardResponse leaderboardResponse) {
+        try {
             try (MySQL mysql = Database.getConnection()) {
                 for (LeaderboardItem item : leaderboardResponse.getLeaderboard()) {
                     UserInfoObject userInfo = new UserInfoObject(item.getPlayerId());
@@ -137,10 +189,8 @@ public class LeaderboardQuery extends APIQueryGson {
                     }
                 }
             }
-            return leaderboardResponse;
         } catch (Exception e) {
-            App.log.error("Failed to get Leaderboard", e);
-            return null;
+            throw new IllegalStateException("Failed to add badges to the Leaderboard", e);
         }
     }
 }

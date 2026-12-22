@@ -52,7 +52,7 @@ The `mode` parameter takes:
 
 Values `7`, `9`, `10` and `11` don't exist in the game, and endpoints returning scores or rankings answer `400` for them.
 
-Scores from [TSG lazer](/docs/lazer) are in the same modes as scores from stable. TSG!cheat scores and rankings are not in the API, only [on the website](/cheat).
+Scores from [TSG lazer](/docs/lazer) are in the same modes as scores from stable. TSG!cheat scores and rankings are not in the API, only [on the website](/leaderboard?mode=12).
 
 ### Mods
 

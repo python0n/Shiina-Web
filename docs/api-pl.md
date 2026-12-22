@@ -52,7 +52,7 @@ Parametr `mode` przyjmuje:
 
 Wartości `7`, `9`, `10` i `11` nie istnieją w grze i endpointy z wynikami lub rankingami zwracają dla nich błąd `400`.
 
-Wyniki z [TSG lazer](/docs/lazer) są w tych samych trybach co wyniki ze stable. Wyników i rankingów TSG!cheat nie ma w API, są tylko [na stronie](/cheat).
+Wyniki z [TSG lazer](/docs/lazer) są w tych samych trybach co wyniki ze stable. Wyników i rankingów TSG!cheat nie ma w API, są tylko [na stronie](/leaderboard?mode=12).
 
 ### Mody
 

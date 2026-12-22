@@ -1,6 +1,6 @@
 <div class="my-2 my-lg-0 col col-auto">
     <img alt="osu!" src="/img/modes/osu.svg"
-        class="sort-button <#if mode == 0 || mode == 999 || mode == 4 || mode == 8>selected</#if>"
+        class="sort-button <#if mode == 0 || mode == 999 || mode == 4 || mode == 8 || mode == 12 || mode == 16>selected</#if>"
         value="0" onclick="selectParam('mode', 0)"></img>
     <img alt="osu!taiko" src="/img/modes/taiko.svg" class="sort-button <#if mode == 1 || mode == 5>selected</#if>"
         value="1" onclick="selectParam('mode',1)"></img>

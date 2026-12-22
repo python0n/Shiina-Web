@@ -37,7 +37,7 @@ TSG lazer ma własne cheaty (np. aim assist i timewarp), które włącza się ja
 - nie próbujesz przemycić takiego wyniku do zwykłych rankingów,
 - nie używasz ich w turniejach ani meczach, chyba że organizator wyraźnie na to pozwoli.
 
-Wyniki z cheatami są oznaczone, widać je tylko w [rankingach TSG!cheat](/cheat) i nie dają medali ani miejsc #1. Cheat użyty w jakikolwiek inny sposób to zwykłe oszustwo.
+Wyniki z cheatami są oznaczone, widać je tylko w [rankingach TSG!cheat](/leaderboard?mode=12) i nie dają medali ani miejsc #1. Cheat użyty w jakikolwiek inny sposób to zwykłe oszustwo.
 
 ## Nicki, avatary, klany i komentarze
 

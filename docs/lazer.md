@@ -7,7 +7,7 @@ navbar:true
 footer:true
 behindLogin:false
 
-TSG lazer is taksiegra's own client, based on osu!lazer. You play on it with the same account as in stable, and your scores go to the same rankings. It also has the [TSG!cheat](/cheat) mode.
+TSG lazer is taksiegra's own client, based on osu!lazer. You play on it with the same account as in stable, and your scores go to the same rankings. It also has the [TSG!cheat](/leaderboard?mode=12) mode.
 
 ## Download
 
@@ -60,7 +60,7 @@ You turn cheats on in mod select. They have a group of their own and for now wor
 - **AR Changer**: your own AR.
 - **Hidden Remover and Flashlight Remover**: the mod counts, but you see everything.
 
-pp is counted as if there were no cheats. These scores are only in the [TSG!cheat rankings](/cheat): **cheat** and separately **cheat + relax** (cheats together with the normal Relax mod). They never go to the normal rankings, your profile, medals or #1s. The rules are [here](/docs/rules#tsgcheat).
+pp is counted as if there were no cheats. These scores are only in the [TSG!cheat rankings](/leaderboard?mode=12): **cheat** and separately **cheat + relax** (cheats together with the normal Relax mod). They never go to the normal rankings, your profile, medals or #1s. The rules are [here](/docs/rules#tsgcheat).
 
 ## What is not there yet
 

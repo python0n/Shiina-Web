@@ -106,7 +106,7 @@ Most of the work went into details:
 - **Scores**: lazer counts points differently from stable, so a score is counted again from the replay with the formula of stable. This way both clients share one leaderboard.
 - **Replays**: a play in lazer becomes an ordinary `.osr` file, which can be watched on the website and in the analyzer.
 - **The client**: its own name, folder and updates, so it stays out of the way of the official install, plus Relax and Autopilot rankings and a score counted during the play like in stable.
-- **TSG!cheat**: cheats that are open, work like mods and have [rankings of their own](/cheat), so the normal ones stay clean.
+- **TSG!cheat**: cheats that are open, work like mods and have [rankings of their own](/leaderboard?mode=12), so the normal ones stay clean.
 
 ## What it runs on today
 

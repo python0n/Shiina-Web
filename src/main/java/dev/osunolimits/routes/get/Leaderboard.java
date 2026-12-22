@@ -10,6 +10,7 @@ import dev.osunolimits.modules.ShiinaRoute;
 import dev.osunolimits.modules.ShiinaRoute.ShiinaRequest;
 import dev.osunolimits.modules.cron.CountryLeaderboardTask;
 import dev.osunolimits.modules.utils.SEOBuilder;
+import dev.osunolimits.utils.LazerRelease;
 import dev.osunolimits.utils.Validation;
 import dev.osunolimits.utils.osu.OsuConverter;
 import spark.Request;
@@ -41,6 +42,9 @@ public class Leaderboard extends Shiina {
         if (OsuConverter.checkForValidMode(req.queryParams("mode"))) {
             mode = Integer.parseInt(req.queryParams("mode"));
         }
+        // TSG!cheat: cheat (12) and cheat + relax (16)
+        boolean cheat = ("12".equals(req.queryParams("mode")) || "16".equals(req.queryParams("mode"))) && LazerRelease.visible(shiina);
+        if (cheat) mode = Integer.parseInt(req.queryParams("mode"));
 
         Optional<String> country;
         if (req.queryParams("country") != null) {
@@ -56,7 +60,9 @@ public class Leaderboard extends Shiina {
 
         boolean hasNextPage = false;
 
-        LeaderboardResponse leaderboardResponse = leaderboardQuery.getLeaderboard(sort, mode, pageSize + 1, offset, country);
+        LeaderboardResponse leaderboardResponse = cheat
+                ? leaderboardQuery.getCheatLeaderboard(sort, mode, pageSize + 1, offset, country)
+                : leaderboardQuery.getLeaderboard(sort, mode, pageSize + 1, offset, country);
         if(leaderboardResponse.getLeaderboard().length > pageSize) {
             hasNextPage = true;
             LeaderboardQuery.LeaderboardItem[] trimmedLeaderboard = new LeaderboardQuery.LeaderboardItem[pageSize];
@@ -68,7 +74,7 @@ public class Leaderboard extends Shiina {
         shiina.data.put("leaderboard", leaderboardResponse.getLeaderboard());
 
         shiina.data.put("hasNextPage", hasNextPage);
-        shiina.data.put("seo", new SEOBuilder("Leaderboard | " + OsuConverter.convertModeBack(String.valueOf(mode)) + " | " + OsuConverter.SortHelper.convertSortBack(sort), App.customization.get("homeDescription").toString()));
+        shiina.data.put("seo", new SEOBuilder("Leaderboard | " + (cheat ? (mode == 16 ? "Cheat + Relax" : "Cheat") : OsuConverter.convertModeBack(String.valueOf(mode))) + " | " + OsuConverter.SortHelper.convertSortBack(sort), App.customization.get("homeDescription").toString()));
         shiina.data.put("sort", sort);
         shiina.data.put("mode", mode);
         shiina.data.put("offset", offset + 1);

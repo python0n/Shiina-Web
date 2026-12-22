@@ -106,7 +106,7 @@ Najwięcej pracy poszło w szczegóły:
 - **Wyniki** - lazer liczy punkty inaczej niż stable, więc wynik jest liczony jeszcze raz z powtórki, wzorem ze stable. Dzięki temu oba klienty mają wspólną listę wyników.
 - **Powtórki** - z rozgrywki w lazerze powstaje zwykły plik `.osr`, który da się obejrzeć na stronie i w analizatorze.
 - **Klient** - własna nazwa, folder i aktualizacje, żeby nie wchodził w drogę oficjalnej instalacji, do tego rankingi Relax i Autopilot oraz punkty w trakcie gry liczone tak jak w stable.
-- **TSG!cheat** - cheaty, które są jawne, działają jak mody i mają [osobne rankingi](/cheat), żeby zwykłe zostały czyste.
+- **TSG!cheat** - cheaty, które są jawne, działają jak mody i mają [osobne rankingi](/leaderboard?mode=12), żeby zwykłe zostały czyste.
 
 ## Na czym to stoi dzisiaj
 

@@ -7,7 +7,7 @@ navbar:false
 footer:true
 behindLogin:false
 
-TSG lazer to własny klient taksiegra, zrobiony na bazie osu!lazer. Grasz na nim tym samym kontem co w stable, a wyniki trafiają do tych samych rankingów. Do tego ma tryb [TSG!cheat](/cheat).
+TSG lazer to własny klient taksiegra, zrobiony na bazie osu!lazer. Grasz na nim tym samym kontem co w stable, a wyniki trafiają do tych samych rankingów. Do tego ma tryb [TSG!cheat](/leaderboard?mode=12).
 
 ## Pobieranie
 
@@ -60,7 +60,7 @@ Cheaty włączasz w wyborze modów. Są w osobnej grupie i na razie działają t
 - **AR Changer** - własne AR.
 - **Hidden Remover i Flashlight Remover** - mod się liczy, ale widzisz wszystko.
 
-pp liczy się tak, jakby cheatów nie było. Takie wyniki są tylko w [rankingach TSG!cheat](/cheat): **cheat** i osobno **cheat + relax** (cheaty razem ze zwykłym modem Relax). Do zwykłych rankingów, na profil, do medali i miejsc #1 nie trafiają nigdy. Zasady są w [regulaminie](/docs/rules#tsgcheat).
+pp liczy się tak, jakby cheatów nie było. Takie wyniki są tylko w [rankingach TSG!cheat](/leaderboard?mode=12): **cheat** i osobno **cheat + relax** (cheaty razem ze zwykłym modem Relax). Do zwykłych rankingów, na profil, do medali i miejsc #1 nie trafiają nigdy. Zasady są w [regulaminie](/docs/rules#tsgcheat).
 
 ## Czego jeszcze nie ma
 
