@@ -37,7 +37,7 @@ TSG lazer has cheats of its own (such as aim assist and timewarp) that you turn 
 - don't try to sneak such a score into the normal rankings,
 - don't use them in tournaments or matches unless the host clearly allows it.
 
-Scores with cheats are marked, show up only in the [TSG!cheat rankings](/leaderboard?mode=12) and give no medals or #1s. A cheat used in any other way is ordinary cheating.
+Scores with cheats are marked, have [rankings](/leaderboard?mode=12) and a profile tab of their own, give no medals and take nobody's #1 in the normal modes. A cheat used in any other way is ordinary cheating.
 
 ## Names, avatars, clans and comments
 

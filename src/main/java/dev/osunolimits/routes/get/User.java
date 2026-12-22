@@ -25,6 +25,7 @@ import dev.osunolimits.modules.utils.SEOBuilder;
 import dev.osunolimits.modules.utils.ShiinaAchievementsSorter;
 import dev.osunolimits.modules.utils.ShiinaSupporterBadge;
 import dev.osunolimits.routes.get.modular.ModuleRegister;
+import dev.osunolimits.utils.LazerRelease;
 import dev.osunolimits.utils.Validation;
 import dev.osunolimits.utils.osu.LevelCalculator;
 import dev.osunolimits.utils.osu.OsuConverter;
@@ -62,8 +63,8 @@ public class User extends Shiina {
             }
         }
         Integer mode = null;
-        if (OsuConverter.checkForValidMode(req.queryParams("mode"))) {
-            mode = Integer.parseInt(req.queryParams("mode"));
+        if (req.queryParams("mode") != null) {
+            mode = LazerRelease.mode(shiina, req.queryParams("mode"));
         }
 
         if (id == null) {
@@ -119,6 +120,10 @@ public class User extends Shiina {
                 shiina.data.put("self", false);
             }
 
+        }
+
+        if (LazerRelease.isCheatMode(mode)) {
+            player.getStats().put(String.valueOf(mode), cheatStats(shiina, user, id, mode));
         }
 
         UserInfoObject userInfo = gson.fromJson(App.appCache.get("shiina:user:" + id), UserInfoObject.class);
@@ -252,6 +257,39 @@ public class User extends Shiina {
         }
         shiina.data.put("badges", badgeList);
         return renderTemplate("user/user.html", shiina, res, req);
+    }
+
+    /** The API doesn't have TSG!cheat, so its statistics come from the database (zeros before the first play). */
+    private static FullUser.UserStats cheatStats(ShiinaRequest shiina, FullUser user, int id, int mode) throws Exception {
+        FullUser.UserStats stats = user.new UserStats();
+        stats.setId(id);
+        stats.setMode(mode);
+        ResultSet rs = shiina.mysql.Query("SELECT s.*, u.country, u.priv FROM stats s JOIN users u ON u.id = s.id WHERE s.id = ? AND s.mode = ?", id, mode);
+        if (rs == null || !rs.next()) return stats;
+        stats.setTscore(rs.getLong("tscore"));
+        stats.setRscore(rs.getLong("rscore"));
+        stats.setPp(rs.getInt("pp"));
+        stats.setPlays(rs.getInt("plays"));
+        stats.setPlaytime(rs.getInt("playtime"));
+        stats.setAcc(rs.getDouble("acc"));
+        stats.setMax_combo(rs.getInt("max_combo"));
+        stats.setTotal_hits(rs.getLong("total_hits"));
+        stats.setReplay_views(rs.getLong("replay_views"));
+        stats.setXh_count(rs.getInt("xh_count"));
+        stats.setX_count(rs.getInt("x_count"));
+        stats.setSh_count(rs.getInt("sh_count"));
+        stats.setS_count(rs.getInt("s_count"));
+        stats.setA_count(rs.getInt("a_count"));
+        if (stats.getPp() > 0 && (rs.getInt("priv") & 1) != 0) {
+            ResultSet place = shiina.mysql.Query("SELECT COUNT(*) + 1 AS place, COALESCE(SUM(u.country = ?), 0) + 1 AS country_place "
+                    + "FROM stats s JOIN users u ON u.id = s.id WHERE s.mode = ? AND u.priv & 1 AND s.pp > ?",
+                    rs.getString("country"), mode, stats.getPp());
+            if (place != null && place.next()) {
+                stats.setRank(place.getInt("place"));
+                stats.setCountry_rank(place.getInt("country_place"));
+            }
+        }
+        return stats;
     }
 
     @Data

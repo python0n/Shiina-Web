@@ -3,8 +3,10 @@ package dev.osunolimits.routes.api.get;
 import java.sql.ResultSet;
 import java.util.ArrayList;
 
+import dev.osunolimits.modules.ShiinaRoute;
 import dev.osunolimits.modules.ShiinaRoute.ShiinaRequest;
 import dev.osunolimits.modules.utils.MySQLRoute;
+import dev.osunolimits.utils.LazerRelease;
 import dev.osunolimits.utils.Validation;
 import dev.osunolimits.utils.osu.OsuConverter;
 import lombok.Data;
@@ -48,11 +50,12 @@ public class GetFirstPlaces extends MySQLRoute {
 
     @Override
     public Object handle(Request req, Response res) throws Exception {
-        ShiinaRequest shiina = getRequest();
+        // TSG!cheat can be hidden, so these modes need to know who is asking
+        ShiinaRequest shiina = LazerRelease.isCheatMode(req.queryParams("mode")) ? new ShiinaRoute().handle(req, res) : getRequest();
         ShiinaAPIHandler shiinaAPIHandler = new ShiinaAPIHandler();
 
         int mode = 0;
-        if (OsuConverter.checkForValidMode(req.queryParams("mode"))) {
+        if (LazerRelease.mode(shiina, req.queryParams("mode")) != null) {
             mode = Integer.parseInt(req.queryParams("mode"));
         } else {
             shiinaAPIHandler.addRequiredParameter("mode", "int", "missing or invalid");

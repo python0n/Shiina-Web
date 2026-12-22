@@ -62,6 +62,9 @@ public class UserScore extends Shiina {
             setId = mrs.getInt("set_id");
             mapMode = mrs.getInt("map_mode");
         }
+        if (dev.osunolimits.utils.LazerRelease.isCheatMode(mode) && !dev.osunolimits.utils.LazerRelease.visible(shiina)) {
+            return notFound(res, shiina);
+        }
         File osrFile = new File(BanchoData.replays() + id + ".osr");
         File osuFile = new File(BanchoData.beatmaps() + mapId + ".osu");
         // osu! (also relax and autopilot) on osu! maps, taiko and mania on maps made for them (no converts)
@@ -122,12 +125,6 @@ public class UserScore extends Shiina {
                 shiina.data.put("lazerMods", dev.osunolimits.utils.osu.LazerMods.labels(lazerRs.getString("mods")));
             }
         }
-        // the ranking of these plays is on another page
-        shiina.data.put("cheatPlay", mode == 12 || mode == 16);
-        if (mode >= 12 && !dev.osunolimits.utils.LazerRelease.visible(shiina)) {
-            return notFound(res, shiina);
-        }
-
         shiina.data.put("score", s);
         if (shiina.loggedIn && shiina.user.id == s.getUserId()) {
             shiina.data.put("canPin", true);

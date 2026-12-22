@@ -60,7 +60,7 @@ Cheaty włączasz w wyborze modów. Są w osobnej grupie i na razie działają t
 - **AR Changer** - własne AR.
 - **Hidden Remover i Flashlight Remover** - mod się liczy, ale widzisz wszystko.
 
-pp liczy się tak, jakby cheatów nie było. Takie wyniki są tylko w [rankingach TSG!cheat](/leaderboard?mode=12): **cheat** i osobno **cheat + relax** (cheaty razem ze zwykłym modem Relax). Do zwykłych rankingów, na profil, do medali i miejsc #1 nie trafiają nigdy. Zasady są w [regulaminie](/docs/rules#tsgcheat).
+pp liczy się tak, jakby cheatów nie było. Takie wyniki mają osobne [rankingi](/leaderboard?mode=12) i zakładki na profilu, obok Relax i AutoPilot: **Cheat** i **Cheat + Relax** (cheaty razem ze zwykłym modem Relax). Do zwykłych trybów i medali nie trafiają nigdy. Zasady są w [regulaminie](/docs/rules#tsgcheat).
 
 ## Czego jeszcze nie ma
 

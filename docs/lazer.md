@@ -60,7 +60,7 @@ You turn cheats on in mod select. They have a group of their own and for now wor
 - **AR Changer**: your own AR.
 - **Hidden Remover and Flashlight Remover**: the mod counts, but you see everything.
 
-pp is counted as if there were no cheats. These scores are only in the [TSG!cheat rankings](/leaderboard?mode=12): **cheat** and separately **cheat + relax** (cheats together with the normal Relax mod). They never go to the normal rankings, your profile, medals or #1s. The rules are [here](/docs/rules#tsgcheat).
+pp is counted as if there were no cheats. These scores have [rankings](/leaderboard?mode=12) and profile tabs of their own, next to Relax and AutoPilot: **Cheat** and **Cheat + Relax** (cheats together with the normal Relax mod). They never go to the normal modes or medals. The rules are [here](/docs/rules#tsgcheat).
 
 ## What is not there yet
 

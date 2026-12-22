@@ -4,7 +4,7 @@
         <div class="card">
             <div class="row m-2 m-lg-0 justify-content-center justify-content-lg-start">
                 <#include "/freemarker/selector.ftl">
-                <#assign cheatLink={"cheat": "/cheat/u/" + u.player.info.id?c, "relax": "/cheat/u/" + u.player.info.id?c + "?relax=1", "off": ""}>
+                <#assign cheatModes=true>
                 <#include "/freemarker/rx-selector.ftl">
             </div>
         </div>

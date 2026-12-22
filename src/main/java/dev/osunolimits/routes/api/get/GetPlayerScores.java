@@ -6,8 +6,10 @@ import java.util.ArrayList;
 import dev.osunolimits.modules.ShiinaRoute.ShiinaRequest;
 import dev.osunolimits.modules.utils.MySQLRoute;
 import dev.osunolimits.modules.ShiinaRoute;
+import dev.osunolimits.utils.LazerRelease;
 import dev.osunolimits.utils.Validation;
 import dev.osunolimits.utils.Visibility;
+import dev.osunolimits.utils.osu.LazerMods;
 import dev.osunolimits.utils.osu.OsuConverter;
 import lombok.Data;
 import spark.Request;
@@ -18,18 +20,20 @@ public class GetPlayerScores extends MySQLRoute {
     private final String GET_PLAYER_SCORES_RECENT =
         "SELECT s.id AS score_id, s.userid, s.map_md5, m.id AS map_id, " +
         "m.set_id AS map_set_id, m.filename AS map_name, s.score AS max_score, " +
-        "s.pp, s.acc, s.mods, s.grade, s.play_time, s.pinned " +
+        "s.pp, s.acc, s.mods, s.grade, s.play_time, s.pinned, JSON_EXTRACT(l.data, '$.mods') AS lazer_mods " +
         "FROM scores s " +
         "JOIN maps m ON s.map_md5 = m.md5 " +
+        "LEFT JOIN lazer_scores l ON l.score_id = s.id " +
         "WHERE s.userid = ? AND s.mode = ? " +
         "ORDER BY s.play_time DESC LIMIT ? OFFSET ?;";
 
     private final String GET_PLAYER_SCORES_BEST =
         "SELECT s.id AS score_id, s.userid, s.map_md5, m.id AS map_id, " +
         "m.set_id AS map_set_id, m.filename AS map_name, s.score AS max_score, " +
-        "s.pp, s.acc, s.mods, s.grade, s.play_time, s.pinned " +
+        "s.pp, s.acc, s.mods, s.grade, s.play_time, s.pinned, JSON_EXTRACT(l.data, '$.mods') AS lazer_mods " +
         "FROM scores s " +
         "JOIN maps m ON s.map_md5 = m.md5 " +
+        "LEFT JOIN lazer_scores l ON l.score_id = s.id " +
         "WHERE s.userid = ? AND s.mode = ? AND s.status = 2 AND m.status = 2 " + 
         "ORDER BY s.pp DESC LIMIT ? OFFSET ?;";
     
@@ -37,9 +41,10 @@ public class GetPlayerScores extends MySQLRoute {
     private final String GET_PLAYER_SCORES_PINNED =
         "SELECT s.id AS score_id, s.userid, s.map_md5, m.id AS map_id, " +
         "m.set_id AS map_set_id, m.filename AS map_name, s.score AS max_score, " +
-        "s.pp, s.acc, s.mods, s.grade, s.play_time, s.pinned " +
+        "s.pp, s.acc, s.mods, s.grade, s.play_time, s.pinned, JSON_EXTRACT(l.data, '$.mods') AS lazer_mods " +
         "FROM scores s " +
         "JOIN maps m ON s.map_md5 = m.md5 " +
+        "LEFT JOIN lazer_scores l ON l.score_id = s.id " +
         "WHERE s.userid = ? AND s.mode = ? AND s.pinned = 1 " +
         "ORDER BY s.pin_order ASC, s.pp DESC LIMIT ? OFFSET ?;";
     @Override
@@ -81,7 +86,7 @@ public class GetPlayerScores extends MySQLRoute {
             return shiinaAPIHandler.renderIssues(shiina, res);
         }
 
-        if (!Visibility.canSee(shiina, id)) {
+        if (!Visibility.canSee(shiina, id) || (LazerRelease.isCheatMode(mode) && !LazerRelease.visible(shiina))) {
             return notFound(res, shiina);
         }
 
@@ -112,6 +117,10 @@ public class GetPlayerScores extends MySQLRoute {
             score.setPp(scoresQuery.getFloat("pp"));
             score.setAcc(scoresQuery.getFloat("acc"));
             score.setMods(OsuConverter.convertMods(scoresQuery.getInt("mods")));  // Parse mods
+            if (LazerRelease.isPublic() || LazerRelease.isCheatMode(mode)) {
+                java.util.List<String> lazerMods = LazerMods.labels(scoresQuery.getString("lazer_mods"));
+                if (!lazerMods.isEmpty()) score.setMods(lazerMods.toArray(new String[0]));
+            }
             score.setGrade(scoresQuery.getString("grade"));
             score.setPlay_time(scoresQuery.getString("play_time"));
             score.setPinned(scoresQuery.getInt("pinned"));

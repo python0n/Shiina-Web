@@ -17,10 +17,7 @@ public class ShiinaRankCache extends RunnableCronTask {
     public void run() {
         JedisPooled jedis = App.jedisPool;
         try (MySQL mysql = Database.getConnection()) {
-            for (int mode = 0; mode <= 8; mode++) {
-                if (mode == 7)
-                    continue;
-
+            for (int mode : new int[] { 0, 1, 2, 3, 4, 5, 6, 8, 12, 16 }) {
                 List<Tuple> topPlayers = jedis.zrevrangeWithScores("bancho:leaderboard:" + mode, 0, -1);
                 int rank = 0;
                 for (Tuple player : topPlayers) {

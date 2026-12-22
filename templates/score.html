@@ -199,7 +199,7 @@
                 <div class="col-md-6">
                     <div style="background: rgba(0,0,0,0.1);" class="card border-0 h-100">
                         <div class="card-body p-0">
-                            <a href="<#if cheatPlay?? && cheatPlay>/cheat/u/${score.userId?c}<#if score.mode == 16>?relax=1</#if><#else>/u/${score.userId?c}?mode=${score.mode}</#if>" class="d-block border rounded text-decoration-none">
+                            <a href="/u/${score.userId?c}?mode=${score.mode}" class="d-block border rounded text-decoration-none">
                                 <div class="d-flex align-items-center p-3 h-100 text-decoration-none text-white hover-bg-light">
                                     <div class="me-3">
                                         <img src="${avatarServer}/${score.userId?c}?v=${avatarV!""}" alt="${score.username}" 

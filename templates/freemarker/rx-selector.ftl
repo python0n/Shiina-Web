@@ -6,9 +6,9 @@
         <button type="button" onclick="selectParam('mode', '<#if (mode == 8)>0<#else>8</#if>')"
             class="btn btn-<#if mode == 8>primary<#else>secondary</#if>" <#if (mode !=0 && mode !=4
             && mode !=8 && mode !=12 && mode !=16)>disabled</#if>>AutoPilot</button>
-        <#if cheatLink?? && lazerVisible?? && lazerVisible>
-        <a href="<#if mode == 12>${cheatLink.off}<#else>${cheatLink.cheat}</#if>" class="btn btn-<#if mode == 12>primary<#else>secondary</#if>">Cheat</a>
-        <a href="<#if mode == 16>${cheatLink.off}<#else>${cheatLink.relax}</#if>" class="btn btn-<#if mode == 16>primary<#else>secondary</#if>">Cheat + Relax</a>
+        <#if cheatModes?? && lazerVisible?? && lazerVisible>
+        <button type="button" onclick="selectParam('mode', <#if mode == 12>0<#else>12</#if>)" class="btn btn-<#if mode == 12>primary<#else>secondary</#if>">Cheat</button>
+        <button type="button" onclick="selectParam('mode', <#if mode == 16>0<#else>16</#if>)" class="btn btn-<#if mode == 16>primary<#else>secondary</#if>">Cheat + Relax</button>
         </#if>
     </div>
 </div>

@@ -43,7 +43,7 @@ public class Leaderboard extends Shiina {
             mode = Integer.parseInt(req.queryParams("mode"));
         }
         // TSG!cheat: cheat (12) and cheat + relax (16)
-        boolean cheat = ("12".equals(req.queryParams("mode")) || "16".equals(req.queryParams("mode"))) && LazerRelease.visible(shiina);
+        boolean cheat = LazerRelease.isCheatMode(req.queryParams("mode")) && LazerRelease.visible(shiina);
         if (cheat) mode = Integer.parseInt(req.queryParams("mode"));
 
         Optional<String> country;
