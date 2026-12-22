@@ -346,7 +346,8 @@ public class Analyzer extends Shiina {
             // anticheat hints, only for the staff
             if (staff) {
                 try {
-                    Map<String, Object> checks = AnticheatChecks.run(osr, osu, mods, analysis, mode, gameCounts);
+                    Map<String, Object> checks = AnticheatChecks.run(osr, osu, mods, analysis, mode, gameCounts,
+                            AnticheatChecks.fromLazer(shiina.mysql, scoreId));
                     if (mode == 0) {
                         checks.put("similar", dev.osunolimits.modules.cron.ReplayAnticheatTask.similar(shiina.mysql, scoreId,
                                 mapMd5, osu, osr.getFrames(), mods, 10));

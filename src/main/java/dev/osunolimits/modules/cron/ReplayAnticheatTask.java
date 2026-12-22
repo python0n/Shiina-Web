@@ -118,7 +118,8 @@ public class ReplayAnticheatTask extends RunnableCronTask {
             case 3 -> ManiaAnalyzer.analyze(osr, osu, nmiss, mods);
             default -> ReplayAnalyzer.analyze(osr, osu, nmiss, mods);
         };
-        Map<String, Object> checks = AnticheatChecks.run(osr, osu, mods, analysis, mode, game);
+        Map<String, Object> checks = AnticheatChecks.run(osr, osu, mods, analysis, mode, game,
+                AnticheatChecks.fromLazer(mysql, id));
         if (mode == 0) checks.put("similar", similar(mysql, id, (String) s.get("md5"), osu, osr.getFrames(), mods, 15));
         List<Map<String, Object>> reasons = AnticheatChecks.suspiciousReasons(checks);
         if (reasons.isEmpty()) return;

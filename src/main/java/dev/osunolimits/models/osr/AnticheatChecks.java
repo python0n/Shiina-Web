@@ -1,11 +1,14 @@
 package dev.osunolimits.modules.osr;
 
+import java.sql.ResultSet;
+import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
+import dev.osunolimits.common.MySQL;
 import dev.osunolimits.modules.osr.OsrParser.OsrData;
 import dev.osunolimits.modules.osr.OsrParser.ReplayFrame;
 import dev.osunolimits.modules.osr.OsuFileParser.OsuData;
@@ -50,6 +53,12 @@ public final class AnticheatChecks {
     /** game: the counts of the score as the server saved them (n300, n100, n50, nmiss, ngeki, nkatu), or null */
     public static Map<String, Object> run(OsrData osr, OsuData osu, int mods, AnalysisResult analysis, int mode,
                                           Map<String, Integer> game) {
+        return run(osr, osu, mods, analysis, mode, game, false);
+    }
+
+    /** lazer: a score sent by lazer; the server keeps only the frames of a replay, without the game version */
+    public static Map<String, Object> run(OsrData osr, OsuData osu, int mods, AnalysisResult analysis, int mode,
+                                          Map<String, Integer> game, boolean lazer) {
         Map<String, Object> out = new LinkedHashMap<>();
         double rate = ReplayAnalyzer.clockRate(mods);
         boolean relax = (mods & 128) != 0;
@@ -67,7 +76,7 @@ public final class AnticheatChecks {
             // lazer judges notes its own way (no notelock like stable, sliders scored differently), so
             // where the player falls behind in a stream the analyzer finds misses that lazer gave as
             // 100s or 50s: the difference says nothing about the player there
-            if (osr.getGameVersion() >= LAZER_VERSION) {
+            if (lazer || osr.getGameVersion() >= LAZER_VERSION) {
                 c.put("lazer", true);
                 if ("suspicious".equals(c.get("verdict"))) c.put("verdict", "info");
             }
@@ -448,6 +457,15 @@ public final class AnticheatChecks {
         else verdict = "suspicious";
         out.put("verdict", verdict);
         return out;
+    }
+
+    /** Whether bancho saved this score from lazer; false also where bancho has no lazer_scores table. */
+    public static boolean fromLazer(MySQL mysql, long scoreId) {
+        try (ResultSet rs = mysql.Query("SELECT 1 FROM lazer_scores WHERE score_id = ?", String.valueOf(scoreId))) {
+            return rs != null && rs.next();
+        } catch (SQLException e) {
+            return false;
+        }
     }
 
     private static String category(int mode, String v) {
