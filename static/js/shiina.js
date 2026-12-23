@@ -1224,7 +1224,7 @@ function initPinnedSortable() {
     });
 }
 
-// music preview on the beatmap list (official sets only, from b.ppy.sh)
+// music preview on the beatmap list (official sets from b.ppy.sh, BSS sets from bancho)
 let shiinaPreviewAudio = null, shiinaPreviewBtn = null;
 function shiinaPreviewStop() {
     if (shiinaPreviewAudio) shiinaPreviewAudio.pause();

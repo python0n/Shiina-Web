@@ -44,13 +44,11 @@
                 </div>
 
                 <div class="osu-beatmap-actions">
-                    <#if !set.bss>
-                    <button type="button" class="osu-action-btn shiina-preview-btn" data-preview="https://b.ppy.sh/preview/${set.set_id?c}.mp3"
+                    <button type="button" class="osu-action-btn shiina-preview-btn" data-preview="<#if set.bss>https://c.taksiegra.ovh/api/v1/bss<#else>https://b.ppy.sh</#if>/preview/${set.set_id?c}.mp3"
                             title="${t["beatmaps.preview"]}" aria-label="${t["beatmaps.preview"]}"
                             onclick="event.stopPropagation(); shiinaPreview(this);">
                         <i class="fas fa-play"></i>
                     </button>
-                    </#if>
                     <a download href="<#if set.bss>https://c.taksiegra.ovh/d/${set.set_id?c}<#else>https://osu.direct/api/d/${set.set_id?c}</#if>"
                        class="osu-action-btn osu-download-btn"
                        title="${t["beatmap.download"]}"
