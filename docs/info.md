@@ -97,7 +97,7 @@ Over the next year the server put together over the holidays grew into something
 
 ## TSG lazer
 
-A year after the server started, on Christmas Eve again, taksiegra gets a client of its own: [TSG lazer](/docs/lazer).
+A year after the server started, the day before Christmas Eve, taksiegra gets a client of its own: [TSG lazer](/docs/lazer).
 
 The official osu!lazer can't connect to servers like this one, and lazer and stable talk to a server in completely different ways. A second server with separate accounts and rankings could have been put next to the first one, but then everybody would have two profiles. Instead there is a **gateway**: a small server that speaks lazer to the client and takes the data from the same bancho as stable. It keeps no scores of its own.
 

@@ -10,7 +10,7 @@ behindLogin:false
 What taksiegra saves about you, why, who can see it and how to delete it.
 
 > [!NOTE]
-> This document applies from 24.12.2026. Before that it was a part of the [rules](/docs/rules).
+> This document applies from 23.12.2026. Before that it was a part of the [rules](/docs/rules).
 
 ## What the server stores
 

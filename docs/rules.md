@@ -10,7 +10,7 @@ behindLogin:false
 taksiegra is a private osu! server run by one person for friends and anyone who wants to join. There are only a few rules and most of them are common sense. By creating an account you accept them. What the server saves about you is described in a separate document, [Privacy](/docs/privacy).
 
 > [!NOTE]
-> These rules apply from 30.10.2026, last changed 24.12.2026. Scores and accounts from before 30.10.2026 stay as they are.
+> These rules apply from 30.10.2026, last changed 23.12.2026. Scores and accounts from before 30.10.2026 stay as they are.
 
 ## Accounts
 
@@ -35,7 +35,8 @@ TSG lazer has cheats of its own (such as aim assist and timewarp) that you turn 
 
 - use only the cheats built into TSG lazer, turned on in mod select,
 - don't try to sneak such a score into the normal rankings,
-- don't use them in tournaments or matches unless the host clearly allows it.
+- don't use them in tournaments or matches unless the host clearly allows it,
+- play Flashlight, also with Flashlight Remover, only on maps below 7 stars, counted with mods (e.g. DT and HR). The admin removes scores over the limit.
 
 Scores with cheats are marked, have [rankings](/leaderboard?mode=12) and a profile tab of their own, give no medals and take nobody's #1 in the normal modes. A cheat used in any other way is ordinary cheating.
 

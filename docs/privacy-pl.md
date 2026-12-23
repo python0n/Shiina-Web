@@ -10,7 +10,7 @@ behindLogin:false
 Co taksiegra o tobie zapisuje, po co, kto to widzi i jak to usunąć.
 
 > [!NOTE]
-> Ten dokument obowiązuje od 24.12.2026. Wcześniej był częścią [regulaminu](/docs/rules).
+> Ten dokument obowiązuje od 23.12.2026. Wcześniej był częścią [regulaminu](/docs/rules).
 
 ## Co serwer przechowuje
 

@@ -10,7 +10,7 @@ behindLogin:false
 taksiegra to prywatny serwer osu! prowadzony przez jedną osobę dla znajomych i wszystkich chętnych. Zasad jest niewiele i większość z nich to zdrowy rozsądek. Zakładając konto, akceptujesz poniższe punkty. Co serwer o tobie zapisuje, opisuje osobny dokument [Prywatność](/docs/privacy).
 
 > [!NOTE]
-> Regulamin obowiązuje od 30.10.2026, ostatnia zmiana 24.12.2026. Wyniki i konta sprzed 30.10.2026 zostają bez zmian.
+> Regulamin obowiązuje od 30.10.2026, ostatnia zmiana 23.12.2026. Wyniki i konta sprzed 30.10.2026 zostają bez zmian.
 
 ## Konto
 
@@ -35,7 +35,8 @@ TSG lazer ma własne cheaty (np. aim assist i timewarp), które włącza się ja
 
 - używasz tylko cheatów wbudowanych w TSG lazer, włączonych w wyborze modów,
 - nie próbujesz przemycić takiego wyniku do zwykłych rankingów,
-- nie używasz ich w turniejach ani meczach, chyba że organizator wyraźnie na to pozwoli.
+- nie używasz ich w turniejach ani meczach, chyba że organizator wyraźnie na to pozwoli,
+- z modem Flashlight, także z Flashlight Removerem, grasz tylko mapy poniżej 7 gwiazdek, liczonych razem z modami (np. DT i HR). Wynik ponad limit admin usunie.
 
 Wyniki z cheatami są oznaczone, mają osobne [rankingi](/leaderboard?mode=12) i osobną zakładkę na profilu, nie dają medali i nie zabierają nikomu miejsc #1 w zwykłych trybach. Cheat użyty w jakikolwiek inny sposób to zwykłe oszustwo.
 
