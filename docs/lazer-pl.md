@@ -37,6 +37,10 @@ Gra sama sprawdza, czy jest nowa wersja, i pobiera ją w tle. Po pobraniu klikni
 
 TSG Lazer ma własny folder na mapy, skiny i ustawienia. Nie rusza zwykłego osu! ani oficjalnego osu!lazer i możesz mieć wszystkie naraz. Przy pierwszym uruchomieniu kreator proponuje import map i skinów z osu! (stable).
 
+### Tablet
+
+Jeśli używasz własnego OpenTabletDrivera, wyłącz tablet w ustawieniach gry (Ustawienia, Sterowanie, Tablet). Inaczej działają dwa sterowniki naraz i kursor może się spóźniać albo skakać. Na Linuksie włącz też w ustawieniach myszy opcję „High precision mouse”.
+
 ## Co jest wspólne ze stable
 
 - **Konto i hasło** - te same co na stronie i w stable. Nowe konto zakładasz [na stronie](/register).

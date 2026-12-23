@@ -37,6 +37,10 @@ The game checks for a new version by itself and downloads it in the background. 
 
 TSG Lazer has its own folder for maps, skins and settings. It does not touch normal osu! or the official osu!lazer, and you can have all of them at once. On the first start a wizard offers to import maps and skins from osu! (stable).
 
+### Tablet
+
+If you use your own OpenTabletDriver, turn the tablet off in the settings of the game (Settings, Input, Tablet). Otherwise two drivers work at once and the cursor can be late or jump. On Linux also turn on "High precision mouse" in the mouse settings.
+
 ## What is shared with stable
 
 - **Account and password**: the same as on the website and in stable. You create a new account [on the website](/register).
