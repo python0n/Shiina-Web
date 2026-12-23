@@ -15,7 +15,7 @@ Register at **https://osu.taksiegra.ovh**. Registering from inside the game is d
 ### 2. Pick a client
 
 - **osu! (stable)**: your normal install with one flag, described below.
-- **TSG lazer**: our own client based on osu!lazer. The installer and a guide are on the [TSG lazer](/docs/lazer) page.
+- **TSG Lazer**: our own client based on osu!lazer. The installer and a guide are on the [TSG Lazer](/docs/lazer) page.
 
 Your account, scores, friends and rankings are shared, so you can use both. The official osu!lazer does not connect to taksiegra.
 

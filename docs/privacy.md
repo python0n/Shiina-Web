@@ -25,10 +25,10 @@ The server only collects what it needs to run and to enforce the [rules](/docs/r
 | Comments and private messages | Comments on the website, delivering messages, conversation history in the website chat |
 | Latest messages of public channels (7 days) | Channel history in the website chat |
 | Chat of multiplayer matches | Match history, visible only to the staff |
-| Tags you give to maps in TSG lazer | Describing maps in the game. Others see the number of votes, not names. |
+| Tags you give to maps in TSG Lazer | Describing maps in the game. Others see the number of votes, not names. |
 | Screenshots uploaded from the game | A link to show to others. Anyone who knows the address can see it. |
-| Reports of players and comments from TSG lazer | Reviewed by the staff |
-| TSG lazer errors: description of the error, game version, system, map, mods and the last lines of the game log | Fixing the game. The game sends them on its own when something breaks. The name of your user folder is removed before a report leaves your computer. |
+| Reports of players and comments from TSG Lazer | Reviewed by the staff |
+| TSG Lazer errors: description of the error, game version, system, map, mods and the last lines of the game log | Fixing the game. The game sends them on its own when something breaks. The name of your user folder is removed before a report leaves your computer. |
 | Notifications (e.g. an accepted replay or a lost #1) | The bell on the website |
 | IP address and client version when you log in from the game (last 90 days) | Security and abuse detection |
 | Hashes of hardware identifiers sent by the osu! client (network adapter, disk, installation) | Detecting undeclared second accounts. The server only receives hashes, never the raw values. |
@@ -58,7 +58,7 @@ There are no advertising or tracking cookies, which is why there is no cookie ba
 - **catboy.best and osu.direct**: the sources of beatmaps downloaded in game and on the website. Downloads go through the taksiegra server, so they see the server's address, not yours.
 - **DB-IP**: the server looks up your country from your IP address in their database, which is stored on the taksiegra server, so your address isn't sent anywhere. Database: [IP Geolocation by DB-IP](https://db-ip.com), licensed under CC BY 4.0.
 - **Brevo**: sends the password reset and password changed e-mails. It receives your e-mail address, username and the e-mail itself.
-- **osu! (ppy.sh)**: map covers and music previews on the website and in TSG lazer load straight from the osu! servers, so they see your IP address.
+- **osu! (ppy.sh)**: map covers and music previews on the website and in TSG Lazer load straight from the osu! servers, so they see your IP address.
 - **YouTube**: videos that players put on their profile pages load from YouTube's servers (youtube-nocookie.com). When you view such a profile, YouTube sees your IP address.
 
 ## Your data

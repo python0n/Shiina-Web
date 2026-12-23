@@ -1,13 +1,13 @@
 placeholder
 icon:fa-solid fa-gamepad
 route:lazer-pl
-krz  :TSG lazer
-title:TSG lazer
+krz  :TSG Lazer
+title:TSG Lazer
 navbar:false
 footer:true
 behindLogin:false
 
-TSG lazer to własny klient taksiegra, zrobiony na bazie osu!lazer. Grasz na nim tym samym kontem co w stable, a wyniki trafiają do tych samych rankingów. Do tego ma tryb [TSG!cheat](/leaderboard?mode=12).
+TSG Lazer to własny klient taksiegra, zrobiony na bazie osu!lazer. Grasz na nim tym samym kontem co w stable, a wyniki trafiają do tych samych rankingów. Do tego ma tryb [TSG!cheat](/leaderboard?mode=12).
 
 ## Pobieranie
 
@@ -18,7 +18,7 @@ TSG lazer to własny klient taksiegra, zrobiony na bazie osu!lazer. Grasz na nim
 
 Każdy plik ma około 190 MB. Na macOS i telefony na razie nie ma wersji.
 
-**Windows:** uruchom plik. Gra zainstaluje się sama, bez uprawnień administratora, i doda skrót **TSG lazer** na pulpicie i w menu Start. Windows może pokazać ostrzeżenie „System Windows ochronił ten komputer”, bo instalator nie ma płatnego podpisu. Kliknij „Więcej informacji”, a potem „Uruchom mimo to”.
+**Windows:** uruchom plik. Gra zainstaluje się sama, bez uprawnień administratora, i doda skrót **TSG Lazer** na pulpicie i w menu Start. Windows może pokazać ostrzeżenie „System Windows ochronił ten komputer”, bo instalator nie ma płatnego podpisu. Kliknij „Więcej informacji”, a potem „Uruchom mimo to”.
 
 **Linux:** nadaj plikowi prawo do uruchamiania i go włącz:
 
@@ -35,7 +35,7 @@ Gra sama sprawdza, czy jest nowa wersja, i pobiera ją w tle. Po pobraniu klikni
 
 ### Oddzielnie od innych osu!
 
-TSG lazer ma własny folder na mapy, skiny i ustawienia. Nie rusza zwykłego osu! ani oficjalnego osu!lazer i możesz mieć wszystkie naraz. Przy pierwszym uruchomieniu kreator proponuje import map i skinów z osu! (stable).
+TSG Lazer ma własny folder na mapy, skiny i ustawienia. Nie rusza zwykłego osu! ani oficjalnego osu!lazer i możesz mieć wszystkie naraz. Przy pierwszym uruchomieniu kreator proponuje import map i skinów z osu! (stable).
 
 ## Co jest wspólne ze stable
 
@@ -45,6 +45,8 @@ TSG lazer ma własny folder na mapy, skiny i ustawienia. Nie rusza zwykłego osu
 - **Znajomi, blokady, ulubione, komentarze i klany.**
 - **Lista osób online** - gracze obu klientów widzą się nawzajem.
 - **Mapy z serwera** - także te wysłane przez graczy (BSS).
+- **Punkty, celność, ocena i pp w trakcie gry** - liczone tak samo jak w rankingach. Wyjątek to ranking lokalny, w nim punkty, celność i ocena są z lazera.
+- **Status na Discordzie** - pokazuje, w co grasz. Wyłączysz go w ustawieniach gry, w sekcji Online.
 
 ## Mody
 
@@ -77,4 +79,4 @@ Błędy gry wysyłają się same i trafiają do admina. Co dokładnie jest w rap
 
 ---
 
-TSG lazer jest zrobiony na bazie [osu!](https://github.com/ppy/osu) od ppy i społeczności, na licencji MIT. Nie jest oficjalnym klientem osu!, więc błędów z niego nie zgłaszaj do ppy.
+TSG Lazer jest zrobiony na bazie [osu!](https://github.com/ppy/osu) od ppy i społeczności, na licencji MIT. Nie jest oficjalnym klientem osu!, więc błędów z niego nie zgłaszaj do ppy.

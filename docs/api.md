@@ -52,7 +52,7 @@ The `mode` parameter takes:
 
 Values `7`, `9`, `10` and `11` don't exist in the game, and endpoints returning scores or rankings answer `400` for them.
 
-Scores from [TSG lazer](/docs/lazer) are in the same modes as scores from stable. TSG!cheat scores and rankings are not in the API, only [on the website](/leaderboard?mode=12).
+Scores from [TSG Lazer](/docs/lazer) are in the same modes as scores from stable. TSG!cheat scores and rankings are not in the API, only [on the website](/leaderboard?mode=12).
 
 ### Mods
 
@@ -62,7 +62,7 @@ The `mods` parameter takes acronyms (`HDDT`) or the osu! number (`72`). By defau
 
 Beatmap `status`: `-1` not submitted, `0` pending, `1` update available, `2` ranked, `3` approved, `4` qualified, `5` loved.
 
-Score `status`: `0` failed, `1` submitted, `2` the player's best score on the map, `4` played in TSG lazer with mods that don't count (no pp).
+Score `status`: `0` failed, `1` submitted, `2` the player's best score on the map, `4` played in TSG Lazer with mods that don't count (no pp).
 
 ## Players
 

@@ -1,13 +1,13 @@
 placeholder
 icon:fa-solid fa-gamepad
 route:lazer
-krz  :TSG lazer
-title:TSG lazer
+krz  :TSG Lazer
+title:TSG Lazer
 navbar:true
 footer:true
 behindLogin:false
 
-TSG lazer is taksiegra's own client, based on osu!lazer. You play on it with the same account as in stable, and your scores go to the same rankings. It also has the [TSG!cheat](/leaderboard?mode=12) mode.
+TSG Lazer is taksiegra's own client, based on osu!lazer. You play on it with the same account as in stable, and your scores go to the same rankings. It also has the [TSG!cheat](/leaderboard?mode=12) mode.
 
 ## Download
 
@@ -18,7 +18,7 @@ TSG lazer is taksiegra's own client, based on osu!lazer. You play on it with the
 
 Each file is about 190 MB. There is no version for macOS or phones for now.
 
-**Windows:** run the file. The game installs itself without administrator rights and adds a **TSG lazer** shortcut to the desktop and the Start Menu. Windows may show "Windows protected your PC", because the installer has no paid signature. Click "More info" and then "Run anyway".
+**Windows:** run the file. The game installs itself without administrator rights and adds a **TSG Lazer** shortcut to the desktop and the Start Menu. Windows may show "Windows protected your PC", because the installer has no paid signature. Click "More info" and then "Run anyway".
 
 **Linux:** make the file executable and run it:
 
@@ -35,7 +35,7 @@ The game checks for a new version by itself and downloads it in the background. 
 
 ### Separate from other osu!
 
-TSG lazer has its own folder for maps, skins and settings. It does not touch normal osu! or the official osu!lazer, and you can have all of them at once. On the first start a wizard offers to import maps and skins from osu! (stable).
+TSG Lazer has its own folder for maps, skins and settings. It does not touch normal osu! or the official osu!lazer, and you can have all of them at once. On the first start a wizard offers to import maps and skins from osu! (stable).
 
 ## What is shared with stable
 
@@ -45,6 +45,8 @@ TSG lazer has its own folder for maps, skins and settings. It does not touch nor
 - **Friends, blocks, favourites, comments and clans.**
 - **The list of online players**: players of both clients see each other.
 - **Maps from the server**, also the ones uploaded by players (BSS).
+- **Score, accuracy, grade and pp during a play**: counted the same way as in the rankings. The local leaderboard is an exception, its score, accuracy and grade are those of lazer.
+- **Discord status**: shows what you are playing. You can turn it off in the settings of the game, in the Online section.
 
 ## Mods
 
@@ -77,4 +79,4 @@ Errors of the game are sent by themselves and reach the admin. [Privacy](/docs/p
 
 ---
 
-TSG lazer is based on [osu!](https://github.com/ppy/osu) by ppy and the community, under the MIT licence. It is not an official osu! client, so please don't report its bugs to ppy.
+TSG Lazer is based on [osu!](https://github.com/ppy/osu) by ppy and the community, under the MIT licence. It is not an official osu! client, so please don't report its bugs to ppy.

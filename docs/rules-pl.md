@@ -22,7 +22,7 @@ taksiegra to prywatny serwer osu! prowadzony przez jedną osobę dla znajomych i
 ## Uczciwa gra
 
 - Zakazane są cheaty i wszystko, co gra za ciebie albo zmienia rozgrywkę: aim assist, relax/autopilot w zwykłych trybach, zmiana prędkości gry, edytowanie powtórek, podrabianie wyników. Jedyny wyjątek to [TSG!cheat](#tsgcheat), opisany niżej.
-- Grasz na zwykłym osu! z flagą `-devserver` albo na naszym kliencie [TSG lazer](/docs/lazer), tak jak opisuje [instrukcja łączenia](/docs/connect). Inne zmodyfikowane klienty są zakazane, przerobiony TSG lazer też.
+- Grasz na zwykłym osu! z flagą `-devserver` albo na naszym kliencie [TSG Lazer](/docs/lazer), tak jak opisuje [instrukcja łączenia](/docs/connect). Inne zmodyfikowane klienty są zakazane, przerobiony TSG Lazer też.
 - Dozwolone są skórki, tablet, mysz, dowolna klawiatura oraz nakładki, które tylko odczytują dane z gry (np. tosu).
 - Tryby Relax i Autopilot na serwerze mają osobne rankingi i liczą się tylko tam.
 
@@ -31,9 +31,9 @@ taksiegra to prywatny serwer osu! prowadzony przez jedną osobę dla znajomych i
 
 ### TSG!cheat
 
-TSG lazer ma własne cheaty (np. aim assist i timewarp), które włącza się jak mody. To osobna zabawa z osobnym rankingiem i nikt nie dostanie za nią restrykcji, o ile:
+TSG Lazer ma własne cheaty (np. aim assist i timewarp), które włącza się jak mody. To osobna zabawa z osobnym rankingiem i nikt nie dostanie za nią restrykcji, o ile:
 
-- używasz tylko cheatów wbudowanych w TSG lazer, włączonych w wyborze modów,
+- używasz tylko cheatów wbudowanych w TSG Lazer, włączonych w wyborze modów,
 - nie próbujesz przemycić takiego wyniku do zwykłych rankingów,
 - nie używasz ich w turniejach ani meczach, chyba że organizator wyraźnie na to pozwoli,
 - z modem Flashlight, także z Flashlight Removerem, grasz tylko mapy poniżej 7 gwiazdek, liczonych razem z modami (np. DT i HR). Wynik ponad limit admin usunie.

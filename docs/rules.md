@@ -22,7 +22,7 @@ taksiegra is a private osu! server run by one person for friends and anyone who 
 ## Fair play
 
 - No cheats or anything that plays for you or changes gameplay: aim assist, relax/autopilot in normal modes, game speed changers, edited replays, faked scores. The only exception is [TSG!cheat](#tsgcheat), described below.
-- Play on normal osu! with the `-devserver` flag or on our own client, [TSG lazer](/docs/lazer), as described in the [connection guide](/docs/connect). Other modified clients are not allowed, and neither is a changed TSG lazer.
+- Play on normal osu! with the `-devserver` flag or on our own client, [TSG Lazer](/docs/lazer), as described in the [connection guide](/docs/connect). Other modified clients are not allowed, and neither is a changed TSG Lazer.
 - Skins, tablets, mice, any keyboard and overlays that only read data from the game (such as tosu) are fine.
 - The server's Relax and Autopilot modes have their own rankings and only count there.
 
@@ -31,9 +31,9 @@ taksiegra is a private osu! server run by one person for friends and anyone who 
 
 ### TSG!cheat
 
-TSG lazer has cheats of its own (such as aim assist and timewarp) that you turn on like mods. It is separate fun with a separate ranking, and nobody gets restricted for it as long as you:
+TSG Lazer has cheats of its own (such as aim assist and timewarp) that you turn on like mods. It is separate fun with a separate ranking, and nobody gets restricted for it as long as you:
 
-- use only the cheats built into TSG lazer, turned on in mod select,
+- use only the cheats built into TSG Lazer, turned on in mod select,
 - don't try to sneak such a score into the normal rankings,
 - don't use them in tournaments or matches unless the host clearly allows it,
 - play Flashlight, also with Flashlight Remover, only on maps below 7 stars, counted with mods (e.g. DT and HR). The admin removes scores over the limit.

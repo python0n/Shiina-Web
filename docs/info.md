@@ -93,11 +93,11 @@ Over the next year the server put together over the holidays grew into something
 - **May and June 2026**: the end of CGNAT. The server got its own public IP and a certificate, and support for the tournament client opened the way to tournaments on taksiegra.
 - **October 2026**: the [status page](https://taksiegra.ovh/status/), rules, API documentation, pp reworks and a big clean-up of scores, maps and accounts.
 - **November 2026**: the [pp calculator](/pp), [chat on the website](/chat), encrypted IRC, notifications, password reset by e-mail and a full security review. The system disk died too: the server ran from a spare one for a while and then moved to a new SSD without losing any data. The [replay analyzer](/analyzer) learned all four modes and got a player in the browser and anticheat hints for the staff.
-- **December 2026**: TSG lazer.
+- **December 2026**: TSG Lazer.
 
-## TSG lazer
+## TSG Lazer
 
-A year after the server started, the day before Christmas Eve, taksiegra gets a client of its own: [TSG lazer](/docs/lazer).
+A year after the server started, the day before Christmas Eve, taksiegra gets a client of its own: [TSG Lazer](/docs/lazer).
 
 The official osu!lazer can't connect to servers like this one, and lazer and stable talk to a server in completely different ways. A second server with separate accounts and rankings could have been put next to the first one, but then everybody would have two profiles. Instead there is a **gateway**: a small server that speaks lazer to the client and takes the data from the same bancho as stable. It keeps no scores of its own.
 
@@ -112,8 +112,8 @@ Most of the work went into details:
 
 - **bancho.py-ex** (Python): logging in, scores, pp, multiplayer, IRC and the API.
 - **Shiina-Web** (Java): this website, with profiles, rankings, maps, chat, the analyzer and the staff panel.
-- **tsg-lazer** (Python and C#): the gateway for TSG lazer and the engine that counts scores from lazer.
-- **TSG lazer** (C#): the client based on osu!lazer.
+- **tsg-lazer** (Python and C#): the gateway for TSG Lazer and the engine that counts scores from lazer.
+- **TSG Lazer** (C#): the client based on osu!lazer.
 - **pp-lab**: the pp calculator and reworks.
 - **osz2-service**: handles maps sent from the editor.
 - **The Discord bot**, the status page and daily backups.

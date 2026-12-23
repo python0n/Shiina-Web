@@ -15,7 +15,7 @@ Zarejestruj się na **https://osu.taksiegra.ovh**. Rejestracja z poziomu gry jes
 ### 2. Wybierz klienta
 
 - **osu! (stable)** - twoja zwykła instalacja z jedną flagą, opisana niżej.
-- **TSG lazer** - nasz własny klient na bazie osu!lazer. Instalator i opis są na stronie [TSG lazer](/docs/lazer).
+- **TSG Lazer** - nasz własny klient na bazie osu!lazer. Instalator i opis są na stronie [TSG Lazer](/docs/lazer).
 
 Konto, wyniki, znajomi i rankingi są wspólne, możesz używać obu. Oficjalny osu!lazer nie łączy się z taksiegra.
 

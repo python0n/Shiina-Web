@@ -93,11 +93,11 @@ Przez następny rok z postawionego w święta serwera zrobiło się coś dużo w
 - **Maj i czerwiec 2026** - koniec CGNAT. Serwer dostał własne publiczne IP i certyfikat, a obsługa klienta turniejowego otworzyła drogę do turniejów na taksiegra.
 - **Październik 2026** - [strona statusu](https://taksiegra.ovh/status/), regulamin, dokumentacja API, reworki pp i duże porządki w wynikach, mapach i kontach.
 - **Listopad 2026** - [kalkulator pp](/pp), [czat na stronie](/chat), szyfrowany IRC, powiadomienia, reset hasła przez e-mail i pełny przegląd bezpieczeństwa. Padł też dysk systemowy: serwer przez chwilę działał z zapasowego, a potem przeniósł się na nowy SSD bez utraty danych. [Analizator powtórek](/analyzer) nauczył się wszystkich czterech trybów i dostał odtwarzacz w przeglądarce oraz wskazówki anticheatu dla obsługi.
-- **Grudzień 2026** - TSG lazer.
+- **Grudzień 2026** - TSG Lazer.
 
-## TSG lazer
+## TSG Lazer
 
-Rok po starcie serwera, znowu w wigilię, taksiegra dostaje własnego klienta: [TSG lazer](/docs/lazer).
+Rok po starcie serwera, znowu w wigilię, taksiegra dostaje własnego klienta: [TSG Lazer](/docs/lazer).
 
 Oficjalny osu!lazer nie umie łączyć się z serwerami takimi jak ten, a lazer i stable rozmawiają z serwerem w zupełnie inny sposób. Można było postawić drugi serwer obok, z osobnymi kontami i rankingami, ale wtedy każdy miałby dwa profile. Zamiast tego powstała **bramka**: mały serwer, który z lazerem rozmawia po lazerowemu, a dane bierze z tego samego bancho co stable. Sam nie trzyma żadnych wyników.
 
@@ -112,8 +112,8 @@ Najwięcej pracy poszło w szczegóły:
 
 - **bancho.py-ex** (Python) - logowanie, wyniki, pp, multiplayer, IRC i API.
 - **Shiina-Web** (Java) - ta strona: profile, rankingi, mapy, czat, analizator i panel obsługi.
-- **tsg-lazer** (Python i C#) - bramka dla TSG lazer i silnik, który liczy wyniki z lazera.
-- **TSG lazer** (C#) - klient na bazie osu!lazer.
+- **tsg-lazer** (Python i C#) - bramka dla TSG Lazer i silnik, który liczy wyniki z lazera.
+- **TSG Lazer** (C#) - klient na bazie osu!lazer.
 - **pp-lab** - kalkulator pp i reworki.
 - **osz2-service** - obsługa map wysyłanych z edytora.
 - **Bot na Discorda**, strona statusu i codzienne kopie zapasowe.

@@ -25,10 +25,10 @@ Serwer zbiera tylko to, czego potrzebuje do działania i pilnowania [regulaminu]
 | Komentarze i wiadomości prywatne | Komentarze na stronie, dostarczanie wiadomości, historia rozmów w czacie na stronie |
 | Ostatnie wiadomości z kanałów publicznych (7 dni) | Historia kanałów w czacie na stronie |
 | Czat meczów multiplayer | Historia meczu, widoczna tylko dla obsługi |
-| Tagi, które dajesz mapom w TSG lazer | Opisy map w grze. Inni widzą liczbę głosów, nie nicki. |
+| Tagi, które dajesz mapom w TSG Lazer | Opisy map w grze. Inni widzą liczbę głosów, nie nicki. |
 | Zrzuty ekranu wysłane z gry | Link do pokazania innym. Zobaczy go każdy, kto zna adres. |
-| Zgłoszenia graczy i komentarzy z TSG lazer | Rozpatruje je obsługa |
-| Błędy TSG lazer: opis błędu, wersja gry, system, mapa, mody i ostatnie linie logu gry | Naprawianie gry. Gra wysyła je sama, gdy coś się zepsuje. Nazwa twojego folderu użytkownika jest usuwana, zanim raport opuści komputer. |
+| Zgłoszenia graczy i komentarzy z TSG Lazer | Rozpatruje je obsługa |
+| Błędy TSG Lazer: opis błędu, wersja gry, system, mapa, mody i ostatnie linie logu gry | Naprawianie gry. Gra wysyła je sama, gdy coś się zepsuje. Nazwa twojego folderu użytkownika jest usuwana, zanim raport opuści komputer. |
 | Powiadomienia (np. o zaakceptowanym replayu albo zabranym #1) | Dzwonek na stronie |
 | Adres IP i wersja klienta przy logowaniu z gry (z ostatnich 90 dni) | Bezpieczeństwo i wykrywanie nadużyć |
 | Skróty identyfikatorów sprzętu wysyłane przez klienta osu! (karty sieciowej, dysku, instalacji) | Wykrywanie niezgłoszonych drugich kont. Serwer dostaje tylko skróty (hashe), nie same numery. |
@@ -58,7 +58,7 @@ Nie ma ciasteczek reklamowych ani śledzących, dlatego strona nie pokazuje bane
 - **catboy.best i osu.direct** - źródła map pobieranych w grze i na stronie. Pobieranie idzie przez serwer taksiegra, więc widzą adres serwera, nie twój.
 - **DB-IP** - kraj na podstawie adresu IP serwer sprawdza w ich bazie, która leży na serwerze taksiegra, więc twój adres nie jest nigdzie wysyłany. Baza: [IP Geolocation by DB-IP](https://db-ip.com), licencja CC BY 4.0.
 - **Brevo** - wysyła maile z resetem hasła i potwierdzeniem zmiany hasła. Dostaje twój adres e-mail, nick i treść maila.
-- **osu! (ppy.sh)** - okładki i podglądy muzyki map na stronie i w TSG lazer ładują się prosto z serwerów osu!, więc widzą one twój adres IP.
+- **osu! (ppy.sh)** - okładki i podglądy muzyki map na stronie i w TSG Lazer ładują się prosto z serwerów osu!, więc widzą one twój adres IP.
 - **YouTube** - filmy, które gracze wstawiają na swoje strony profilu, ładują się z serwerów YouTube (youtube-nocookie.com). Gdy oglądasz taki profil, YouTube widzi twój adres IP.
 
 ## Twoje dane
