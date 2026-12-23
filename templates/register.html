@@ -55,7 +55,7 @@
                             <label>${t["auth.password"]}</label>
                             <div class="input-group">
                                 <span class="input-group-text"><i class="fa-solid fa-lock"></i></span>
-                                <input required name="password" type="password" minlength="8" maxlength="32" class="form-control" placeholder="${t["auth.password"]}" aria-label="${t["auth.password"]}" aria-describedby="add-on-1">
+                                <input required name="password" type="password" minlength="8" pattern=".{8,32}" title="${t["auth.password_hint"]}" class="form-control" placeholder="${t["auth.password"]}" aria-label="${t["auth.password"]}" aria-describedby="add-on-1">
                             </div>
                             <div class="form-text small text-muted">${t["auth.password_hint"]}</div>
                         </div>
