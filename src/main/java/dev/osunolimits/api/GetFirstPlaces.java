@@ -8,6 +8,7 @@ import dev.osunolimits.modules.ShiinaRoute.ShiinaRequest;
 import dev.osunolimits.modules.utils.MySQLRoute;
 import dev.osunolimits.utils.LazerRelease;
 import dev.osunolimits.utils.Validation;
+import dev.osunolimits.utils.osu.LazerMods;
 import dev.osunolimits.utils.osu.OsuConverter;
 import lombok.Data;
 import spark.Request;
@@ -39,7 +40,8 @@ public class GetFirstPlaces extends MySQLRoute {
     private static String getFirstPlacesQuery(boolean byPp, String sort) {
         return "SELECT s.id AS score_id, s.userid, s.map_md5, " +
             "m.id AS map_id, m.set_id AS map_set_id, m.filename AS map_name, " +
-            "s.score AS max_score, s.pp, s.acc, s.mods, s.grade, s.play_time " +
+            "s.score AS max_score, s.pp, s.acc, s.mods, s.grade, s.play_time, " +
+            "(SELECT JSON_EXTRACT(l.data, '$.mods') FROM lazer_scores l WHERE l.score_id = s.id) AS lazer_mods " +
             firstPlacesFrom(byPp) +
             "ORDER BY s.play_time " + sort + " LIMIT ? OFFSET ?;";
     }
@@ -103,6 +105,10 @@ public class GetFirstPlaces extends MySQLRoute {
             firstPlace.setPp(firstPlacesQuery.getFloat("pp"));
             firstPlace.setAcc(firstPlacesQuery.getFloat("acc"));
             firstPlace.setMods(OsuConverter.convertMods(firstPlacesQuery.getInt("mods")));
+            if (LazerRelease.isPublic() || LazerRelease.isCheatMode(mode)) {
+                java.util.List<String> lazerMods = LazerMods.labels(firstPlacesQuery.getString("lazer_mods"));
+                if (!lazerMods.isEmpty()) firstPlace.setMods(lazerMods.toArray(new String[0]));
+            }
             firstPlace.setGrade(firstPlacesQuery.getString("grade"));
             firstPlace.setPlay_time(firstPlacesQuery.getString("play_time"));
             firstPlaces.add(firstPlace);
