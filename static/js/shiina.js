@@ -482,6 +482,10 @@ function loadFirstPlaces(apiUrl, firstLoad = true) {
 }
 
 
+function changeBestScoresClient() {
+    loadBestScores(reqUrlScores, true);
+}
+
 function loadBestScores(apiUrl, firstLoad = true) {
     let offset = document.getElementById('offsetBestScores');
 
@@ -489,7 +493,8 @@ function loadBestScores(apiUrl, firstLoad = true) {
         offset.value = 0;
     }
 
-    apiUrl += offset.value + '&scope=best';
+    let client = document.getElementById('bestScoresClient')?.value || '';
+    apiUrl += offset.value + '&scope=best' + (client ? '&client=' + client : '');
 
     fetch(apiUrl)
         .then(response => response.json())
@@ -497,10 +502,11 @@ function loadBestScores(apiUrl, firstLoad = true) {
 
             let container = document.getElementById('bestScores');
 
-            if(!data.hasNextPage) {
-                let btn = document.getElementById('bestScoresButton');
-                btn.classList.add('disabled');
-            }
+            // the filter was changed again before the answer came
+            if((document.getElementById('bestScoresClient')?.value || '') !== client) return;
+
+            document.getElementById('bestScoresButton').classList.toggle('disabled', !data.hasNextPage);
+            document.getElementById('bestScoresEmpty')?.classList.toggle('d-none', !firstLoad || data.scores.length > 0);
 
             if(firstLoad)
                 container.innerHTML = '';

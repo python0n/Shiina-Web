@@ -3,6 +3,13 @@
         <h5 class="mb-0 me-3 text-muted text-uppercase fw-bold" style="font-size: 0.9rem; letter-spacing: 0.05em;">
             <i class="fas fa-trophy me-2 text-warning"></i>
             ${t["profile.best_scores"]}
+            <#if lazerVisible?? && lazerVisible && mode lt 12>
+            <select id="bestScoresClient" onchange="changeBestScoresClient()" aria-label="${t["profile.client"]}" autocomplete="off" class="form-select form-select-sm ms-2" style="width:auto;display:inline-block;">
+                <option value="">${t["profile.client_all"]}</option>
+                <option value="stable">stable</option>
+                <option value="lazer">lazer</option>
+            </select>
+            </#if>
         </h5>
         <div class="flex-grow-1"
             style="height: 1px; background: linear-gradient(90deg, rgba(255,255,255,0.2) 0%, transparent 100%);"></div>
@@ -16,6 +23,7 @@
             </div>
         </div>
     </div>
+    <p id="bestScoresEmpty" class="text-muted d-none">${t["profile.client_none"]}</p>
     <div>
         <button onclick="loadMoreScores()" id="bestScoresButton" class="btn btn-primary btn-lg">${t["common.load_more"]}</button>
     </div>

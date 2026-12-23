@@ -36,7 +36,21 @@ public class GetPlayerScores extends MySQLRoute {
         "LEFT JOIN lazer_scores l ON l.score_id = s.id " +
         "WHERE s.userid = ? AND s.mode = ? AND s.status = 2 AND m.status = 2 " + 
         "ORDER BY s.pp DESC LIMIT ? OFFSET ?;";
-    
+
+    // only stable or only lazer: place is the one among all best scores, the weight of pp depends on it
+    private static String bestOfClient(boolean lazer) {
+        return "SELECT * FROM (" +
+            "SELECT s.id AS score_id, s.userid, s.map_md5, m.id AS map_id, " +
+            "m.set_id AS map_set_id, m.filename AS map_name, s.score AS max_score, " +
+            "s.pp, s.acc, s.mods, s.grade, s.play_time, s.pinned, JSON_EXTRACT(l.data, '$.mods') AS lazer_mods, " +
+            "l.score_id IS NOT NULL AS is_lazer, ROW_NUMBER() OVER (ORDER BY s.pp DESC, s.id) - 1 AS place " +
+            "FROM scores s " +
+            "JOIN maps m ON s.map_md5 = m.md5 " +
+            "LEFT JOIN lazer_scores l ON l.score_id = s.id " +
+            "WHERE s.userid = ? AND s.mode = ? AND s.status = 2 AND m.status = 2 " +
+            ") best WHERE is_lazer = " + (lazer ? 1 : 0) + " ORDER BY place LIMIT ? OFFSET ?;";
+    }
+
 
     private final String GET_PLAYER_SCORES_PINNED =
         "SELECT s.id AS score_id, s.userid, s.map_md5, m.id AS map_id, " +
@@ -92,6 +106,12 @@ public class GetPlayerScores extends MySQLRoute {
 
         String getScoresQuery = scope.equals("recent") ? GET_PLAYER_SCORES_RECENT : (scope.equals("pinned") ? GET_PLAYER_SCORES_PINNED : GET_PLAYER_SCORES_BEST);
 
+        // stable or lazer only, anything else shows both
+        String client = req.queryParams("client");
+        boolean byClient = scope.equals("best") && LazerRelease.visible(shiina)
+                && ("stable".equals(client) || "lazer".equals(client));
+        if (byClient) getScoresQuery = bestOfClient("lazer".equals(client));
+
         ArrayList<PlayerScore> playerScores = new ArrayList<>();
         PlayerScoresResponse response = new PlayerScoresResponse();
 
@@ -103,6 +123,7 @@ public class GetPlayerScores extends MySQLRoute {
         while (scoresQuery.next()) {
             PlayerScore score = new PlayerScore();
             if (isBest) {
+                if (byClient) iteration = scoresQuery.getInt("place");
                 score.setWeight(Math.floor(Math.pow(0.95, iteration) * 100));
                 score.setWeight_pp(Math.round(Math.pow(0.95, iteration) * scoresQuery.getFloat("pp")));
             }
