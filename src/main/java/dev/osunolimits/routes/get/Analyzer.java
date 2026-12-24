@@ -115,7 +115,7 @@ public class Analyzer extends Shiina {
             Map<String, Object> score = new HashMap<>();
             int scoreId = rs.getInt("id");
             score.put("id", scoreId);
-            score.put("score", rs.getInt("score"));
+            score.put("score", rs.getLong("score"));
             score.put("acc", String.format("%.2f", rs.getFloat("acc")));
             score.put("grade", rs.getString("grade"));
             score.put("pp", String.format("%.0f", rs.getFloat("pp")));
@@ -259,7 +259,7 @@ public class Analyzer extends Shiina {
         score.put("acc", String.format("%.2f", rs.getFloat("acc")));
         score.put("grade", rs.getString("grade"));
         score.put("pp", String.format("%.0f", rs.getFloat("pp")));
-        score.put("score", rs.getInt("score"));
+        score.put("score", rs.getLong("score"));
         score.put("max_combo", rs.getInt("max_combo"));
         score.put("nmiss", rs.getInt("nmiss"));
         score.put("n300", rs.getInt("n300"));

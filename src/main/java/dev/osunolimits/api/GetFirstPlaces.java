@@ -101,7 +101,7 @@ public class GetFirstPlaces extends MySQLRoute {
             firstPlace.setMap_id(firstPlacesQuery.getInt("map_id"));
             firstPlace.setMap_set_id(firstPlacesQuery.getInt("map_set_id"));
             firstPlace.setMap_name(firstPlacesQuery.getString("map_name"));
-            firstPlace.setMax_score(firstPlacesQuery.getInt("max_score"));
+            firstPlace.setMax_score(firstPlacesQuery.getLong("max_score"));
             firstPlace.setPp(firstPlacesQuery.getFloat("pp"));
             firstPlace.setAcc(firstPlacesQuery.getFloat("acc"));
             firstPlace.setMods(OsuConverter.convertMods(firstPlacesQuery.getInt("mods")));
@@ -147,7 +147,7 @@ public class GetFirstPlaces extends MySQLRoute {
         private int map_id;
         private int map_set_id;
         private String map_name;
-        private int max_score;
+        private long max_score;
         private float pp;
         private float acc;
         private String[] mods;

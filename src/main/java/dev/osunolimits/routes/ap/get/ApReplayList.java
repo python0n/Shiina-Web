@@ -53,7 +53,7 @@ public class ApReplayList extends Shiina {
             r.put("player_name", rs.getString("player_name"));
             r.put("mode", rs.getInt("mode"));
             r.put("mods", rs.getInt("mods"));
-            r.put("score", rs.getInt("score"));
+            r.put("score", rs.getLong("score"));
             r.put("max_combo", rs.getInt("max_combo"));
             r.put("acc", String.format("%.2f", rs.getFloat("acc")));
             r.put("grade", rs.getString("grade"));

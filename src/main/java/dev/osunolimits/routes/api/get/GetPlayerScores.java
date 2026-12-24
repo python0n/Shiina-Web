@@ -134,7 +134,7 @@ public class GetPlayerScores extends MySQLRoute {
             score.setMap_id(scoresQuery.getInt("map_id"));
             score.setMap_set_id(scoresQuery.getInt("map_set_id"));
             score.setMap_name(scoresQuery.getString("map_name"));
-            score.setMax_score(scoresQuery.getInt("max_score"));
+            score.setMax_score(scoresQuery.getLong("max_score"));
             score.setPp(scoresQuery.getFloat("pp"));
             score.setAcc(scoresQuery.getFloat("acc"));
             score.setMods(OsuConverter.convertMods(scoresQuery.getInt("mods")));  // Parse mods
@@ -178,7 +178,7 @@ public class GetPlayerScores extends MySQLRoute {
         private String map_name;
         private double weight;
         private double weight_pp;
-        private int max_score;
+        private long max_score;
         private float pp;
         private float acc;
         private String[] mods;
