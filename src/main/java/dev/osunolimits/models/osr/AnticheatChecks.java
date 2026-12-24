@@ -338,6 +338,7 @@ public final class AnticheatChecks {
     static Map<String, Object> aim(List<ReplayFrame> frames, AnalysisResult a) {
         Map<String, Object> out = new LinkedHashMap<>();
         double radius = a.getRadius() > 0 ? a.getRadius() : 40;
+        frames = spaced(frames);
         double sum = 0;
         int hits = 0;
         for (NoteResult n : a.getNoteResults()) {
@@ -357,14 +358,26 @@ public final class AnticheatChecks {
         out.put("hits", hits);
         out.put("centre", Math.round(centre));
         out.put("sharp", Math.round(top * 100) / 100.0);
-        // people on this server: 27-56% from the centre; changes of speed up to 1.7, a few tablets
-        // in stable up to 3, but those are far from the centre
+        // people in lazer on this server: 27-56% from the centre, changes of speed up to 1.04
         String verdict;
         if (hits < 100) verdict = "few";
-        else if (centre < 25 || (top > 1.5 && centre < 36)) verdict = "suspicious";
+        else if (centre < 25 || (top > 1.4 && centre < 36)) verdict = "suspicious";
         else if (top > 1.8) verdict = "info";
         else verdict = "ok";
         out.put("verdict", verdict);
+        return out;
+    }
+
+    /**
+     * Without the frames that came sooner than 8 ms after the last one. Lazer writes one more at
+     * every key press, and a tablet moves the cursor only every 5-8 ms: a whole step of it within
+     * the 1 ms before a click looked like a sudden jump.
+     */
+    private static List<ReplayFrame> spaced(List<ReplayFrame> frames) {
+        List<ReplayFrame> out = new ArrayList<>();
+        for (ReplayFrame f : frames) {
+            if (out.isEmpty() || f.getTimeMs() - out.get(out.size() - 1).getTimeMs() >= 8) out.add(f);
+        }
         return out;
     }
 
@@ -589,10 +602,12 @@ public final class AnticheatChecks {
             LazerJudge judge = osuJudge(osr, osu, mods);
             names = new String[]{"n300", "n100", "n50", "nmiss"};
             mine = new int[]{judge.n300, judge.n100, judge.n50, judge.misses};
-            // Relax looks at the cursor more often than the replay does
+            // Relax looks at the cursor more often than the replay does, and the faster the song
+            // goes the more of it is between two frames
             boolean relax = (mods & 128) != 0;
-            fine = relax ? 0.01 : 0.002;
-            odd = relax ? 0.03 : 0.01;
+            double rate = Math.max(1, ReplayAnalyzer.clockRate(mods));
+            fine = relax ? 0.01 * rate : 0.002;
+            odd = relax ? 0.03 * rate : 0.01;
         }
         List<Map<String, Object>> rows = new ArrayList<>();
         int diff = 0, total = 0;

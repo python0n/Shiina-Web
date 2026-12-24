@@ -115,6 +115,34 @@ class LazerChecksTest {
         assertEquals("suspicious", AimHistory.compare(new AimHistory.Aim(0.27, 1.2, 1.3), before).get("verdict"));
     }
 
+    /** frames of lazer: every 17 ms and more of them at key presses; the cursor is reported every {@code report} ms */
+    private static OsrData tablet(double report) {
+        OsrData osr = new OsrData();
+        List<ReplayFrame> frames = new ArrayList<>();
+        java.util.TreeSet<Long> times = new java.util.TreeSet<>();
+        for (int i = 0; i < 200; i++) times.add(1000L + i * 500);
+        for (long t = 0; t < 101500; t += 17) times.add(t);
+        for (long t = 0; t < 101500; t += 85) times.add(t + 1);
+        for (long t : times) {
+            // round and round, 10 px from the centres of both circles when it clicks
+            long since = Math.floorMod(t - 1000, 500);
+            double seen = Math.PI * (Math.floor(t / report) * report - 1000) / 500;
+            ReplayFrame f = new ReplayFrame();
+            f.setTimeMs(t);
+            f.setX((float) (200 - 100 * Math.cos(seen)));
+            f.setY((float) (210 + 64 * Math.sin(seen)));
+            f.setKeys(t >= 1000 && since < 60 ? 5 : 0);
+            frames.add(f);
+        }
+        osr.setFrames(frames);
+        return osr;
+    }
+
+    @Test
+    void slowTabletIsNoAimAssist() throws Exception {
+        assertEquals("ok", check(tablet(7.5), 200, 0, LAZER, "aim").get("verdict"));
+    }
+
     @Test
     void clicksInTheVeryCentreAndUnknownClient() throws Exception {
         assertEquals("ok", check(play(17, 15), 200, 0, LAZER, "aim").get("verdict"));
