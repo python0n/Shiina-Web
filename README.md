@@ -146,6 +146,7 @@ still applies. This page lists what the fork changes and the extra settings it n
 | Setting | What it does |
 | --- | --- |
 | `BANCHO_DATA_DIR` | bancho's `.data` folder (replays, `.osu` files) |
+| `LAZER_CLIENTS` | optional text file with a line `version md5` (of `osu.Game.dll`) for every published build of your lazer client; scores from other builds are pointed out to the staff |
 | `INTERNAL_API_KEY` | same value as in bancho's `.env`; lets Shiina see restricted players through the API and save accepted replays |
 | `DISALLOWED_NAMES`, `DISALLOWED_PASSWORDS` | comma separated, checked on registration and nick changes |
 | `LAZER_PUBLIC` | `true` shows the TSG Lazer pages to everybody; otherwise only developers see them |

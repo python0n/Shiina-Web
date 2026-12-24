@@ -1,14 +1,11 @@
 package dev.osunolimits.modules.osr;
 
-import java.sql.ResultSet;
-import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
-import dev.osunolimits.common.MySQL;
 import dev.osunolimits.modules.osr.OsrParser.OsrData;
 import dev.osunolimits.modules.osr.OsrParser.ReplayFrame;
 import dev.osunolimits.modules.osr.OsuFileParser.OsuData;
@@ -34,8 +31,21 @@ import dev.osunolimits.modules.osr.ReplayAnalyzer.NoteResult;
  *   at a lowered AR (AR changer). Knowing the map by heart gives the same, so only with
  *   several such places, and a small change of AR on a dense map cannot be seen at all.
  *
- * Written for stable replays; lazer replays saved as .osr can use the same checks with
- * their own timewarp numbers.
+ * Lazer differs in four of them:
+ * - timewarp: it writes a frame no sooner than 16.7 ms times the game speed after the last one,
+ *   unless a key changes, so the frames in between are looked at one by one instead of on
+ *   average. A program that slows down the whole game leaves no trace there; for that the
+ *   gateway measures the play with the clock of the server (pace).
+ * - snaps: only a frame out of line with a cursor that was slow before and after it. A turn at
+ *   the end of a fast jump looks the same in three frames and gave false alarms.
+ * - counts: judged again by the rules of lazer, which gives the counts of the game exactly, so
+ *   already a few notes of difference mean changed circles, windows or counts.
+ * - aim (only lazer): clicks closer to the centre than people get, or a cursor that changes its
+ *   speed too sharply while going to the centre. Finds a strong aim assist; a weak one looks
+ *   like a good day of the player.
+ * - client (only lazer): whether the game was one of the published builds.
+ * The numbers come from 156 plays of the first two days of TSG Lazer, 38 of them with known
+ * cheats from TSG!cheat.
  */
 public final class AnticheatChecks {
 
@@ -53,30 +63,30 @@ public final class AnticheatChecks {
     /** game: the counts of the score as the server saved them (n300, n100, n50, nmiss, ngeki, nkatu), or null */
     public static Map<String, Object> run(OsrData osr, OsuData osu, int mods, AnalysisResult analysis, int mode,
                                           Map<String, Integer> game) {
-        return run(osr, osu, mods, analysis, mode, game, false);
+        return run(osr, osu, mods, analysis, mode, game, osr.getGameVersion() >= LAZER_VERSION ? LazerInfo.FILE : null);
     }
 
-    /** lazer: a score sent by lazer; the server keeps only the frames of a replay, without the game version */
+    /** lazer: what is known about a score sent by lazer, null for stable; the saved replays do not say which one it was */
     public static Map<String, Object> run(OsrData osr, OsuData osu, int mods, AnalysisResult analysis, int mode,
-                                          Map<String, Integer> game, boolean lazer) {
+                                          Map<String, Integer> game, LazerInfo lazer) {
         Map<String, Object> out = new LinkedHashMap<>();
         double rate = ReplayAnalyzer.clockRate(mods);
         boolean relax = (mods & 128) != 0;
         boolean autopilot = (mods & 8192) != 0;
-        out.put("timewarp", timewarp(osr.getFrameDeltaHist(), rate));
+        out.put("timewarp", lazer == null ? timewarp(osr.getFrameDeltaHist(), rate) : lazerTimewarp(osr, rate, mode, lazer));
         out.put("ur", unstableRate(analysis, mode, relax, autopilot));
         if (mode != 2 && !(mode == 0 && relax)) {
             out.put("holds", holds(osr.getFrames(), mode, rate));
         }
         if (mode == 0 && !autopilot) {
-            out.put("snaps", snaps(osr.getFrames(), analysis));
+            out.put("snaps", snaps(osr.getFrames(), analysis, lazer != null));
         }
         if (game != null) {
-            Map<String, Object> c = counts(analysis, osu, mode, game);
-            // lazer judges notes its own way (no notelock like stable, sliders scored differently), so
-            // where the player falls behind in a stream the analyzer finds misses that lazer gave as
-            // 100s or 50s: the difference says nothing about the player there
-            if (lazer || osr.getGameVersion() >= LAZER_VERSION) {
+            boolean judged = lazer != null && lazer.exact() && !lazer.classic() && mode == 0 && !relax && !autopilot;
+            Map<String, Object> c = judged ? lazerCounts(osr, osu, mods, game) : counts(analysis, osu, mode, game);
+            // where lazer cannot be judged again (other modes, Relax, Classic) its rules differ from
+            // the ones of the analyzer, so the difference says nothing about the player
+            if (lazer != null && !judged) {
                 c.put("lazer", true);
                 if ("suspicious".equals(c.get("verdict"))) c.put("verdict", "info");
             }
@@ -84,6 +94,12 @@ public final class AnticheatChecks {
         }
         if (mode == 0 && !autopilot) out.put("reaction", reaction(osr.getFrames(), osu, mods, analysis));
         if (mode == 0 && !relax) out.put("tapping", tapping(osr.getFrames(), analysis, rate));
+        if (lazer != null) {
+            if (mode == 0 && !autopilot) out.put("aim", aim(osr.getFrames(), analysis));
+            if (lazer.knownClient() != null) {
+                out.put("client", new LinkedHashMap<>(Map.of("verdict", lazer.knownClient() ? "ok" : "suspicious")));
+            }
+        }
         return out;
     }
 
@@ -277,6 +293,89 @@ public final class AnticheatChecks {
         return t;
     }
 
+    static final double SLOWEST_PACE = 0.93;
+
+    static Map<String, Object> lazerTimewarp(OsrData osr, double rate, int mode, LazerInfo lazer) {
+        Map<String, Object> t = timewarp(osr.getFrameDeltaHist(), rate);
+        double expected = FRAME_MS * rate;
+        List<ReplayFrame> frames = osr.getFrames();
+        long n = 0, close = 0;
+        for (int i = 2; i < frames.size(); i++) {
+            ReplayFrame a = frames.get(i - 2), b = frames.get(i - 1), c = frames.get(i);
+            long d = c.getTimeMs() - b.getTimeMs();
+            if (d <= 0 || d > 200 || !sameKeys(a, b, mode) || !sameKeys(b, c, mode)) continue;
+            n++;
+            if (d < expected * 0.9 - 1) close++;
+        }
+        double share = n > 0 ? 100.0 * close / n : 0;
+        t.put("lazer", true);
+        t.put("closeShare", round1(share));
+        t.put("pace", lazer.pace() == null ? "?" : String.valueOf(round1(lazer.pace() * 100)));
+        String verdict;
+        if (lazer.pace() != null && lazer.pace() < SLOWEST_PACE) verdict = "suspicious";
+        else if (n < 100) verdict = "few";
+        // normal plays: 0-15%; slowed down inside of the game: over 99%
+        else if (share > 50) verdict = lazer.exact() ? "suspicious" : "info"; // a file does not say the speed
+        else verdict = "ok";
+        t.put("verdict", verdict);
+        return t;
+    }
+
+    /** the pressed keys; in mania they are in x */
+    private static boolean sameKeys(ReplayFrame a, ReplayFrame b, int mode) {
+        return mode == 3 ? a.getX() == b.getX() : a.getKeys() == b.getKeys();
+    }
+
+    // ---- aim ----
+
+    static Map<String, Object> aim(List<ReplayFrame> frames, AnalysisResult a) {
+        Map<String, Object> out = new LinkedHashMap<>();
+        double radius = a.getRadius() > 0 ? a.getRadius() : 40;
+        double sum = 0;
+        int hits = 0;
+        for (NoteResult n : a.getNoteResults()) {
+            if (!hitNote(n)) continue;
+            sum += n.getAimError() / radius;
+            hits++;
+        }
+        List<Double> sharp = new ArrayList<>();
+        for (int i = 2; i + 2 < frames.size(); i++) {
+            double[] v = speeds(frames, i);
+            if (v == null || v[1] + v[2] <= 0.1) continue;
+            sharp.add(v[4] / Math.max(0.3, Math.max(v[0], v[3])));
+        }
+        java.util.Collections.sort(sharp);
+        double centre = hits > 0 ? 100 * sum / hits : 0;
+        double top = sharp.isEmpty() ? 0 : sharp.get((int) (sharp.size() * 0.99));
+        out.put("hits", hits);
+        out.put("centre", Math.round(centre));
+        out.put("sharp", Math.round(top * 100) / 100.0);
+        // people on this server: 27-56% from the centre; changes of speed up to 1.7, a few tablets
+        // in stable up to 3, but those are far from the centre
+        String verdict;
+        if (hits < 100) verdict = "few";
+        else if (centre < 25 || (top > 1.5 && centre < 36)) verdict = "suspicious";
+        else if (top > 1.8) verdict = "info";
+        else verdict = "ok";
+        out.put("verdict", verdict);
+        return out;
+    }
+
+    /** Around frame i: speed two steps before, into it, out of it, a step after, and the change of velocity in it. */
+    private static double[] speeds(List<ReplayFrame> frames, int i) {
+        double[] vx = new double[4], vy = new double[4], out = new double[5];
+        for (int k = 0; k < 4; k++) {
+            ReplayFrame p = frames.get(i - 2 + k), q = frames.get(i - 1 + k);
+            long d = q.getTimeMs() - p.getTimeMs();
+            if (d <= 0 || d > 60) return null;
+            vx[k] = (q.getX() - p.getX()) / d;
+            vy[k] = (q.getY() - p.getY()) / d;
+            out[k] = Math.hypot(vx[k], vy[k]);
+        }
+        out[4] = Math.hypot(vx[2] - vx[1], vy[2] - vy[1]);
+        return out;
+    }
+
     // ---- unstable rate ----
 
     static Map<String, Object> unstableRate(AnalysisResult a, int mode, boolean relax, boolean autopilot) {
@@ -362,7 +461,7 @@ public final class AnticheatChecks {
 
     // ---- snaps ----
 
-    static Map<String, Object> snaps(List<ReplayFrame> frames, AnalysisResult a) {
+    static Map<String, Object> snaps(List<ReplayFrame> frames, AnalysisResult a, boolean lazer) {
         Map<String, Object> s = new LinkedHashMap<>();
         List<Map<String, Object>> list = new ArrayList<>();
         List<NoteResult> notes = a.getNoteResults();
@@ -379,6 +478,10 @@ public final class AnticheatChecks {
             double cos = (ax * bx + ay * by) / (da * db);
             double angle = Math.toDegrees(Math.acos(Math.max(-1, Math.min(1, cos))));
             if (angle > 10) continue;
+            if (lazer) {
+                double[] v = i >= 2 && i + 2 < frames.size() ? speeds(frames, i) : null;
+                if (v == null || Math.min(v[1], v[2]) <= 2.5 * Math.max(v[0], v[3])) continue;
+            }
             // only next to a note around its time
             long t = p1.getTimeMs();
             while (ni < notes.size() && notes.get(ni).getNoteTimeMs() < t - 200) ni++;
@@ -459,13 +562,35 @@ public final class AnticheatChecks {
         return out;
     }
 
-    /** Whether bancho saved this score from lazer; false also where bancho has no lazer_scores table. */
-    public static boolean fromLazer(MySQL mysql, long scoreId) {
-        try (ResultSet rs = mysql.Query("SELECT 1 FROM lazer_scores WHERE score_id = ?", String.valueOf(scoreId))) {
-            return rs != null && rs.next();
-        } catch (SQLException e) {
-            return false;
+    /** The replay judged again by the rules of lazer against the counts the client sent. */
+    static Map<String, Object> lazerCounts(OsrData osr, OsuData osu, int mods, Map<String, Integer> game) {
+        float od = ReplayAnalyzer.applyMods(osu.getOd(), mods, 1.4f), cs = ReplayAnalyzer.applyMods(osu.getCs(), mods, 1.3f);
+        LazerJudge judge = new LazerJudge(osu, mods, osr.getFrames(), ReplayAnalyzer.placedPositions(osu, mods),
+                54.4 - 4.48 * cs, od);
+        String[] names = {"n300", "n100", "n50", "nmiss"};
+        int[] mine = {judge.n300, judge.n100, judge.n50, judge.misses};
+        List<Map<String, Object>> rows = new ArrayList<>();
+        int diff = 0, total = 0;
+        for (int i = 0; i < names.length; i++) {
+            int g = game.getOrDefault(names[i], 0);
+            diff += Math.abs(g - mine[i]);
+            total += g;
+            Map<String, Object> r = new LinkedHashMap<>();
+            r.put("name", names[i]);
+            r.put("game", g);
+            r.put("replay", mine[i]);
+            rows.add(r);
         }
+        int off = (diff + 1) / 2;
+        Map<String, Object> out = new LinkedHashMap<>();
+        out.put("mode", 0);
+        out.put("exact", true);
+        out.put("rows", rows);
+        out.put("off", off);
+        out.put("total", total);
+        out.put("gameBetter", game.getOrDefault("nmiss", 0) + 2 < judge.misses);
+        out.put("verdict", off <= Math.max(2, total * 0.002) ? "ok" : off <= Math.max(5, total * 0.01) ? "info" : "suspicious");
+        return out;
     }
 
     private static String category(int mode, String v) {
@@ -553,18 +678,25 @@ public final class AnticheatChecks {
     }
 
     /** English wording of each reason, for the report list and Discord (the site translates the keys). */
-    private static final Map<String, String> REASON_TEXT = Map.of(
+    private static final Map<String, String> REASON_TEXT = new java.util.HashMap<>(Map.of(
             "timewarp", "timewarp {ratio}% of the normal frame spacing",
+            "slow", "game slowed down: speed {pace}% by the clock of the server, {closeShare}% of frames too close",
             "ur", "unstable rate {value}",
             "holds", "key holds: deviation {sd} ms, {peak}% in the 3 most common lengths",
             "snaps", "{count} snaps",
             "counts", "{off} objects judged differently by the game",
             "reaction", "cursor moved before the note appeared {early} of {count} times",
             "tapping", "tapping in streams: UR {streamUr}, press deviation {holdSd} ms, top {topBpm} BPM",
-            "similar", "cursor almost the same as in score {other} of {player} ({median} px apart)");
+            "similar", "cursor almost the same as in score {other} of {player} ({median} px apart)"));
+    static {
+        REASON_TEXT.put("aim", "aim: clicks {centre}% of the radius from the centre, sharpest turns {sharp}");
+        REASON_TEXT.put("client", "game that is not a published build of TSG Lazer");
+    }
 
     private static final Map<String, String[]> REASON_PARAMS = Map.of(
             "timewarp", new String[]{"ratio"},
+            "slow", new String[]{"pace", "closeShare"},
+            "aim", new String[]{"centre", "sharp"},
             "ur", new String[]{"value"},
             "holds", new String[]{"sd", "peak"},
             "snaps", new String[]{"count"},
@@ -585,8 +717,10 @@ public final class AnticheatChecks {
             Map<String, Object> c = (Map<String, Object>) e.getValue();
             if (!"suspicious".equals(c.get("verdict"))) continue;
             Map<String, Object> r = new LinkedHashMap<>();
-            r.put("key", e.getKey());
-            for (String p : REASON_PARAMS.getOrDefault(e.getKey(), new String[0])) r.put(p, String.valueOf(c.get(p)));
+            // timewarp in lazer is measured in another way
+            String key = c.containsKey("pace") ? "slow" : e.getKey();
+            r.put("key", key);
+            for (String p : REASON_PARAMS.getOrDefault(key, new String[0])) r.put(p, String.valueOf(c.get(p)));
             out.add(r);
         }
         return out;

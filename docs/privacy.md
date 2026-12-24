@@ -27,6 +27,7 @@ The server only collects what it needs to run and to enforce the [rules](/docs/r
 | Chat of multiplayer matches | Match history, visible only to the staff |
 | Tags you give to maps in TSG Lazer | Describing maps in the game. Others see the number of votes, not names. |
 | Screenshots uploaded from the game | A link to show to others. Anyone who knows the address can see it. |
+| Checksum of the game and the speed of the play measured on the server, for scores from TSG Lazer | Security and detecting abuse |
 | Reports of players and comments from TSG Lazer | Reviewed by the staff |
 | TSG Lazer errors: description of the error, game version, system, map, mods and the last lines of the game log | Fixing the game. The game sends them on its own when something breaks. The name of your user folder is removed before a report leaves your computer. |
 | Notifications (e.g. an accepted replay or a lost #1) | The bell on the website |

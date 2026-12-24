@@ -61,9 +61,10 @@ public class Analyzer extends Shiina {
             } else if (scoreIdParam == null) {
                 return handleList(req, res, shiina);
             } else {
-                Double speed = scoreIdParam.matches("\\d{1,10}")
-                        ? dev.osunolimits.modules.osr.LazerSpeed.of(shiina.mysql, Long.parseLong(scoreIdParam)) : null;
-                try (var lazer = new dev.osunolimits.modules.osr.LazerSpeed(speed)) {
+                long id = scoreIdParam.matches("\\d{1,10}") ? Long.parseLong(scoreIdParam) : -1;
+                Double speed = id < 0 ? null : dev.osunolimits.modules.osr.LazerSpeed.of(shiina.mysql, id);
+                var info = id < 0 ? null : dev.osunolimits.modules.osr.LazerInfo.of(shiina.mysql, id);
+                try (var lazer = new dev.osunolimits.modules.osr.LazerSpeed(speed, info)) {
                     return handleAnalysis(req, res, shiina, scoreIdParam);
                 }
             }
@@ -351,7 +352,7 @@ public class Analyzer extends Shiina {
             if (staff) {
                 try {
                     Map<String, Object> checks = AnticheatChecks.run(osr, osu, mods, analysis, mode, gameCounts,
-                            AnticheatChecks.fromLazer(shiina.mysql, scoreId));
+                            dev.osunolimits.modules.osr.LazerInfo.of(shiina.mysql, scoreId));
                     if (mode == 0) {
                         checks.put("similar", dev.osunolimits.modules.cron.ReplayAnticheatTask.similar(shiina.mysql, scoreId,
                                 mapMd5, osu, osr.getFrames(), mods, 10));

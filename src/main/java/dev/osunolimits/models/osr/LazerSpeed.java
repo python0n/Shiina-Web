@@ -12,10 +12,21 @@ import dev.osunolimits.common.MySQL;
 public final class LazerSpeed implements AutoCloseable {
 
     private static final ThreadLocal<Double> CURRENT = new ThreadLocal<>();
+    private static final ThreadLocal<LazerInfo> INFO = new ThreadLocal<>();
 
     /** speed: from {@link #of}, null when it is the usual one */
     public LazerSpeed(Double speed) {
+        this(speed, null);
+    }
+
+    /** info: from {@link LazerInfo#of}, null for a score from stable */
+    public LazerSpeed(Double speed, LazerInfo info) {
         CURRENT.set(speed);
+        INFO.set(info);
+    }
+
+    static LazerInfo info() {
+        return INFO.get();
     }
 
     static Double current() {
@@ -37,5 +48,6 @@ public final class LazerSpeed implements AutoCloseable {
     @Override
     public void close() {
         CURRENT.remove();
+        INFO.remove();
     }
 }

@@ -87,7 +87,8 @@ public class ReplayAnticheatTask extends RunnableCronTask {
             for (Map<String, Object> s : scores) {
                 long id = (Long) s.get("id");
                 try (var speed = new dev.osunolimits.modules.osr.LazerSpeed(
-                        dev.osunolimits.modules.osr.LazerSpeed.of(mysql, id))) {
+                        dev.osunolimits.modules.osr.LazerSpeed.of(mysql, id),
+                        dev.osunolimits.modules.osr.LazerInfo.of(mysql, id))) {
                     check(mysql, s);
                 } catch (Exception e) {
                     logger.warn("Replay checks failed for score {}: {}", id, e.getMessage());
@@ -121,7 +122,7 @@ public class ReplayAnticheatTask extends RunnableCronTask {
             default -> ReplayAnalyzer.analyze(osr, osu, nmiss, mods);
         };
         Map<String, Object> checks = AnticheatChecks.run(osr, osu, mods, analysis, mode, game,
-                AnticheatChecks.fromLazer(mysql, id));
+                dev.osunolimits.modules.osr.LazerInfo.of(mysql, id));
         if (mode == 0) checks.put("similar", similar(mysql, id, (String) s.get("md5"), osu, osr.getFrames(), mods, 15));
         List<Map<String, Object>> reasons = AnticheatChecks.suspiciousReasons(checks);
         if (reasons.isEmpty()) return;

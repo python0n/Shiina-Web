@@ -177,6 +177,13 @@ public class ReplayAnalyzer {
         List<ReplayFrame> clicks = relax ? List.of() : extractClicks(osr.getFrames());
         if (relax) relaxHits(osr.getFrames(), all, idx, pos, radius, w50, hitBy);
 
+        LazerInfo lazer = LazerSpeed.info();
+        if (!relax && lazer != null && !lazer.classic()) {
+            LazerJudge judge = new LazerJudge(osu, mods, osr.getFrames(), pos, radius, od);
+            for (int k = 0; k < n; k++) hitBy[k] = judge.hitBy[idx.get(k)];
+            clicks = List.of();
+        }
+
         // notelock matching
         int next = 0;
         for (ReplayFrame click : clicks) {

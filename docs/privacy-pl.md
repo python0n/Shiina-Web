@@ -27,6 +27,7 @@ Serwer zbiera tylko to, czego potrzebuje do działania i pilnowania [regulaminu]
 | Czat meczów multiplayer | Historia meczu, widoczna tylko dla obsługi |
 | Tagi, które dajesz mapom w TSG Lazer | Opisy map w grze. Inni widzą liczbę głosów, nie nicki. |
 | Zrzuty ekranu wysłane z gry | Link do pokazania innym. Zobaczy go każdy, kto zna adres. |
+| Suma kontrolna gry i tempo gry zmierzone na serwerze przy wynikach z TSG Lazer | Bezpieczeństwo i wykrywanie nadużyć |
 | Zgłoszenia graczy i komentarzy z TSG Lazer | Rozpatruje je obsługa |
 | Błędy TSG Lazer: opis błędu, wersja gry, system, mapa, mody i ostatnie linie logu gry | Naprawianie gry. Gra wysyła je sama, gdy coś się zepsuje. Nazwa twojego folderu użytkownika jest usuwana, zanim raport opuści komputer. |
 | Powiadomienia (np. o zaakceptowanym replayu albo zabranym #1) | Dzwonek na stronie |
