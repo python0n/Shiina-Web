@@ -21,10 +21,10 @@ https://api.taksiegra.ovh/v1
 ## Jak to działa
 
 > [!WARNING]
-> API jest dostępne dla wszystkich, ale nie zalewaj go zapytaniami. Jeśli robisz coś, co pyta serwer częściej niż raz na kilka sekund, napisz najpierw do admina.
+> API jest dostępne dla wszystkich, ale nie zalewaj go zapytaniami. Jeśli robisz coś, co pyta serwer częściej niż raz na kilka sekund, napisz najpierw do admina. Powyżej 30 zapytań na sekundę z jednego adresu serwer odpowiada `429`.
 
 - Parametry podajesz w adresie, np. `?id=3&mode=0`.
-- Odpowiedź ma pole `"status": "success"`. Przy błędzie `status` zawiera opis, a kod HTTP mówi, co poszło nie tak: `400` błędne parametry, `401` brak lub zły klucz, `404` nie znaleziono.
+- Odpowiedź ma pole `"status": "success"`. Przy błędzie `status` zawiera opis, a kod HTTP mówi, co poszło nie tak: `400` błędne parametry, `401` brak lub zły klucz, `404` nie znaleziono, `429` za dużo zapytań.
 - Czasy (`creation_time`, `latest_activity`, `last_seen`, `login_time`) to sekundy uniksowe. Daty wyników (`play_time`) to czas UTC.
 
 ```json
@@ -62,7 +62,7 @@ Parametr `mods` przyjmuje skróty (`HDDT`) albo liczbę z osu! (`72`). Domyślni
 
 Status mapy (`status` w mapie): `-1` niewysłana, `0` pending, `1` dostępna aktualizacja, `2` rankingowa, `3` zatwierdzona, `4` kwalifikowana, `5` uwielbiana.
 
-Status wyniku (`status` w wyniku): `0` niezaliczony, `1` wysłany, `2` najlepszy wynik gracza na mapie, `4` zagrany w TSG Lazer z modami, które się nie liczą (bez pp).
+Status wyniku (`status` w wyniku): `0` niezaliczony, `1` wysłany, `2` wynik, który daje graczowi najwięcej pp na mapie, `3` najwyższy score gracza na mapie, gdy więcej pp daje inne zagranie, `4` zagrany w TSG Lazer z modami, które się nie liczą (bez pp).
 
 ## Gracze
 
@@ -125,12 +125,13 @@ curl "https://api.taksiegra.ovh/v1/get_player_info?name=Python-&scope=all"
   "player": {
     "info": {
       "id": 3, "name": "Python-", "safe_name": "python-", "priv": 31, "country": "pl",
-      "creation_time": 1766620800, "latest_activity": 1793376000, "clan_id": 2, "clan_priv": 3,
-      "preferred_mode": 0, "play_style": 0, "custom_badge_name": null, "custom_badge_icon": null
+      "silence_end": 0, "donor_end": 0, "creation_time": 1766620800, "latest_activity": 1793376000, "clan_id": 2, "clan_priv": 3,
+      "preferred_mode": 0, "play_style": 0, "custom_badge_name": null, "custom_badge_icon": null,
+      "userpage_content": null
     },
     "stats": {
       "0": {
-        "mode": 0, "pp": 5579, "acc": 97.25, "plays": 4210, "playtime": 812345,
+        "id": 3, "mode": 0, "pp": 5579, "acc": 97.25, "plays": 4210, "playtime": 812345,
         "tscore": 9928111294, "rscore": 2104558120, "max_combo": 2450, "total_hits": 1830211,
         "replay_views": 12, "xh_count": 3, "x_count": 41, "sh_count": 120, "s_count": 380, "a_count": 610,
         "rank": 4, "country_rank": 3
@@ -195,11 +196,32 @@ curl "https://api.taksiegra.ovh/v1/get_player_scores?id=3&scope=best&mode=0&limi
       "id": 51234, "score": 48211450, "pp": 412.7, "acc": 98.91, "max_combo": 1820, "mods": 72,
       "n300": 1402, "n100": 12, "n50": 0, "nmiss": 0, "ngeki": 301, "nkatu": 9,
       "grade": "SH", "status": 2, "mode": 0, "play_time": "2026-10-16T19:42:11", "time_elapsed": 214000, "perfect": 0,
-      "beatmap": {"id": 129891, "set_id": 39804, "md5": "…", "artist": "…", "title": "…", "version": "…", "status": 2}
+      "beatmap": {
+        "id": 129891, "set_id": 39804, "md5": "…", "artist": "…", "title": "…", "version": "…", "creator": "…",
+        "last_update": "2014-05-18T15:41:48", "total_length": 238, "max_combo": 1820, "status": 2, "plays": 312, "passes": 140,
+        "mode": 0, "bpm": 180, "cs": 4, "od": 8, "ar": 9, "hp": 6, "diff": 5.62
+      }
     }
   ],
   "player": {"id": 3, "name": "Python-", "clan": {"id": 2, "name": "Taksiegrajejsi", "tag": "TSG"}}
 }
+```
+
+### GET /v1/get_player_pp_history
+
+Pp gracza w każdym dniu ostatniego roku, czyli liczby z wykresu na profilu. `start` to pierwszy dzień, a `pp` ma po jednej liczbie dla niego i każdego następnego dnia, razem z dzisiejszym. Stare wyniki liczą się dzisiejszą formułą pp. Gracz bez pp dostaje `"start": null` i pustą listę.
+
+| Parametr | Typ | Opis |
+|---|---|---|
+| `id` | liczba | **Wymagany.** Gracz, tylko przez ID |
+| `mode` | liczba | Tryb, domyślnie `0` |
+
+```bash
+curl "https://api.taksiegra.ovh/v1/get_player_pp_history?id=3&mode=0"
+```
+
+```json
+{"status": "success", "start": "2026-12-20", "pp": [5601, 5601, 5619, 5636, 5636]}
 ```
 
 ### GET /v1/get_player_most_played
@@ -257,7 +279,7 @@ Ranking mapy.
 | `mods` | tekst | Filtr modów |
 | `limit` | liczba | 1-100, domyślnie 50 |
 
-Przy `best` w zwykłych trybach kolejność jest według score, a w Relax i Autopilot według pp. Każdy gracz pojawia się raz, z wynikiem, który daje mu najwięcej pp na tej mapie.
+Przy `best` w zwykłych trybach kolejność jest według score, a w Relax i Autopilot według pp. Każdy gracz pojawia się raz: w zwykłych trybach z najwyższym score, a w Relax i Autopilot z wynikiem, który daje najwięcej pp. `recent` pokazuje wyniki z największym pp każdego gracza, od najnowszych.
 
 ```bash
 curl "https://api.taksiegra.ovh/v1/get_map_scores?id=129891&scope=best&mode=0"
@@ -268,7 +290,7 @@ curl "https://api.taksiegra.ovh/v1/get_map_scores?id=129891&scope=best&mode=0"
   "status": "success",
   "scores": [
     {
-      "map_md5": "…", "score": 48211450, "pp": 412.7, "acc": 98.91, "max_combo": 1820, "mods": 72,
+      "id": 51234, "map_md5": "…", "score": 48211450, "pp": 412.7, "acc": 98.91, "max_combo": 1820, "mods": 72,
       "n300": 1402, "n100": 12, "n50": 0, "nmiss": 0, "ngeki": 301, "nkatu": 9, "grade": "SH", "status": 2,
       "mode": 0, "play_time": "2026-10-16T19:42:11", "time_elapsed": 214000, "userid": 3, "perfect": 0,
       "player_name": "Python-", "player_country": "pl", "clan_id": 2, "clan_name": "Taksiegrajejsi", "clan_tag": "TSG"
@@ -325,6 +347,18 @@ Pełne dane jednego wyniku.
 
 ```bash
 curl "https://api.taksiegra.ovh/v1/get_score_info?id=51234"
+```
+
+```json
+{
+  "status": "success",
+  "score": {
+    "id": 51234, "map_md5": "…", "score": 48211450, "pp": 412.7, "acc": 98.91, "max_combo": 1820, "mods": 72,
+    "n300": 1402, "n100": 12, "n50": 0, "nmiss": 0, "ngeki": 301, "nkatu": 9, "grade": "SH", "status": 2,
+    "mode": 0, "play_time": "2026-10-16T19:42:11", "time_elapsed": 214000, "client_flags": 0,
+    "userid": 3, "perfect": 0, "online_checksum": "…"
+  }
+}
 ```
 
 ### GET /v1/get_replay
@@ -427,9 +461,48 @@ Mappool turniejowy.
 
 Mapy są w obiekcie `maps`. Kluczem jest liczba modów sklejona z numerem slotu, np. `81` to HD (8), slot 1, a `01` to NoMod, slot 1.
 
-> [!IMPORTANT]
-> Na razie ten endpoint działa tylko wtedy, gdy twórca mappoola jest online. W przeciwnym razie zwraca `404`.
+Ta odpowiedź nie ma pola `status`.
 
 ```bash
 curl "https://api.taksiegra.ovh/v1/get_mappool?id=1"
+```
+
+```json
+{
+  "id": 1, "name": "…", "created_at": "2026-10-16T19:42:11",
+  "created_by": {"id": 3, "name": "Python-", "country": "pl", "clan": {"id": 2, "name": "Taksiegrajejsi", "tag": "TSG", "members": 9}, "online": false},
+  "maps": {"01": {"id": 129891, "set_id": 39804, "md5": "…", "artist": "…", "title": "…", "version": "…", "status": 2, "diff": 5.62}}
+}
+```
+
+## Listy i strony (v2)
+
+`https://api.taksiegra.ovh/v2` ma te same dane jako zwykłe listy, które przegląda się strona po stronie. Przydaje się do zbierania wielu wpisów, a v1 do gotowej odpowiedzi o jednym graczu albo mapie.
+
+| Adres | Co zwraca | Filtry |
+|---|---|---|
+| `/v2/players` | Konta | `country`, `clan_id`, `clan_priv`, `preferred_mode`, `play_style`, `priv` |
+| `/v2/players/{id}` | Jedno konto | |
+| `/v2/players/{id}/stats` | Statystyki we wszystkich trybach | |
+| `/v2/players/{id}/stats/{mode}` | Statystyki w jednym trybie | |
+| `/v2/players/{id}/status` | Co gracz teraz robi, `404` gdy jest offline | |
+| `/v2/scores` | Wyniki, także niezaliczone | `user_id`, `map_md5`, `mode`, `mods`, `status` |
+| `/v2/scores/{id}` | Jeden wynik | |
+| `/v2/maps` | Mapy | `set_id`, `status`, `mode`, `artist`, `creator`, `filename`, `server`, `frozen` |
+| `/v2/maps/{id}` | Jedna trudność | |
+| `/v2/clans` | Klany | |
+| `/v2/clans/{id}` | Jeden klan | |
+
+Listy przyjmują `page` (od 1) i `page_size` (1-100, domyślnie 50). Dane są w `data`, a liczba wszystkich wpisów w `meta.total`. Opis błędu jest w `error`, nie w `status`.
+
+```bash
+curl "https://api.taksiegra.ovh/v2/scores?user_id=3&mode=0&page_size=5"
+```
+
+```json
+{"status": "success", "data": [{"id": 51234, "userid": 3, "pp": 412.7}], "meta": {"total": 7210, "page": 1, "page_size": 5}}
+```
+
+```json
+{"status": "error", "error": "Score not found."}
 ```

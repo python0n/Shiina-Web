@@ -21,10 +21,10 @@ https://api.taksiegra.ovh/v1
 ## Basics
 
 > [!WARNING]
-> The API is open to everyone, but please don't flood it. If you're building something that queries the server more often than once every few seconds, talk to the admin first.
+> The API is open to everyone, but please don't flood it. If you're building something that queries the server more often than once every few seconds, talk to the admin first. Above 30 requests per second from one address the server answers `429`.
 
 - Parameters go in the query string, e.g. `?id=3&mode=0`.
-- Successful responses contain `"status": "success"`. On errors `status` holds a message and the HTTP code tells you what went wrong: `400` bad parameters, `401` missing or invalid key, `404` not found.
+- Successful responses contain `"status": "success"`. On errors `status` holds a message and the HTTP code tells you what went wrong: `400` bad parameters, `401` missing or invalid key, `404` not found, `429` too many requests.
 - Times (`creation_time`, `latest_activity`, `last_seen`, `login_time`) are unix seconds. Score dates (`play_time`) are UTC.
 
 ```json
@@ -62,7 +62,7 @@ The `mods` parameter takes acronyms (`HDDT`) or the osu! number (`72`). By defau
 
 Beatmap `status`: `-1` not submitted, `0` pending, `1` update available, `2` ranked, `3` approved, `4` qualified, `5` loved.
 
-Score `status`: `0` failed, `1` submitted, `2` the player's best score on the map, `4` played in TSG Lazer with mods that don't count (no pp).
+Score `status`: `0` failed, `1` submitted, `2` the play that gives the player the most pp on the map, `3` the player's highest score on the map when another play gives more pp, `4` played in TSG Lazer with mods that don't count (no pp).
 
 ## Players
 
@@ -125,12 +125,13 @@ curl "https://api.taksiegra.ovh/v1/get_player_info?name=Python-&scope=all"
   "player": {
     "info": {
       "id": 3, "name": "Python-", "safe_name": "python-", "priv": 31, "country": "pl",
-      "creation_time": 1766620800, "latest_activity": 1793376000, "clan_id": 2, "clan_priv": 3,
-      "preferred_mode": 0, "play_style": 0, "custom_badge_name": null, "custom_badge_icon": null
+      "silence_end": 0, "donor_end": 0, "creation_time": 1766620800, "latest_activity": 1793376000, "clan_id": 2, "clan_priv": 3,
+      "preferred_mode": 0, "play_style": 0, "custom_badge_name": null, "custom_badge_icon": null,
+      "userpage_content": null
     },
     "stats": {
       "0": {
-        "mode": 0, "pp": 5579, "acc": 97.25, "plays": 4210, "playtime": 812345,
+        "id": 3, "mode": 0, "pp": 5579, "acc": 97.25, "plays": 4210, "playtime": 812345,
         "tscore": 9928111294, "rscore": 2104558120, "max_combo": 2450, "total_hits": 1830211,
         "replay_views": 12, "xh_count": 3, "x_count": 41, "sh_count": 120, "s_count": 380, "a_count": 610,
         "rank": 4, "country_rank": 3
@@ -195,11 +196,32 @@ curl "https://api.taksiegra.ovh/v1/get_player_scores?id=3&scope=best&mode=0&limi
       "id": 51234, "score": 48211450, "pp": 412.7, "acc": 98.91, "max_combo": 1820, "mods": 72,
       "n300": 1402, "n100": 12, "n50": 0, "nmiss": 0, "ngeki": 301, "nkatu": 9,
       "grade": "SH", "status": 2, "mode": 0, "play_time": "2026-10-16T19:42:11", "time_elapsed": 214000, "perfect": 0,
-      "beatmap": {"id": 129891, "set_id": 39804, "md5": "…", "artist": "…", "title": "…", "version": "…", "status": 2}
+      "beatmap": {
+        "id": 129891, "set_id": 39804, "md5": "…", "artist": "…", "title": "…", "version": "…", "creator": "…",
+        "last_update": "2014-05-18T15:41:48", "total_length": 238, "max_combo": 1820, "status": 2, "plays": 312, "passes": 140,
+        "mode": 0, "bpm": 180, "cs": 4, "od": 8, "ar": 9, "hp": 6, "diff": 5.62
+      }
     }
   ],
   "player": {"id": 3, "name": "Python-", "clan": {"id": 2, "name": "Taksiegrajejsi", "tag": "TSG"}}
 }
+```
+
+### GET /v1/get_player_pp_history
+
+A player's pp on each day of the last year, the numbers behind the graph on the profile. `start` is the first day and `pp` has one number for it and for every day after, today included. Old plays count with today's pp formula. A player without pp gets `"start": null` and an empty list.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `id` | number | **Required.** The player, only by ID |
+| `mode` | number | Mode, default `0` |
+
+```bash
+curl "https://api.taksiegra.ovh/v1/get_player_pp_history?id=3&mode=0"
+```
+
+```json
+{"status": "success", "start": "2026-12-20", "pp": [5601, 5601, 5619, 5636, 5636]}
 ```
 
 ### GET /v1/get_player_most_played
@@ -257,7 +279,7 @@ A beatmap's leaderboard.
 | `mods` | text | Mod filter |
 | `limit` | number | 1-100, default 50 |
 
-With `best`, normal modes are sorted by score and Relax and Autopilot by pp. Each player appears once, with the play that gives them the most pp on the map.
+With `best`, normal modes are sorted by score and Relax and Autopilot by pp. Each player appears once: in normal modes with their highest score, in Relax and Autopilot with the play that gives the most pp. `recent` lists the plays with the most pp of each player, newest first.
 
 ```bash
 curl "https://api.taksiegra.ovh/v1/get_map_scores?id=129891&scope=best&mode=0"
@@ -268,7 +290,7 @@ curl "https://api.taksiegra.ovh/v1/get_map_scores?id=129891&scope=best&mode=0"
   "status": "success",
   "scores": [
     {
-      "map_md5": "…", "score": 48211450, "pp": 412.7, "acc": 98.91, "max_combo": 1820, "mods": 72,
+      "id": 51234, "map_md5": "…", "score": 48211450, "pp": 412.7, "acc": 98.91, "max_combo": 1820, "mods": 72,
       "n300": 1402, "n100": 12, "n50": 0, "nmiss": 0, "ngeki": 301, "nkatu": 9, "grade": "SH", "status": 2,
       "mode": 0, "play_time": "2026-10-16T19:42:11", "time_elapsed": 214000, "userid": 3, "perfect": 0,
       "player_name": "Python-", "player_country": "pl", "clan_id": 2, "clan_name": "Taksiegrajejsi", "clan_tag": "TSG"
@@ -325,6 +347,18 @@ Full details of a single score.
 
 ```bash
 curl "https://api.taksiegra.ovh/v1/get_score_info?id=51234"
+```
+
+```json
+{
+  "status": "success",
+  "score": {
+    "id": 51234, "map_md5": "…", "score": 48211450, "pp": 412.7, "acc": 98.91, "max_combo": 1820, "mods": 72,
+    "n300": 1402, "n100": 12, "n50": 0, "nmiss": 0, "ngeki": 301, "nkatu": 9, "grade": "SH", "status": 2,
+    "mode": 0, "play_time": "2026-10-16T19:42:11", "time_elapsed": 214000, "client_flags": 0,
+    "userid": 3, "perfect": 0, "online_checksum": "…"
+  }
+}
 ```
 
 ### GET /v1/get_replay
@@ -425,11 +459,48 @@ A tournament mappool.
 |---|---|---|
 | `id` | number | **Required.** Mappool ID |
 
-Maps are in the `maps` object. Each key is the mods number joined with the slot number, e.g. `81` is HD (8), slot 1, and `01` is NoMod, slot 1.
-
-> [!IMPORTANT]
-> For now this endpoint only works while the mappool's creator is online. Otherwise it returns `404`.
+This response has no `status` field. Maps are in the `maps` object. Each key is the mods number joined with the slot number, e.g. `81` is HD (8), slot 1, and `01` is NoMod, slot 1.
 
 ```bash
 curl "https://api.taksiegra.ovh/v1/get_mappool?id=1"
+```
+
+```json
+{
+  "id": 1, "name": "…", "created_at": "2026-10-16T19:42:11",
+  "created_by": {"id": 3, "name": "Python-", "country": "pl", "clan": {"id": 2, "name": "Taksiegrajejsi", "tag": "TSG", "members": 9}, "online": false},
+  "maps": {"01": {"id": 129891, "set_id": 39804, "md5": "…", "artist": "…", "title": "…", "version": "…", "status": 2, "diff": 5.62}}
+}
+```
+
+## Lists and paging (v2)
+
+`https://api.taksiegra.ovh/v2` has the same data as plain lists you can go through page by page. Use it to collect many entries, and v1 for a finished answer about one player or map.
+
+| Address | What it returns | Filters |
+|---|---|---|
+| `/v2/players` | Accounts | `country`, `clan_id`, `clan_priv`, `preferred_mode`, `play_style`, `priv` |
+| `/v2/players/{id}` | One account | |
+| `/v2/players/{id}/stats` | Statistics in every mode | |
+| `/v2/players/{id}/stats/{mode}` | Statistics in one mode | |
+| `/v2/players/{id}/status` | What the player is doing, `404` when offline | |
+| `/v2/scores` | Scores, failed ones too | `user_id`, `map_md5`, `mode`, `mods`, `status` |
+| `/v2/scores/{id}` | One score | |
+| `/v2/maps` | Beatmaps | `set_id`, `status`, `mode`, `artist`, `creator`, `filename`, `server`, `frozen` |
+| `/v2/maps/{id}` | One difficulty | |
+| `/v2/clans` | Clans | |
+| `/v2/clans/{id}` | One clan | |
+
+Lists take `page` (from 1) and `page_size` (1-100, default 50). The data is in `data`, and the number of all entries in `meta.total`. Errors have their text in `error`, not in `status`.
+
+```bash
+curl "https://api.taksiegra.ovh/v2/scores?user_id=3&mode=0&page_size=5"
+```
+
+```json
+{"status": "success", "data": [{"id": 51234, "userid": 3, "pp": 412.7}], "meta": {"total": 7210, "page": 1, "page_size": 5}}
+```
+
+```json
+{"status": "error", "error": "Score not found."}
 ```
