@@ -1369,6 +1369,7 @@ if (!window.shiinaNotifInit) (function () {
         first_place_lost: 'fa-crown text-warning',
         map_status: 'fa-music text-info',
         map_comment: 'fa-comment',
+        announcement: 'fa-bullhorn text-info',
         deletion_rejected: 'fa-user-shield',
         password_changed: 'fa-key text-warning',
         ban_evasion: 'fa-user-secret text-danger',

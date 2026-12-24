@@ -28,6 +28,8 @@
   </div>
   </#if>
 
+  <#if review??><#include "../ap/replay_review.ftl"></#if>
+
   <!-- błąd -->
   <#if error??>
   <div class="alert alert-danger"><i class="fa-solid fa-triangle-exclamation me-2"></i>${msg(error)}</div>

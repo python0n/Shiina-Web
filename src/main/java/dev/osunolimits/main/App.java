@@ -277,6 +277,8 @@ shiinaDocs.initializeDocs();
         WebServer.post("/replays/submit", new HandleReplaySubmit());
         WebServer.get("/ap/replays", new ApReplayList());
         WebServer.get("/ap/replays/download", new ApReplayDownload());
+        WebServer.get("/ap/replays/preview", new dev.osunolimits.routes.ap.get.ReplayPreview());
+        WebServer.get("/ap/replays/:id", new dev.osunolimits.routes.ap.get.ReplayChecks(true));
         WebServer.post("/ap/replays/action", new HandleReplayAction());
         WebServer.post("/ap/match/hide", new ToggleMatchHidden());
 

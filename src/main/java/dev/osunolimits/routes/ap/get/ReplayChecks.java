@@ -44,11 +44,24 @@ import spark.Response;
  * Without an id the list with the upload form and the guide; with an id the analyzer page of
  * that replay (the same page as /analyzer/:score_id, with the anticheat card), which also
  * answers ?replay=1 and ?media= for its replay player.
+ *
+ * /ap/replays/:id is the same page for a replay a player sent to be saved as a score, with who
+ * sent it, what accepting it would give and the buttons to accept or reject it.
  */
 public class ReplayChecks extends Shiina {
 
     private static final Logger log = LoggerFactory.getLogger(ReplayChecks.class);
     private static final Gson JSON = new Gson();
+    private final boolean pending;
+
+    public ReplayChecks() {
+        this(false);
+    }
+
+    /** pending: replays waiting to be saved as scores (pending_replays) */
+    public ReplayChecks(boolean pending) {
+        this.pending = pending;
+    }
 
     @Override
     public Object handle(Request req, Response res) throws Exception {
@@ -58,19 +71,24 @@ public class ReplayChecks extends Shiina {
             res.redirect("/login");
             return notFound(res, shiina);
         }
-        if (!PermissionHelper.hasPrivileges(shiina.user.priv, PermissionHelper.Privileges.MODERATOR)) {
+        // sent replays are reviewed by the owner, like the list of them
+        if (pending ? shiina.user.id != 3 : !PermissionHelper.hasPrivileges(shiina.user.priv, PermissionHelper.Privileges.MODERATOR)) {
             res.redirect("/");
             return notFound(res, shiina);
         }
         String idParam = req.params(":id");
         if (idParam == null) return list(req, res, shiina);
-        if (!idParam.matches("\\d{1,9}")) return redirect(res, shiina, "/ap/replaycheck");
+        if (!idParam.matches("\\d{1,9}")) return redirect(res, shiina, base());
         boolean dataRequest = req.queryParams("replay") != null || req.queryParams("media") != null || req.queryParams("download") != null;
         try {
             return view(req, res, shiina, Integer.parseInt(idParam));
         } finally {
             if (dataRequest) Analyzer.release(shiina);
         }
+    }
+
+    private String base() {
+        return pending ? "/ap/replays" : "/ap/replaycheck";
     }
 
     private Object list(Request req, Response res, ShiinaRequest shiina) throws Exception {
@@ -108,12 +126,15 @@ public class ReplayChecks extends Shiina {
     }
 
     private Object view(Request req, Response res, ShiinaRequest shiina, int id) throws Exception {
-        ResultSet rs = shiina.mysql.Query(
-                "SELECT c.*, u.name AS uploader FROM sh_replay_checks c LEFT JOIN users u ON u.id = c.uploader_id WHERE c.id = ?", id);
-        if (rs == null || !rs.next()) return redirect(res, shiina, "/ap/replaycheck");
+        ResultSet rs = shiina.mysql.Query(pending
+                ? "SELECT p.*, UNIX_TIMESTAMP(p.submitted_at) AS uploaded_at, 0 AS expires_at, '' AS note, '' AS file_name, "
+                + "0 AS map_id, 0 AS set_id, 0 AS game_version, 0 AS played_at, u.name AS uploader, u.creation_time "
+                + "FROM pending_replays p LEFT JOIN users u ON u.id = p.userid WHERE p.id = ?"
+                : "SELECT c.*, u.name AS uploader FROM sh_replay_checks c LEFT JOIN users u ON u.id = c.uploader_id WHERE c.id = ?", id);
+        if (rs == null || !rs.next()) return redirect(res, shiina, base());
         boolean replayJson = "1".equals(req.queryParams("replay"));
         String media = req.queryParams("media");
-        Path osrFile = ReplayCheckStore.osr(id);
+        Path osrFile = pending ? pendingFile(rs.getString("osr_path")) : ReplayCheckStore.osr(id);
         String md5 = rs.getString("map_md5");
         int mode = rs.getInt("mode");
         int mods = rs.getInt("mods");
@@ -138,7 +159,7 @@ public class ReplayChecks extends Shiina {
         ReplayCheckStore.MapInfo full = ReplayCheckStore.findMap(shiina.mysql, md5);
         if (full != null) {
             map = full;
-            if (rs.getInt("map_id") != full.id()) {
+            if (!pending && rs.getInt("map_id") != full.id()) {
                 shiina.mysql.Exec("UPDATE sh_replay_checks SET map_id = ?, set_id = ?, map_name = ? WHERE id = ?",
                         full.id(), full.setId(), full.name(), id);
             }
@@ -159,7 +180,12 @@ public class ReplayChecks extends Shiina {
         upload.put("playedAt", played > 621355968000000000L
                 ? fmt.format(new Date((played - 621355968000000000L) / 10000)) : "");
         upload.put("md5", md5);
-        shiina.data.put("upload", upload);
+        OsrData header = Files.isReadable(osrFile) ? header(osrFile) : null;
+        if (pending) {
+            shiina.data.put("review", ReplayReview.of(rs, id, header));
+        } else {
+            shiina.data.put("upload", upload);
+        }
 
         Map<String, Object> score = new HashMap<>();
         score.put("id", 0);
@@ -178,15 +204,16 @@ public class ReplayChecks extends Shiina {
         score.put("n300", rs.getInt("n300"));
         score.put("n100", rs.getInt("n100"));
         score.put("n50", rs.getInt("n50"));
-        score.put("mods_str", Analyzer.modString(mods));
+        List<String> lazerMods = header == null ? List.of() : dev.osunolimits.modules.osr.LazerFile.labels(header);
+        score.put("mods_str", lazerMods.isEmpty() ? Analyzer.modString(mods) : String.join(", ", lazerMods));
         score.put("mods", mods);
         score.put("mode", mode);
         shiina.data.put("score", score);
         Map<String, Integer> gameCounts = new HashMap<>();
         for (String c : new String[]{"n300", "n100", "n50", "nmiss", "ngeki", "nkatu"}) gameCounts.put(c, rs.getInt(c));
         int nmiss = rs.getInt("nmiss");
-        shiina.data.put("backUrl", "/ap/replaycheck");
-        shiina.data.put("rpBaseUrl", "/ap/replaycheck/" + id);
+        shiina.data.put("backUrl", base());
+        shiina.data.put("rpBaseUrl", base() + "/" + id);
         shiina.data.put("seo", new SEOBuilder("Replay check", ""));
 
         if (!Files.isReadable(osrFile)) {
@@ -213,7 +240,10 @@ public class ReplayChecks extends Shiina {
             return BeatmapMedia.serve(req, res, file);
         }
 
-        try {
+        // DT and HT at a speed of their own, known only from the end of the file
+        var info = header == null ? null : dev.osunolimits.modules.osr.LazerFile.info(header);
+        try (var speed = new dev.osunolimits.modules.osr.LazerSpeed(
+                header == null ? null : dev.osunolimits.modules.osr.LazerFile.speed(header), info)) {
             OsrData osr = OsrParser.parse(Files.readAllBytes(osrFile), true);
             OsuData osu = OsuFileParser.parse(osuFile.toAbsolutePath().toString());
             if (osu.getMode() != mode && !(mode == 2 && osu.getMode() == 0)) {
@@ -235,7 +265,7 @@ public class ReplayChecks extends Shiina {
             shiina.data.put("noteResultsJson", Analyzer.buildNoteResultsJson(analysis));
             shiina.data.put("hitWindowsJson", JSON.toJson(analysis.getHitWindows()));
             try (dev.osunolimits.common.MySQL mysql = dev.osunolimits.common.Database.getConnection()) {
-                Map<String, Object> checks = AnticheatChecks.run(osr, osu, mods, analysis, mode, gameCounts);
+                Map<String, Object> checks = AnticheatChecks.run(osr, osu, mods, analysis, mode, gameCounts, info);
                 if (mode == 0) {
                     // the same replay or a copy of it may be on the server already
                     checks.put("similar", dev.osunolimits.modules.cron.ReplayAnticheatTask.similar(mysql, 0, md5,
@@ -244,7 +274,7 @@ public class ReplayChecks extends Shiina {
                 shiina.data.put("anticheatJson", JSON.toJson(checks));
                 String flags = AnticheatChecks.suspiciousSummary(checks);
                 if (flags.length() > 1000) flags = flags.substring(0, 1000);
-                mysql.Exec("UPDATE sh_replay_checks SET flags = ? WHERE id = ?", flags.isEmpty() ? "-" : flags, id);
+                if (!pending) mysql.Exec("UPDATE sh_replay_checks SET flags = ? WHERE id = ?", flags.isEmpty() ? "-" : flags, id);
             } catch (Exception e) {
                 log.error("Anticheat checks failed for replay check {}: {}", id, e.getMessage());
             }
@@ -259,5 +289,18 @@ public class ReplayChecks extends Shiina {
             shiina.data.put("error", "This replay could not be analyzed.");
         }
         return renderTemplate("analyzer/view.html", shiina, res, req);
+    }
+
+    /** The files are always looked for in the folder of bancho, whatever the row says. */
+    private static Path pendingFile(String path) {
+        return Path.of(dev.osunolimits.utils.BanchoData.pendingReplays()).resolve(Path.of(path).getFileName());
+    }
+
+    private static OsrData header(Path osr) {
+        try {
+            return OsrParser.parse(Files.readAllBytes(osr));
+        } catch (Exception e) {
+            return null; // the analysis says what is wrong with it
+        }
     }
 }

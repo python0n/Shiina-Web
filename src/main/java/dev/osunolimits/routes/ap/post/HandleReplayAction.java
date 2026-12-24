@@ -119,7 +119,9 @@ public class HandleReplayAction extends Shiina {
             String code = json != null && json.has("code") ? json.get("code").getAsString() : "bancho";
             App.log.warn("Replay " + pendingId + " approval failed (" + apiRes.code() + "): " + body);
             if (!code.matches("[a-z_]{1,32}")) code = "bancho";
-            return redirect(res, shiina, "/ap/replays?error=" + code);
+            String why = json != null && json.has("message") ? json.get("message").getAsString() : "";
+            return redirect(res, shiina, "/ap/replays?error=" + code + "&why="
+                    + java.net.URLEncoder.encode(why, java.nio.charset.StandardCharsets.UTF_8));
         } catch (Exception e) {
             App.log.warn("Replay " + pendingId + " approval: bancho not reachable: " + e.getMessage());
             return redirect(res, shiina, "/ap/replays?error=bancho");

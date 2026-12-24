@@ -10,6 +10,9 @@ import java.util.List;
 
 import org.tukaani.xz.LZMAInputStream;
 
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
+
 import lombok.Data;
 
 /**
@@ -37,6 +40,9 @@ public class OsrParser {
         private int mods;
         private long timestamp;
         private long scoreId;
+
+        // what lazer writes at the end of its files (mods with settings, statistics, version), null for stable
+        private JsonObject lazer;
 
         // obliczone
         private float acc;
@@ -143,6 +149,16 @@ public class OsrParser {
             osr.scoreId = readLong(stream);
         } catch (Exception e) {
             osr.scoreId = 0;
+        }
+        if (osr.gameVersion > AnticheatChecks.LAZER_VERSION) {
+            try {
+                int length = readInt(stream);
+                if (length > 0 && length <= stream.available()) {
+                    osr.lazer = JsonParser.parseString(decompressLZMA(stream.readNBytes(length))).getAsJsonObject();
+                }
+            } catch (Exception e) {
+                osr.lazer = null; // the header is enough to show the rest
+            }
         }
 
         osr.acc = calculateAcc(osr);

@@ -1,5 +1,7 @@
 package dev.osunolimits.routes.ap.get;
 
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.sql.ResultSet;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -9,6 +11,9 @@ import java.util.Map;
 import dev.osunolimits.modules.Shiina;
 import dev.osunolimits.modules.ShiinaRoute;
 import dev.osunolimits.modules.ShiinaRoute.ShiinaRequest;
+import dev.osunolimits.modules.osr.LazerFile;
+import dev.osunolimits.modules.osr.OsrParser;
+import dev.osunolimits.modules.osr.OsrParser.OsrData;
 import dev.osunolimits.utils.osu.PermissionHelper;
 import spark.Request;
 import spark.Response;
@@ -28,6 +33,7 @@ public class ApReplayList extends Shiina {
         String filter = req.queryParamOrDefault("status", "0"); // default: pending
         shiina.data.put("flashAction", req.queryParamOrDefault("action", ""));
         shiina.data.put("flashError", req.queryParamOrDefault("error", ""));
+        shiina.data.put("flashWhy", req.queryParamOrDefault("why", ""));
         String flashScore = req.queryParamOrDefault("score", "");
         shiina.data.put("flashScore", flashScore.matches("\\d{1,19}") ? flashScore : "");
 
@@ -41,7 +47,7 @@ public class ApReplayList extends Shiina {
                 "LEFT JOIN users u ON u.id = pr.userid " +
                 "WHERE pr.status = ? " +
                 "ORDER BY pr.submitted_at DESC",
-                Integer.parseInt(filter));
+                filter.matches("[0-2]") ? Integer.parseInt(filter) : 0);
 
         List<Map<String, Object>> replays = new ArrayList<>();
         while (rs.next()) {
@@ -52,7 +58,13 @@ public class ApReplayList extends Shiina {
             r.put("map_md5", rs.getString("map_md5"));
             r.put("player_name", rs.getString("player_name"));
             r.put("mode", rs.getInt("mode"));
-            r.put("mods", rs.getInt("mods"));
+            var osr = header(rs.getString("osr_path"));
+            r.put("mods", osr != null && !LazerFile.labels(osr).isEmpty() ? String.join(", ", LazerFile.labels(osr))
+                    : AnticheatReports.modsString(rs.getInt("mods")));
+            r.put("cheat", osr != null && LazerFile.cheat(osr));
+            r.put("client", osr == null ? "" : LazerFile.client(osr));
+            r.put("otherPlayer", rs.getString("username") != null && rs.getString("player_name") != null
+                    && !ReplayReview.same(rs.getString("username"), rs.getString("player_name")));
             r.put("score", rs.getLong("score"));
             r.put("max_combo", rs.getInt("max_combo"));
             r.put("acc", String.format("%.2f", rs.getFloat("acc")));
@@ -71,5 +83,15 @@ public class ApReplayList extends Shiina {
         shiina.data.put("filterStatus", filter);
 
         return renderTemplate("ap/replays.html", shiina, res, req);
+    }
+
+    /** What the file says without its frames; null when it is gone or broken. */
+    private static OsrData header(String path) {
+        try {
+            return OsrParser.parse(Files.readAllBytes(
+                    Path.of(dev.osunolimits.utils.BanchoData.pendingReplays()).resolve(Path.of(path).getFileName())));
+        } catch (Exception e) {
+            return null;
+        }
     }
 }

@@ -58,6 +58,8 @@ public final class NotificationsApi {
     }
 
     static String text(Map<String, String> t, String type, JsonObject data) {
+        // written by an admin, so shown as it is
+        if (type.equals("announcement") && data.has("text")) return data.get("text").getAsString();
         String template = t.getOrDefault("notif." + type, type);
         String reasons = reasonsText(t, data);
         for (Map.Entry<String, JsonElement> e : data.entrySet()) {

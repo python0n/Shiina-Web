@@ -149,4 +149,28 @@ class LazerChecksTest {
         assertEquals("suspicious", check(play(17, 2), 200, 0, LAZER, "aim").get("verdict"));
         assertEquals("suspicious", check(play(17, 15), 200, 0, new LazerInfo(null, false, false, true), "client").get("verdict"));
     }
+
+    /** a file of lazer without any frames, with this at its end */
+    private static byte[] file(String info) throws Exception {
+        var b = java.nio.ByteBuffer.allocate(4096).order(java.nio.ByteOrder.LITTLE_ENDIAN);
+        b.put((byte) 0).putInt(30000019);
+        for (int i = 0; i < 3; i++) b.put((byte) 0x0b).put((byte) 1).put((byte) 'x');
+        for (int i = 0; i < 6; i++) b.putShort((short) 0);
+        b.putInt(500000).putShort((short) 10).put((byte) 0).putInt(64).put((byte) 0).putLong(0).putInt(0).putLong(-1);
+        byte[] end = lzma(info);
+        b.putInt(end.length).put(end);
+        return java.util.Arrays.copyOf(b.array(), b.position());
+    }
+
+    @Test
+    void whatAFileOfLazerSays() throws Exception {
+        var cheat = OsrParser.parse(file("{\"client_version\":\"2026.1224.15\",\"rank\":\"A\",\"mods\":[{\"acronym\":\"DT\",\"settings\":{\"speed_change\":1.25}},{\"acronym\":\"AA\"}]}"));
+        assertEquals(List.of("DT 1.25x", "AA V2"), LazerFile.labels(cheat));
+        assertEquals(true, LazerFile.cheat(cheat));
+        assertEquals(1.25, LazerFile.speed(cheat));
+        assertEquals("TSG Lazer 2026.1224.15", LazerFile.client(cheat));
+        var broken = OsrParser.parse(file("not json"));
+        assertEquals(List.of(), LazerFile.labels(broken));
+        assertEquals(false, LazerFile.cheat(broken));
+    }
 }

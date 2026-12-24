@@ -88,6 +88,11 @@ public class HandleReplaySubmit extends Shiina {
             return renderTemplate("replays.html", shiina, res, req);
         }
 
+        if (osr.getLazer() != null && osr.getLazer().has("rank") && "F".equals(osr.getLazer().get("rank").getAsString())) {
+            shiina.data.put("error", "The play in this replay was failed.");
+            return renderTemplate("replays.html", shiina, res, req);
+        }
+
         ResultSet mapRs = shiina.mysql.Query("SELECT title FROM maps WHERE md5 = ?", osr.getMapMd5());
         if (mapRs == null || !mapRs.next()) {
             shiina.data.put("error", "The beatmap for this replay does not exist on the server.");
