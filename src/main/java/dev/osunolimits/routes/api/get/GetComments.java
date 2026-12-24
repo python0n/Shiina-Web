@@ -8,6 +8,7 @@ import dev.osunolimits.models.UserInfoObject;
 import dev.osunolimits.modules.ShiinaRoute.ShiinaRequest;
 import dev.osunolimits.modules.utils.MySQLRoute;
 import dev.osunolimits.modules.utils.ShiinaSupporterBadge;
+import dev.osunolimits.utils.CommentText;
 import dev.osunolimits.utils.Validation;
 import dev.osunolimits.utils.osu.PermissionHelper;
 import dev.osunolimits.utils.Visibility;
@@ -73,7 +74,7 @@ public class GetComments extends MySQLRoute {
         while (getCommentsResultSet.next()) {
             Comment comment = new Comment();
             comment.setTime(getCommentsResultSet.getInt("time"));
-            comment.setComment(getCommentsResultSet.getString("comment"));
+            comment.setComment(CommentText.plain(getCommentsResultSet.getString("comment")));
             UserInfoObject user = shiinaAPIHandler.getGson().fromJson(
                     App.appCache.get("shiina:user:" + getCommentsResultSet.getInt("userid")), UserInfoObject.class);
             if (PermissionHelper.hasPrivileges(user.priv, PermissionHelper.Privileges.SUPPORTER)) {

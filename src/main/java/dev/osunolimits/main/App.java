@@ -110,6 +110,7 @@ import dev.osunolimits.routes.get.modular.ShiinaModule;
 import dev.osunolimits.routes.get.modular.home.BigHeader;
 import dev.osunolimits.routes.get.modular.home.MoreInfos;
 import dev.osunolimits.routes.get.redirect.BeatmapSetRedirect;
+import dev.osunolimits.routes.get.redirect.ClientRedirect;
 import dev.osunolimits.routes.get.redirect.MpRedirect;
 import dev.osunolimits.routes.get.settings.Authentication;
 import dev.osunolimits.routes.get.settings.Customization;
@@ -253,6 +254,7 @@ shiinaDocs.initializeDocs();
         WebServer.get("/b/:id", new Beatmap());
         WebServer.get("/u/1", new Bot());
         WebServer.get("/u/:id", new User());
+        WebServer.get("/comments", new dev.osunolimits.routes.get.UserComments());
         WebServer.get("/users/:id", new dev.osunolimits.routes.get.redirect.UserRedirect());
 
         WebServer.get("/matches", new MatchList());
@@ -333,6 +335,14 @@ shiinaDocs.initializeDocs();
         WebServer.post("/settings/clans/create", new HandleClanCreation());
 
         WebServer.get("/beatmapset/:id", new BeatmapSetRedirect());
+        WebServer.get("/beatmapsets/:id", new BeatmapSetRedirect());
+        WebServer.get("/beatmapsets", new ClientRedirect("/beatmaps"));
+        WebServer.get("/teams/:id", new ClientRedirect("/clan/:id"));
+        WebServer.get("/wiki", new ClientRedirect("/docs/info"));
+        WebServer.get("/wiki/*", new ClientRedirect("/docs/*"));
+        WebServer.get("/rankings/*", new ClientRedirect("/leaderboard"));
+        WebServer.get("/home/changelog", new ClientRedirect("https://taksiegra.ovh/changelog/"));
+        WebServer.get("/home/account/edit", new ClientRedirect("/settings"));
 
         WebServer.get("/login", new Login());
         WebServer.get("/register", new Register());

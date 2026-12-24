@@ -65,6 +65,11 @@ public class ShiinaDocs {
         return false;
     }
 
+    /** Whether /docs/ROUTE exists. */
+    public static boolean exists(String route) {
+        return docs.stream().anyMatch(doc -> doc.route.equals(route) && !isVariant(doc));
+    }
+
     /** Docs for the navbar/footer: one entry per doc, titled in the user's language, linking to the base route. */
     public static List<DocsModel> forLanguage(String lang) {
         List<DocsModel> out = new ArrayList<>();

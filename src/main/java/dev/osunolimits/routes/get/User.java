@@ -183,6 +183,7 @@ public class User extends Shiina {
         List<Group> groups = userInfo.getGroups();
 
         shiina.data.put("follower", follower);
+        shiina.data.put("commentCount", UserComments.count(shiina, id));
 
         ResultSet customBadgeRs = shiina.mysql.Query("SELECT `custom_badge_name`, `custom_badge_icon` FROM `users` WHERE `id` = ?", id);
         boolean hasCustomBadge = false;

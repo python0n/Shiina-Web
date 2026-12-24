@@ -82,6 +82,10 @@
                             <td>${u.player.stats[mode?string].replay_views}</td>
                         </tr>
                         <tr>
+                            <td>${t["profile.comments"]!"Comments:"}</td>
+                            <td><a href="/comments?user_id=${id?c}">${commentCount!0}</a></td>
+                        </tr>
+                        <tr>
                             <td>${t["profile.total_score"]}</td>
                             <td>${u.player.stats[mode?string].tscore}</td>
                         </tr>
