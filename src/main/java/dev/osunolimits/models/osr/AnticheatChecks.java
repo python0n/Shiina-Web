@@ -84,9 +84,16 @@ public final class AnticheatChecks {
         if (game != null) {
             boolean judged = lazer != null && lazer.exact() && !lazer.classic() && (mode == 3 || mode == 0 && !autopilot);
             Map<String, Object> c = judged ? lazerCounts(osr, osu, mode, mods, game) : counts(analysis, osu, mode, game);
-            // where lazer cannot be judged again (taiko, catch, Autopilot, Classic) its rules differ from
+            // catch is the same game in both clients. On 141 plays from stable at most 1.3% came out
+            // otherwise; a wide margin, because there were no plays from lazer to check yet
+            boolean catches = lazer != null && lazer.exact() && !lazer.classic() && mode == 2;
+            if (catches) {
+                int off = (Integer) c.get("off"), total = (Integer) c.get("total");
+                c.put("verdict", off <= Math.max(5, total * 0.015) ? "ok" : off <= Math.max(12, total * 0.05) ? "info" : "suspicious");
+            }
+            // where lazer cannot be judged again (taiko, Autopilot, Classic) its rules differ from
             // the ones of the analyzer, so the difference says nothing about the player
-            if (lazer != null && !judged) {
+            if (lazer != null && !judged && !catches) {
                 c.put("lazer", true);
                 if ("suspicious".equals(c.get("verdict"))) c.put("verdict", "info");
             }
