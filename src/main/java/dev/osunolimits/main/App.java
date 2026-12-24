@@ -70,6 +70,7 @@ import dev.osunolimits.routes.api.get.GetComments;
 import dev.osunolimits.routes.api.get.GetFirstPlaces;
 import dev.osunolimits.routes.api.get.GetPlaycountGraph;
 import dev.osunolimits.routes.api.get.GetPlayerScores;
+import dev.osunolimits.routes.api.get.GetPpHistory;
 import dev.osunolimits.routes.api.get.GetRankCache;
 import dev.osunolimits.routes.api.get.Health;
 import dev.osunolimits.routes.api.get.Search;
@@ -356,6 +357,7 @@ shiinaDocs.initializeDocs();
         WebServer.get("/api/v1/get_first_places", new GetFirstPlaces());
         WebServer.get("/api/v1/get_player_scores", new GetPlayerScores());
         WebServer.get("/api/v1/get_rank_cache", new GetRankCache());
+        WebServer.get("/api/v1/get_pp_history", new GetPpHistory());
         WebServer.get("/api/v1/get_playcount_graph", new GetPlaycountGraph());
         WebServer.get("/api/v1/search", new Search());
 

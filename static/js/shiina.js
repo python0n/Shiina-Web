@@ -38,6 +38,7 @@ function shiinaEscape(value) {
 let tooltipList = []; // Keep track of initialized tooltips
 var out;
 var out2;
+var ppChart;
 var turnstileId = null;
 
 
@@ -765,6 +766,41 @@ function initPlayCountGraph() {
             }
         });
 
+    });
+
+    // a page opened before the update does not know the address
+    if (typeof ppGraphUrl !== 'undefined') fetch(ppGraphUrl)
+    .then(response => response.json())
+    .then(data => {
+        const box = document.getElementById('ppGraph');
+        // a single day is no graph yet
+        if (!box || !data.pp || data.pp.length < 2) return;
+        box.style.display = '';
+
+        const first = new Date(data.start + 'T00:00:00Z');
+        const days = data.pp.map((_, i) => new Date(first.getTime() + i * 86400000)
+            .toLocaleDateString(document.documentElement.lang || 'en', { timeZone: 'UTC', dateStyle: 'medium' }));
+
+        if (ppChart) ppChart.destroy();
+        ppChart = new Chart(document.getElementById('ppChart'), {
+            type: 'line',
+            data: {
+                labels: days,
+                datasets: [{
+                    label: 'pp',
+                    data: data.pp,
+                    borderColor: getBsPrimaryColor(),
+                    pointRadius: 0,
+                    tension: 0
+                }]
+            },
+            options: {
+                responsive: true,
+                interaction: { mode: 'index', intersect: false },
+                plugins: { legend: { display: false } },
+                scales: { x: { display: false }, y: { display: false } }
+            }
+        });
     });
 
     fetch(playCountGraphUrl)

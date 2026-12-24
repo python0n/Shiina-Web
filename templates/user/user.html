@@ -84,6 +84,8 @@
 
             <#include "user/rankgraph.html">
 
+            <#include "user/ppgraph.html">
+
             <#include "user/userpage.html">
 
             <#include "user/pinned-scores.html">
@@ -121,4 +123,5 @@
     var loggedUserId = ${loggedUserId?c};
     var playCountGraphUrl = "/api/v1/get_playcount_graph?id=${id?c}&mode=${mode?c}";
     var rankGraphUrl = "/api/v1/get_rank_cache?id=${id?c}&mode=${mode?c}";
+    var ppGraphUrl = "/api/v1/get_pp_history?id=${id?c}&mode=${mode?c}";
 </#noautoesc></script>
