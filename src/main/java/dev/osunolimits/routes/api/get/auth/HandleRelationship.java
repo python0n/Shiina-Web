@@ -3,6 +3,7 @@ package dev.osunolimits.routes.api.get.auth;
 import dev.osunolimits.utils.Visibility;
 import java.sql.ResultSet;
 
+import dev.osunolimits.api.RelationshipAction;
 import dev.osunolimits.main.App;
 import dev.osunolimits.modules.Shiina;
 import dev.osunolimits.modules.ShiinaRoute;
@@ -13,9 +14,14 @@ import spark.Response;
 
 public class HandleRelationship extends Shiina {
 
-    private final String SEARCH_QUERY = "SELECT * FROM `relationships` WHERE `user1` = ? AND `user2` = ?";
-    private final String DEL_QUERY = "DELETE FROM `relationships` WHERE `user1` = ? AND `user2` = ?";
-    private final String INSERT_QUERY = "INSERT INTO `relationships` (`user1`, `user2`) VALUES (?, ?)";
+    private final String SEARCH_QUERY = "SELECT 1 FROM `relationships` WHERE `user1` = ? AND `user2` = ? AND `type` = ?";
+
+    private final String kind;
+
+    /** Each call adds or removes it. @param kind "friend" or "block" */
+    public HandleRelationship(String kind) {
+        this.kind = kind;
+    }
 
     @Override
     public Object handle(Request req, Response res) throws Exception {
@@ -39,11 +45,16 @@ public class HandleRelationship extends Shiina {
             return raw(res, shiina, "invalid user");
         }
         
-        ResultSet searchResult = shiina.mysql.Query(SEARCH_QUERY, user1, user2);
-        if(searchResult.next()) {
-            shiina.mysql.Exec(DEL_QUERY, user1, user2);
-        }else {
-            shiina.mysql.Exec(INSERT_QUERY, user1, user2);
+        // the bot is everyone's friend
+        if (user1 == user2 || user2 < 3) {
+            return raw(res, shiina, "invalid user");
+        }
+
+        ResultSet searchResult = shiina.mysql.Query(SEARCH_QUERY, user1, user2, kind);
+        boolean add = !searchResult.next();
+        if (!RelationshipAction.change(user1, user2, kind, add)) {
+            res.status(502);
+            return raw(res, shiina, "error");
         }
         return raw(res, shiina, "");
     }

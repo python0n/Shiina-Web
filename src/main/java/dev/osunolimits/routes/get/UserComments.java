@@ -51,10 +51,11 @@ public class UserComments extends Shiina {
         String name = nameRs.getString("name");
 
         List<Map<String, Object>> comments = new ArrayList<>();
-        ResultSet rs = shiina.mysql.Query("SELECT c.`comment`, m.`id`, m.`set_id`, m.`artist`, m.`title`, m.`version` "
+        ResultSet rs = shiina.mysql.Query("SELECT c.`id` AS comment_id, c.`comment`, m.`id`, m.`set_id`, m.`artist`, m.`title`, m.`version` "
                 + FROM + "ORDER BY c.`id` DESC LIMIT ? OFFSET ?", id, PAGE_SIZE + 1, (page - 1) * PAGE_SIZE);
         while (rs.next()) {
             Map<String, Object> comment = new HashMap<>();
+            comment.put("id", rs.getInt("comment_id"));
             comment.put("text", CommentText.plain(rs.getString("comment")));
             comment.put("map_id", rs.getInt("id"));
             comment.put("set_id", rs.getInt("set_id"));
@@ -70,6 +71,7 @@ public class UserComments extends Shiina {
         shiina.data.put("comments", comments);
         shiina.data.put("commentCount", count(shiina, id));
         shiina.data.put("id", id);
+        shiina.data.put("canDelete", (shiina.loggedIn && shiina.user.id == id) || Visibility.isStaff(shiina));
         shiina.data.put("name", name);
         shiina.data.put("page", page);
         shiina.data.put("next", next);

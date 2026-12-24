@@ -149,6 +149,7 @@ still applies. This page lists what the fork changes and the extra settings it n
 | `LAZER_CLIENTS` | optional text file with a line `version md5` (of `osu.Game.dll`) for every published build of your lazer client; scores from other builds are pointed out to the staff |
 | `INTERNAL_API_KEY` | same value as in bancho's `.env`; lets Shiina see restricted players through the API and save accepted replays |
 | `DISALLOWED_NAMES`, `DISALLOWED_PASSWORDS` | comma separated, checked on registration and nick changes |
+| `LAZER_URL` | address of the lazer gateway, where the list of map tags comes from (default `https://lazer.taksiegra.ovh`) |
 | `LAZER_PUBLIC` | `true` shows the TSG Lazer pages to everybody; otherwise only developers see them |
 | `CRON_THREADS` | threads for the background jobs (default 3) |
 | `CHAT_WS_URL` | address of bancho's chat WebSocket, e.g. `wss://api.taksiegra.ovh/ws/chat`; empty = `/ws/chat` on the site's own host |

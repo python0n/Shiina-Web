@@ -93,6 +93,14 @@ public class Beatmap extends Shiina {
         shiina.data.put("seo", seo);
         shiina.data.put("commentsEnabled", Boolean.parseBoolean(XmlConfig.getInstance().get("shiina.simple-comments.enabled")));
         shiina.data.put("beatmap", fullBeatmap);
+        var mapTags = dev.osunolimits.utils.MapTags.of(shiina, id);
+        boolean canTag = dev.osunolimits.utils.MapTags.canTag(shiina, id);
+        shiina.data.put("mapTags", mapTags);
+        shiina.data.put("canTag", canTag);
+        if (canTag) {
+            shiina.data.put("mapTagsLeft", dev.osunolimits.utils.MapTags.left(fullBeatmap.getMode(), mapTags));
+        }
+        shiina.data.put("staff", Visibility.isStaff(shiina));
         shiina.data.put("id", id);
         shiina.data.put("mode", mode);
         shiina.data.put("sort", sort);

@@ -22,6 +22,11 @@ public class AuditLogger {
         fire(user.id, targetId, null, reason, null, null);
     }
 
+    public void removeComment(Auth.User user, int targetId, String comment) {
+        mysql.Exec("INSERT INTO `sh_audit`(`action`, `user_id`, `target_id`, `reason`) VALUES (?,?,?,?);", type, user.id, targetId, comment);
+        fire(user.id, targetId, null, comment, null, null);
+    }
+
     public void rankMap(Auth.User user, int beatmapId, int status, String reason) {
         mysql.Exec("INSERT INTO `sh_audit`(`action`, `user_id`, `target_id`, `status`, `reason`) VALUES (?,?,?,?,?);", type, user.id, beatmapId, status, reason);
         fire(user.id, beatmapId, null, reason, status, null);

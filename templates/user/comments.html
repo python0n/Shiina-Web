@@ -19,6 +19,9 @@
                         <a href="/b/${c.map_id?c}" class="fw-semibold text-decoration-none">${c.map} [${c.version}]</a>
                         <div class="text-break">${c.text}</div>
                     </div>
+                    <#if canDelete!false>
+                    <button type="button" class="btn btn-sm btn-outline-danger" title="${t["comments.delete"]!"Delete"}" data-confirm="${t["comments.delete_confirm"]!"Delete this comment?"}" onclick="deleteComment(${c.id?c}, this)"><i class="fa-solid fa-trash"></i></button>
+                    </#if>
                 </div>
             <#else>
                 <div class="p-4 text-center text-muted">${t["user_comments.none"]!"No comments."}</div>

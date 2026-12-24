@@ -120,6 +120,17 @@
                     <h5 class="relationship-empty-text text-muted">${t["friends.empty"]}</h5>
                 </div>
             </#if>
+            <#if blocked?? && blocked?size gt 0>
+                <h5 class="mt-4">${t["friends.blocked"]!"Blocked"}</h5>
+                <ul class="list-group">
+                    <#list blocked as b>
+                        <li class="list-group-item d-flex align-items-center justify-content-between">
+                            <a href="/u/${b.id?c}" class="text-decoration-none">${b.name}</a>
+                            <button class="btn btn-sm btn-outline-danger" data-user="${b.id?c}" data-shiina-call="block">${t["profile.unblock"]!"Unblock"}</button>
+                        </li>
+                    </#list>
+                </ul>
+            </#if>
         </div>
             </div>
         

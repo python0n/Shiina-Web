@@ -27,7 +27,8 @@ public class PubSubHandler extends Shiina {
         NONE,
         RMPB,
         RMUP,
-        RECOVERY_LINK
+        RECOVERY_LINK,
+        RMCOMMENT
     }
 
     // bancho bits: MODERATOR | ADMINISTRATOR | DEVELOPER

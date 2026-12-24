@@ -281,8 +281,10 @@ function initCountrySelect2() {
 function handleRelUpdate(relArray) {
     relArray.forEach(node => {
         let user = node.getAttribute('data-user');
-        node.onclick = function () {
-            fetch("/api/v1/update_rel?u="+user, { method: 'POST' })
+        let route = node.getAttribute('data-shiina-call') === 'block' ? 'update_block' : 'update_rel';
+        node.onclick = function (event) {
+            event.preventDefault();
+            fetch("/api/v1/" + route + "?u=" + user, { method: 'POST' })
             .then(response => response.text())
             .then(response => {
                 Turbo.visit(window.location.href);
@@ -873,6 +875,44 @@ function initPlayCountGraph() {
 }
 
 
+/** A small button next to a comment; the panel is made into text, so the click is an attribute. */
+function commentDeleteButton(id, text, confirmText) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'btn btn-sm btn-outline-danger ms-2';
+    button.title = text;
+    button.dataset.confirm = confirmText;
+    button.setAttribute('onclick', 'deleteComment(' + Number(id) + ', this)');
+    const icon = document.createElement('i');
+    icon.className = 'fa-solid fa-trash';
+    button.appendChild(icon);
+    return button;
+}
+
+function deleteComment(id, button) {
+    if (!confirm(button.dataset.confirm)) return;
+    button.disabled = true;
+    fetch('/api/v1/delete_comment?id=' + id, { method: 'POST' })
+        .then(response => {
+            if (response.ok) button.closest('.border-bottom').remove();
+            else button.disabled = false;
+        })
+        .catch(() => { button.disabled = false; });
+}
+
+function changeMapTag(select, mapId) {
+    const tag = select.tagName === 'SELECT' ? select.value : select.dataset.tag;
+    if (!tag) return;
+    const add = select.tagName === 'SELECT' || select.dataset.own !== 'true';
+    select.disabled = true;
+    fetch('/api/v1/map_tag?map=' + mapId + '&tag=' + encodeURIComponent(tag) + '&add=' + (add ? 1 : 0), { method: 'POST' })
+        .then(response => {
+            if (response.ok) Turbo.visit(window.location.href, { action: 'replace' });
+            else select.disabled = false;
+        })
+        .catch(() => { select.disabled = false; });
+}
+
 function loadCommentPanel(user, comment, time) {
     const wrapper = document.createElement('div');
     wrapper.className = 'd-flex align-items-start p-3 border-bottom';
@@ -923,6 +963,11 @@ function loadCommentPanel(user, comment, time) {
 
     wrapper.appendChild(avatarWrapper);
     wrapper.appendChild(content);
+
+    const viewing = typeof commentsModule !== 'undefined' ? commentsModule : null;
+    if (viewing && comment.id && viewing.viewer && (viewing.viewer === user.id || viewing.staff)) {
+        wrapper.appendChild(commentDeleteButton(comment.id, viewing.deleteText, viewing.confirmText));
+    }
 
     return wrapper.outerHTML;
 }

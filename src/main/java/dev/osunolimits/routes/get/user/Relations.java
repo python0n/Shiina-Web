@@ -18,7 +18,7 @@ import spark.Response;
 
 public class Relations extends Shiina {
 
-    private final String RELATION_QUERY = "SELECT DISTINCT CASE WHEN EXISTS ( SELECT 1 FROM relationships r2 WHERE r2.user1 = r.user2 AND r2.user2 = r.user1 ) THEN 'mutual' WHEN r.user1 = ? THEN 'known' ELSE 'follower' END AS status, CASE WHEN r.user1 = ? THEN r.user2 ELSE r.user1 END AS id, CASE WHEN r.user1 = ? THEN u2.name ELSE u1.name END AS name, CASE WHEN r.user1 = ? THEN u2.latest_activity ELSE u1.latest_activity END AS latest_activity FROM relationships r LEFT JOIN `users` u1 ON r.user1 = u1.id LEFT JOIN `users` u2 ON r.user2 = u2.id WHERE r.user1 = ? OR r.user2 = ? ORDER BY `status` DESC;";
+    private final String RELATION_QUERY = "SELECT DISTINCT CASE WHEN EXISTS ( SELECT 1 FROM relationships r2 WHERE r2.user1 = r.user2 AND r2.user2 = r.user1 AND r2.type = 'friend' ) THEN 'mutual' WHEN r.user1 = ? THEN 'known' ELSE 'follower' END AS status, CASE WHEN r.user1 = ? THEN r.user2 ELSE r.user1 END AS id, CASE WHEN r.user1 = ? THEN u2.name ELSE u1.name END AS name, CASE WHEN r.user1 = ? THEN u2.latest_activity ELSE u1.latest_activity END AS latest_activity FROM relationships r LEFT JOIN `users` u1 ON r.user1 = u1.id LEFT JOIN `users` u2 ON r.user2 = u2.id WHERE r.type = 'friend' AND (r.user1 = ? OR r.user2 = ?) ORDER BY `status` DESC;";
 
     @Data
     public class Relation {
@@ -69,6 +69,14 @@ public class Relations extends Shiina {
         }
         shiina.data.put("seo", new SEOBuilder("Relations", App.customization.get("homeDescription").toString()));
         shiina.data.put("relations", relationsList);
+
+        ArrayList<java.util.Map<String, Object>> blocked = new ArrayList<>();
+        ResultSet blockedRs = shiina.mysql.Query("SELECT u.`id`, u.`name` FROM `relationships` r JOIN `users` u ON u.`id` = r.`user2` "
+                + "WHERE r.`user1` = ? AND r.`type` = 'block' AND u.`priv` & 1 ORDER BY u.`name`", shiina.user.id);
+        while (blockedRs.next()) {
+            blocked.add(java.util.Map.of("id", blockedRs.getInt("id"), "name", blockedRs.getString("name")));
+        }
+        shiina.data.put("blocked", blocked);
         return renderTemplate("user/relations.html", shiina, res, req);
     }
 

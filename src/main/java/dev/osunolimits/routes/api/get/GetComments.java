@@ -73,6 +73,7 @@ public class GetComments extends MySQLRoute {
         ResultSet getCommentsResultSet = shiina.mysql.Query(GET_COMMENTS_SQL, id, target, 6, offset);
         while (getCommentsResultSet.next()) {
             Comment comment = new Comment();
+            comment.setId(getCommentsResultSet.getInt("id"));
             comment.setTime(getCommentsResultSet.getInt("time"));
             comment.setComment(CommentText.plain(getCommentsResultSet.getString("comment")));
             UserInfoObject user = shiinaAPIHandler.getGson().fromJson(
@@ -101,6 +102,7 @@ public class GetComments extends MySQLRoute {
 
     @Data
     public class Comment {
+        private int id;
         private int time;
         private String comment;
         private UserInfoObject user;

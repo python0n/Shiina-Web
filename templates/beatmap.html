@@ -170,6 +170,31 @@
         </div>
     </div>
 
+    <#if (mapTags![])?size gt 0 || (canTag!false)>
+    <!-- Tags given by players, the same as in TSG Lazer -->
+    <div class="card mt-2">
+        <div class="card-body p-3 d-flex flex-wrap gap-2 align-items-center">
+            <span class="text-muted me-1"><i class="fa-solid fa-tags me-1"></i>${t["beatmap.tags"]!"Tags"}</span>
+            <#list mapTags as tag>
+                <button type="button" class="btn btn-sm <#if tag.own>btn-primary<#else>btn-outline-secondary</#if>" title="${tag.description}"
+                    data-tag="${tag.id?c}" data-own="${tag.own?c}" <#if canTag || tag.own>onclick="changeMapTag(this, ${id?c})"<#else>style="cursor: default;"</#if>>${tag.name} <span class="opacity-75">${tag.votes}</span></button>
+            <#else>
+                <span class="text-muted">${t["beatmap.tags_none"]!"None yet."}</span>
+            </#list>
+            <#if canTag && mapTagsLeft??>
+                <select class="form-select form-select-sm" style="width: auto; max-width: 100%;" aria-label="${t["beatmap.tags_add"]!"Add a tag"}" onchange="changeMapTag(this, ${id?c})">
+                    <option value="">${t["beatmap.tags_add"]!"Add a tag"}</option>
+                    <#list mapTagsLeft as group, tags>
+                        <optgroup label="${group}">
+                            <#list tags as tag><option value="${tag.id?c}" title="${tag.description}">${tag.name}</option></#list>
+                        </optgroup>
+                    </#list>
+                </select>
+            </#if>
+        </div>
+    </div>
+    </#if>
+
     <!-- Action Buttons -->
     <div class="card mt-2">
         <div class="card-body p-3">

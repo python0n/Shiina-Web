@@ -357,6 +357,7 @@ shiinaDocs.initializeDocs();
         WebServer.post("/register", new HandleRegister());
 
         WebServer.post("/post/comment", new HandleComment());
+        WebServer.post("/api/v1/delete_comment", new dev.osunolimits.routes.post.HandleCommentDelete());
         WebServer.post("/api/v1/pin_score", new dev.osunolimits.routes.post.HandlePinScore());
         WebServer.post("/api/v1/pin_order", new dev.osunolimits.routes.post.HandlePinOrder());
         WebServer.notFound(new NotFound());
@@ -375,7 +376,9 @@ shiinaDocs.initializeDocs();
         WebServer.post("/api/v1/manage_cl", new HandleClanAction());
         WebServer.post("/api/v1/leave_clan", new HandleClanLeave());
         WebServer.post("/api/v1/join_clan", new HandleClanRequest());
-        WebServer.post("/api/v1/update_rel", new HandleRelationship());
+        WebServer.post("/api/v1/update_rel", new HandleRelationship("friend"));
+        WebServer.post("/api/v1/update_block", new HandleRelationship("block"));
+        WebServer.post("/api/v1/map_tag", new dev.osunolimits.routes.post.HandleMapTag());
 
         WebServer.post("/api/v1/disband_clan", new HandleClanDisband());
         WebServer.post("/api/v1/handle_favorite", new HandleBeatmapFavorite());

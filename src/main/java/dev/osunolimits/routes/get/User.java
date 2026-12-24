@@ -158,7 +158,7 @@ public class User extends Shiina {
         }
 
         ResultSet followerRs = shiina.mysql
-        .Query("SELECT COUNT(*) AS follower_count, (SELECT `tag` FROM `clans` WHERE `id` = ?) AS clan_tag FROM relationships WHERE user2 = ? AND user1 != user2;", user.getPlayer().getInfo().getClan_id(), id);
+        .Query("SELECT COUNT(*) AS follower_count, (SELECT `tag` FROM `clans` WHERE `id` = ?) AS clan_tag FROM relationships WHERE user2 = ? AND user1 != user2 AND type = 'friend';", user.getPlayer().getInfo().getClan_id(), id);
         int follower = 0;
         String clanTag = "";
         if (followerRs.next()) {
@@ -169,7 +169,7 @@ public class User extends Shiina {
         if (shiina.loggedIn) {
 
             ResultSet statusRs = shiina.mysql.Query(
-                    "SELECT CASE WHEN EXISTS ( SELECT 1 FROM relationships r2 WHERE r2.user1 = r.user2 AND r2.user2 = r.user1 ) THEN 'mutual' WHEN r.user1 = ? THEN 'known' ELSE 'follower' END AS status, CASE WHEN r.user1 =? THEN r.user2 ELSE r.user1 END AS id, CASE WHEN r.user1 =? THEN u2.name ELSE u1.name END AS name, CASE WHEN r.user1 = ? THEN u2.latest_activity ELSE u1.latest_activity END AS latest_activity FROM relationships r LEFT JOIN `users` u1 ON r.user1 = u1.id LEFT JOIN `users` u2 ON r.user2 = u2.id WHERE (r.user1 = ? AND r.user2 = ?) OR (r.user1 = ? AND r.user2 = ?) LIMIT 1;",
+                    "SELECT CASE WHEN EXISTS ( SELECT 1 FROM relationships r2 WHERE r2.user1 = r.user2 AND r2.user2 = r.user1 AND r2.type = 'friend' ) THEN 'mutual' WHEN r.user1 = ? THEN 'known' ELSE 'follower' END AS status, CASE WHEN r.user1 =? THEN r.user2 ELSE r.user1 END AS id, CASE WHEN r.user1 =? THEN u2.name ELSE u1.name END AS name, CASE WHEN r.user1 = ? THEN u2.latest_activity ELSE u1.latest_activity END AS latest_activity FROM relationships r LEFT JOIN `users` u1 ON r.user1 = u1.id LEFT JOIN `users` u2 ON r.user2 = u2.id WHERE r.type = 'friend' AND ((r.user1 = ? AND r.user2 = ?) OR (r.user1 = ? AND r.user2 = ?)) LIMIT 1;",
                     shiina.user.id, shiina.user.id, shiina.user.id, shiina.user.id, shiina.user.id, id, shiina.user.id,
                     id);
 
@@ -177,6 +177,10 @@ public class User extends Shiina {
                 shiina.data.put("relationship", statusRs.getString("status"));
             } else {
                 shiina.data.put("relationship", "none");
+            }
+            try (ResultSet blockRs = shiina.mysql.Query(
+                    "SELECT 1 FROM relationships WHERE user1 = ? AND user2 = ? AND type = 'block'", shiina.user.id, id)) {
+                shiina.data.put("blocked", blockRs.next());
             }
         }
         EnumSet<PermissionHelper.Privileges> userPriv = PermissionHelper.Privileges.fromInt(user.getPlayer().getInfo().getPriv());

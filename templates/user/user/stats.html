@@ -126,7 +126,11 @@
     </div>
 
     <div class="d-inline-flex mt-2">
-        <#if user?? && !self>
+        <#if user?? && !self && (blocked!false)>
+            <a class="btn shiina-btn-follow btn-outline-danger" role="button" data-user="${id?c}" data-shiina-call="block">
+                <i class="fa-solid fa-lock-open"></i> ${t["profile.unblock"]!"Unblock"}
+            </a>
+        <#elseif user?? && !self>
             <#if relationship=="mutual">
                 <a class="btn shiina-btn-follow btn-danger" data-user="${id?c}" data-shiina-call="relationship"
                     role="button">
@@ -141,6 +145,9 @@
                         <a class="btn shiina-btn-follow btn-success" role="button" data-user="${id?c}"
                             data-shiina-call="relationship"><i class="fa-solid fa-user-plus"></i> ${t["profile.follow"]}</a>
             </#if>
+            <a class="btn shiina-btn-follow btn-outline-secondary" role="button" data-user="${id?c}" data-shiina-call="block" title="${t["profile.block_hint"]!""}">
+                <i class="fa-solid fa-ban"></i> ${t["profile.block"]!"Block"}
+            </a>
 
         </#if>
         <span class="shiina-follower-count me-1">

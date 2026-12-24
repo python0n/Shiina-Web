@@ -21,6 +21,10 @@
         var commentsModule = {
             target: '${commentsModule.target?js_string}',
             id: '${commentsModule.id?c}',
+            viewer: ${(user.id?c)!0},
+            staff: ${(staff!false)?c},
+            deleteText: '${(t["comments.delete"]!"Delete")?js_string}',
+            confirmText: '${(t["comments.delete_confirm"]!"Delete this comment?")?js_string}',
         };
     </#noautoesc></script>
     <div class="m-2">
