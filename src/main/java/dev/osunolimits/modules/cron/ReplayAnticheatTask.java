@@ -110,7 +110,7 @@ public class ReplayAnticheatTask extends RunnableCronTask {
         if (!osrFile.exists() || !osuFile.exists()) return;
         int mods = (Integer) s.get("mods");
         Map<String, Integer> game = (Map<String, Integer>) s.get("game");
-        var osr = OsrParser.parse(Files.readAllBytes(osrFile.toPath()), true);
+        var osr = OsrParser.parse(Files.readAllBytes(osrFile.toPath()), true, mode);
         var osu = OsuFileParser.parse(osuFile.getAbsolutePath());
         // the analyzer only handles maps made for the mode (catch also takes osu! maps)
         if (osu.getMode() != mode && !(mode == 2 && osu.getMode() == 0)) return;
@@ -121,8 +121,13 @@ public class ReplayAnticheatTask extends RunnableCronTask {
             case 3 -> ManiaAnalyzer.analyze(osr, osu, nmiss, mods);
             default -> ReplayAnalyzer.analyze(osr, osu, nmiss, mods);
         };
+        var info = dev.osunolimits.modules.osr.LazerInfo.of(mysql, id);
         Map<String, Object> checks = AnticheatChecks.run(osr, osu, mods, analysis, mode, game,
-                dev.osunolimits.modules.osr.LazerInfo.of(mysql, id));
+                info);
+        if (mode == 0 && (mods & (128 | 8192)) == 0 && info != null) {
+            var own = dev.osunolimits.modules.osr.AimHistory.compare(mysql, id, (Integer) s.get("userid"), analysis);
+            if (own != null) checks.put("aimOwn", own);
+        }
         if (mode == 0) checks.put("similar", similar(mysql, id, (String) s.get("md5"), osu, osr.getFrames(), mods, 15));
         List<Map<String, Object>> reasons = AnticheatChecks.suspiciousReasons(checks);
         if (reasons.isEmpty()) return;

@@ -210,7 +210,7 @@
   <script><#noautoesc>
   (function () {
     const AC = ${anticheatJson};
-    const T = {<#list ["ac_timewarp", "ac_timewarp_desc", "ac_tiny", "ac_ur", "ac_ur_low", "ac_ur_info", "ac_holds", "ac_holds_desc", "ac_snaps", "ac_snaps_desc", "ac_ok", "ac_suspicious", "ac_few", "ac_info", "ac_show", "ac_angle", "ac_counts", "ac_counts_desc", "ac_counts_better", "ac_col_game", "ac_col_replay", "ac_reaction", "ac_reaction_desc", "ac_lead", "ac_counts_rx", "ac_how", "ac_timewarp_how", "ac_ur_how", "ac_holds_how", "ac_snaps_how", "ac_counts_how", "ac_reaction_how", "ac_similar", "ac_similar_desc", "ac_similar_none", "ac_similar_how", "ac_similar_item", "ac_tapping", "ac_tapping_desc", "ac_tapping_long", "ac_tapping_keys", "ac_tapping_fast", "ac_tapping_holds", "ac_tapping_how", "ac_counts_lazer", "ac_counts_exact", "ac_counts_exact_how", "ac_slow", "ac_slow_desc", "ac_slow_how", "ac_aim", "ac_aim_desc", "ac_aim_how", "ac_client", "ac_client_ok", "ac_client_bad", "ac_client_how", "ac_snaps_lazer_how"] as k>"${k}": "${t["analyzer." + k]?js_string}"<#sep>, </#list>};
+    const T = {<#list ["ac_timewarp", "ac_timewarp_desc", "ac_tiny", "ac_ur", "ac_ur_low", "ac_ur_info", "ac_holds", "ac_holds_desc", "ac_snaps", "ac_snaps_desc", "ac_ok", "ac_suspicious", "ac_few", "ac_info", "ac_show", "ac_angle", "ac_counts", "ac_counts_desc", "ac_counts_better", "ac_col_game", "ac_col_replay", "ac_reaction", "ac_reaction_desc", "ac_lead", "ac_counts_rx", "ac_how", "ac_timewarp_how", "ac_ur_how", "ac_holds_how", "ac_snaps_how", "ac_counts_how", "ac_reaction_how", "ac_similar", "ac_similar_desc", "ac_similar_none", "ac_similar_how", "ac_similar_item", "ac_tapping", "ac_tapping_desc", "ac_tapping_long", "ac_tapping_keys", "ac_tapping_fast", "ac_tapping_holds", "ac_tapping_how", "ac_counts_lazer", "ac_counts_exact", "ac_counts_exact_how", "ac_slow", "ac_slow_desc", "ac_slow_how", "ac_aim", "ac_aim_desc", "ac_aim_how", "ac_own", "ac_own_desc", "ac_own_few", "ac_own_how", "ac_client", "ac_client_ok", "ac_client_bad", "ac_client_how", "ac_snaps_lazer_how"] as k>"${k}": "${t["analyzer." + k]?js_string}"<#sep>, </#list>};
     const box = document.getElementById('acRows');
     if (!box) return;
     const fill = (s, o) => s.replace(/\{(\w+)\}/g, (m, k) => o[k] !== undefined ? o[k] : m);
@@ -311,6 +311,8 @@
     }
     const aim = AC.aim;
     if (aim) row(T.ac_aim, aim.verdict, esc(fill(T.ac_aim_desc, aim)), T.ac_aim_how);
+    const own = AC.aimOwn;
+    if (own) row(T.ac_own, own.verdict, esc(fill(own.verdict === 'few' ? T.ac_own_few : T.ac_own_desc, own)), T.ac_own_how);
     const cl = AC.client;
     if (cl) row(T.ac_client, cl.verdict, esc(cl.verdict === 'ok' ? T.ac_client_ok : T.ac_client_bad), T.ac_client_how);
     const re = AC.reaction;

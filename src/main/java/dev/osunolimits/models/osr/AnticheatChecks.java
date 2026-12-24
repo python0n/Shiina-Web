@@ -40,9 +40,9 @@ import dev.osunolimits.modules.osr.ReplayAnalyzer.NoteResult;
  *   the end of a fast jump looks the same in three frames and gave false alarms.
  * - counts: judged again by the rules of lazer, which gives the counts of the game exactly, so
  *   already a few notes of difference mean changed circles, windows or counts.
+ * - aimOwn (only lazer): the aim against the earlier plays of the same player, in AimHistory.
  * - aim (only lazer): clicks closer to the centre than people get, or a cursor that changes its
- *   speed too sharply while going to the centre. Finds a strong aim assist; a weak one looks
- *   like a good day of the player.
+ *   speed too sharply while going to the centre. Finds a strong aim assist.
  * - client (only lazer): whether the game was one of the published builds.
  * The numbers come from 156 plays of the first two days of TSG Lazer, 38 of them with known
  * cheats from TSG!cheat.
@@ -82,9 +82,9 @@ public final class AnticheatChecks {
             out.put("snaps", snaps(osr.getFrames(), analysis, lazer != null));
         }
         if (game != null) {
-            boolean judged = lazer != null && lazer.exact() && !lazer.classic() && mode == 0 && !relax && !autopilot;
-            Map<String, Object> c = judged ? lazerCounts(osr, osu, mods, game) : counts(analysis, osu, mode, game);
-            // where lazer cannot be judged again (other modes, Relax, Classic) its rules differ from
+            boolean judged = lazer != null && lazer.exact() && !lazer.classic() && (mode == 3 || mode == 0 && !autopilot);
+            Map<String, Object> c = judged ? lazerCounts(osr, osu, mode, mods, game) : counts(analysis, osu, mode, game);
+            // where lazer cannot be judged again (taiko, catch, Autopilot, Classic) its rules differ from
             // the ones of the analyzer, so the difference says nothing about the player
             if (lazer != null && !judged) {
                 c.put("lazer", true);
@@ -562,13 +562,31 @@ public final class AnticheatChecks {
         return out;
     }
 
-    /** The replay judged again by the rules of lazer against the counts the client sent. */
-    static Map<String, Object> lazerCounts(OsrData osr, OsuData osu, int mods, Map<String, Integer> game) {
+    private static LazerJudge osuJudge(OsrData osr, OsuData osu, int mods) {
         float od = ReplayAnalyzer.applyMods(osu.getOd(), mods, 1.4f), cs = ReplayAnalyzer.applyMods(osu.getCs(), mods, 1.3f);
-        LazerJudge judge = new LazerJudge(osu, mods, osr.getFrames(), ReplayAnalyzer.placedPositions(osu, mods),
-                54.4 - 4.48 * cs, od);
-        String[] names = {"n300", "n100", "n50", "nmiss"};
-        int[] mine = {judge.n300, judge.n100, judge.n50, judge.misses};
+        return new LazerJudge(osu, mods, osr.getFrames(), ReplayAnalyzer.placedPositions(osu, mods), 54.4 - 4.48 * cs, od);
+    }
+
+    /** The replay judged again by the rules of lazer against the counts the client sent. */
+    static Map<String, Object> lazerCounts(OsrData osr, OsuData osu, int mode, int mods, Map<String, Integer> game) {
+        String[] names;
+        int[] mine;
+        double fine, odd; // shares of notes judged otherwise
+        if (mode == 3) {
+            int[] c = new LazerManiaJudge(osu, mods, osr.getFrames()).counts;
+            names = new String[]{"ngeki", "n300", "nkatu", "n100", "n50", "nmiss"};
+            mine = new int[]{c[5], c[4], c[3], c[2], c[1], c[0]};
+            fine = 0.01;
+            odd = 0.03;
+        } else {
+            LazerJudge judge = osuJudge(osr, osu, mods);
+            names = new String[]{"n300", "n100", "n50", "nmiss"};
+            mine = new int[]{judge.n300, judge.n100, judge.n50, judge.misses};
+            // Relax looks at the cursor more often than the replay does
+            boolean relax = (mods & 128) != 0;
+            fine = relax ? 0.01 : 0.002;
+            odd = relax ? 0.03 : 0.01;
+        }
         List<Map<String, Object>> rows = new ArrayList<>();
         int diff = 0, total = 0;
         for (int i = 0; i < names.length; i++) {
@@ -583,13 +601,13 @@ public final class AnticheatChecks {
         }
         int off = (diff + 1) / 2;
         Map<String, Object> out = new LinkedHashMap<>();
-        out.put("mode", 0);
+        out.put("mode", mode);
         out.put("exact", true);
         out.put("rows", rows);
         out.put("off", off);
         out.put("total", total);
-        out.put("gameBetter", game.getOrDefault("nmiss", 0) + 2 < judge.misses);
-        out.put("verdict", off <= Math.max(2, total * 0.002) ? "ok" : off <= Math.max(5, total * 0.01) ? "info" : "suspicious");
+        out.put("gameBetter", game.getOrDefault("nmiss", 0) + 2 < mine[mine.length - 1]);
+        out.put("verdict", off <= Math.max(mode == 3 ? 5 : 2, total * fine) ? "ok" : off <= Math.max(mode == 3 ? 12 : 5, total * odd) ? "info" : "suspicious");
         return out;
     }
 
@@ -690,20 +708,22 @@ public final class AnticheatChecks {
             "similar", "cursor almost the same as in score {other} of {player} ({median} px apart)"));
     static {
         REASON_TEXT.put("aim", "aim: clicks {centre}% of the radius from the centre, sharpest turns {sharp}");
+        REASON_TEXT.put("aimOwn", "aim: clicks {now}% of the radius from the centre, usually {usual}% for this player on such a map");
         REASON_TEXT.put("client", "game that is not a published build of TSG Lazer");
     }
 
-    private static final Map<String, String[]> REASON_PARAMS = Map.of(
-            "timewarp", new String[]{"ratio"},
-            "slow", new String[]{"pace", "closeShare"},
-            "aim", new String[]{"centre", "sharp"},
-            "ur", new String[]{"value"},
-            "holds", new String[]{"sd", "peak"},
-            "snaps", new String[]{"count"},
-            "counts", new String[]{"off"},
-            "reaction", new String[]{"early", "count"},
-            "tapping", new String[]{"streamUr", "holdSd", "topBpm"},
-            "similar", new String[]{"other", "player", "median"});
+    private static final Map<String, String[]> REASON_PARAMS = Map.ofEntries(
+            Map.entry("timewarp", new String[]{"ratio"}),
+            Map.entry("slow", new String[]{"pace", "closeShare"}),
+            Map.entry("aim", new String[]{"centre", "sharp"}),
+            Map.entry("aimOwn", new String[]{"now", "usual"}),
+            Map.entry("ur", new String[]{"value"}),
+            Map.entry("holds", new String[]{"sd", "peak"}),
+            Map.entry("snaps", new String[]{"count"}),
+            Map.entry("counts", new String[]{"off"}),
+            Map.entry("reaction", new String[]{"early", "count"}),
+            Map.entry("tapping", new String[]{"streamUr", "holdSd", "topBpm"}),
+            Map.entry("similar", new String[]{"other", "player", "median"}));
 
     /**
      * The checks that came out suspicious, each as {"key": name, param: value...}; empty when none did.

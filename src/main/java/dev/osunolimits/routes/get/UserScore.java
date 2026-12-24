@@ -91,7 +91,7 @@ public class UserScore extends Shiina {
                 return BeatmapMedia.serve(req, res, file);
             }
             try (var lazer = new dev.osunolimits.modules.osr.LazerSpeed(speed)) {
-                OsrParser.OsrData osr = OsrParser.parse(Files.readAllBytes(osrFile.toPath()), true);
+                OsrParser.OsrData osr = OsrParser.parse(Files.readAllBytes(osrFile.toPath()), true, playerMode);
                 OsuFileParser.OsuData osu = OsuFileParser.parse(osuFile.getAbsolutePath());
                 // verdicts for the player; with Relax the analyzer clicks where the game would
                 if (osu.getMode() != playerMode && !(playerMode == 2 && osu.getMode() == 0)) {

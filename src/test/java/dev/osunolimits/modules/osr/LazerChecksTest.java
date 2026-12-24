@@ -84,6 +84,38 @@ class LazerChecksTest {
     }
 
     @Test
+    void maniaByTheRulesOfLazer() throws Exception {
+        // two columns: a note, two notes a millisecond apart, a long note
+        Path f = folder.resolve("mania.osu");
+        Files.writeString(f, "osu file format v14\n\n[General]\nMode: 3\n\n[Difficulty]\nHPDrainRate:5\nCircleSize:2\nOverallDifficulty:5\n"
+                + "ApproachRate:5\nSliderMultiplier:1.4\nSliderTickRate:1\n\n[TimingPoints]\n0,500,4,2,1,50,1,0\n\n[HitObjects]\n"
+                + "128,192,1000,1,0,0:0:0:0:\n128,192,2000,1,0,0:0:0:0:\n384,192,2001,1,0,0:0:0:0:\n128,192,3000,128,0,4000:0:0:0:0:\n");
+        // the pressed columns are in x; without that the second of two quick presses was lost
+        byte[] replay = lzma("1000|1|0|0,60|0|0|0,960|0|0|0,-20|1|0|0,1|3|0|0,59|0|0|0,940|1|0|0,1160|0|0|0,");
+        var osr = OsrParser.parse(replay, true, 3);
+        var judge = new LazerManiaJudge(OsuFileParser.parse(f.toString()), 0, osr.getFrames());
+        // MAX, MAX, MAX, the start MAX, let go 160 ms late: 160 / 1.5 = 107 is a 100
+        assertEquals("[0, 0, 1, 0, 0, 4]", judge.toString());
+    }
+
+    private static byte[] lzma(String s) throws Exception {
+        var out = new java.io.ByteArrayOutputStream();
+        try (var x = new org.tukaani.xz.LZMAOutputStream(out, new org.tukaani.xz.LZMA2Options(), -1)) {
+            x.write(s.getBytes());
+        }
+        return out.toByteArray();
+    }
+
+    @Test
+    void aimBetterThanThePlayerHas() {
+        List<AimHistory.Aim> before = new ArrayList<>();
+        for (int i = 0; i < 40; i++) before.add(new AimHistory.Aim(0.35 + 0.05 * (i % 5) / 4 + 0.02 * (i % 3), 1 + 0.02 * i, 1.3 + 0.01 * (i % 7)));
+        assertEquals("few", AimHistory.compare(before.get(0), before.subList(0, 10)).get("verdict"));
+        assertEquals("ok", AimHistory.compare(new AimHistory.Aim(0.36, 1.2, 1.3), before).get("verdict"));
+        assertEquals("suspicious", AimHistory.compare(new AimHistory.Aim(0.27, 1.2, 1.3), before).get("verdict"));
+    }
+
+    @Test
     void clicksInTheVeryCentreAndUnknownClient() throws Exception {
         assertEquals("ok", check(play(17, 15), 200, 0, LAZER, "aim").get("verdict"));
         assertEquals("suspicious", check(play(17, 2), 200, 0, LAZER, "aim").get("verdict"));

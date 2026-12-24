@@ -21,6 +21,8 @@ import dev.osunolimits.modules.osr.ReplayAnalyzer.NoteResult;
  */
 public final class ManiaAnalyzer {
 
+    static final int MOD_MIRROR = 1 << 30;
+
     private ManiaAnalyzer() {}
 
     public static AnalysisResult analyze(OsrParser.OsrData osr, OsuData osu, int officialMissCount, int mods) {
@@ -60,6 +62,7 @@ public final class ManiaAnalyzer {
         for (int i = 0; i < notes.size(); i++) {
             int c = (int) Math.floor(notes.get(i).getX() * keys / 512f);
             c = Math.max(0, Math.min(keys - 1, c));
+            if ((mods & MOD_MIRROR) != 0) c = keys - 1 - c;
             column[i] = c;
             byColumn.get(c).add(i);
         }

@@ -14,6 +14,10 @@ public final class LazerSpeed implements AutoCloseable {
     private static final ThreadLocal<Double> CURRENT = new ThreadLocal<>();
     private static final ThreadLocal<LazerInfo> INFO = new ThreadLocal<>();
 
+    // another replay can be looked at while one is open
+    private final Double before = CURRENT.get();
+    private final LazerInfo infoBefore = INFO.get();
+
     /** speed: from {@link #of}, null when it is the usual one */
     public LazerSpeed(Double speed) {
         this(speed, null);
@@ -47,7 +51,7 @@ public final class LazerSpeed implements AutoCloseable {
 
     @Override
     public void close() {
-        CURRENT.remove();
-        INFO.remove();
+        if (before == null) CURRENT.remove(); else CURRENT.set(before);
+        if (infoBefore == null) INFO.remove(); else INFO.set(infoBefore);
     }
 }

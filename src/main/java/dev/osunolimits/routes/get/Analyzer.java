@@ -311,7 +311,7 @@ public class Analyzer extends Shiina {
 
         try {
             byte[] osrBytes = Files.readAllBytes(osrFile.toPath());
-            OsrData osr = OsrParser.parse(osrBytes, true);
+            OsrData osr = OsrParser.parse(osrBytes, true, mode);
             OsuData osu = OsuFileParser.parse(osuFile.getAbsolutePath());
             int nmiss = rs.getInt("nmiss");
             int mods = rs.getInt("mods");
@@ -351,8 +351,13 @@ public class Analyzer extends Shiina {
             // anticheat hints, only for the staff
             if (staff) {
                 try {
+                    var info = dev.osunolimits.modules.osr.LazerInfo.of(shiina.mysql, scoreId);
                     Map<String, Object> checks = AnticheatChecks.run(osr, osu, mods, analysis, mode, gameCounts,
-                            dev.osunolimits.modules.osr.LazerInfo.of(shiina.mysql, scoreId));
+                            info);
+                    if (mode == 0 && (mods & (128 | 8192)) == 0 && info != null) {
+                        var own = dev.osunolimits.modules.osr.AimHistory.compare(shiina.mysql, scoreId, ownerId, analysis);
+                        if (own != null) checks.put("aimOwn", own);
+                    }
                     if (mode == 0) {
                         checks.put("similar", dev.osunolimits.modules.cron.ReplayAnticheatTask.similar(shiina.mysql, scoreId,
                                 mapMd5, osu, osr.getFrames(), mods, 10));

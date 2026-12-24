@@ -78,6 +78,11 @@ public class OsrParser {
     }
 
     public static OsrData parse(byte[] data, boolean parseFrames) throws IOException {
+        return parse(data, parseFrames, -1);
+    }
+
+    /** mode: of the score, for the replays of the server, which are bare frames and do not say it themselves */
+    public static OsrData parse(byte[] data, boolean parseFrames, int mode) throws IOException {
         // bancho-py zapisuje tylko skompresowane klatki (raw LZMA)
         // wykryj po nagłówku LZMA: 0x5d
         if (data.length > 0 && (data[0] & 0xFF) == 0x5d) {
@@ -85,7 +90,7 @@ public class OsrParser {
             if (parseFrames) {
                 try {
                     String replayStr = decompressLZMA(data);
-                    osr.frames = parseReplayFrames(replayStr, osr.frameDeltaHist);
+                    osr.frames = parseReplayFrames(replayStr, osr.frameDeltaHist, mode == 3);
                 } catch (Exception e) {
                     // zostaw pustą listę
                 }
@@ -125,7 +130,7 @@ public class OsrParser {
                 byte[] compressed = stream.readNBytes(replayLen);
                 try {
                     String replayStr = decompressLZMA(compressed);
-                    osr.frames = parseReplayFrames(replayStr, osr.frameDeltaHist);
+                    osr.frames = parseReplayFrames(replayStr, osr.frameDeltaHist, osr.mode == 3);
                 } catch (Exception e) {
                     // if decompression fails, leave an empty list
                 }
@@ -168,7 +173,7 @@ public class OsrParser {
         }
     }
 
-    private static List<ReplayFrame> parseReplayFrames(String replayStr, int[] deltaHist) {
+    private static List<ReplayFrame> parseReplayFrames(String replayStr, int[] deltaHist, boolean mania) {
         List<ReplayFrame> frames = new ArrayList<>();
         long absoluteTime = 0;
         long lastKeptTime = Long.MIN_VALUE;
@@ -193,15 +198,17 @@ public class OsrParser {
                 float x = Float.parseFloat(fields[1].trim());
                 float y = Float.parseFloat(fields[2].trim());
                 int keys = (int) Float.parseFloat(fields[3].trim());
+                // the pressed columns of mania are in x
+                int pressed = mania ? (int) x : keys;
 
                 // delta -12345 to seed dla RNG, pomijamy
                 if (delta == -12345) continue;
 
                 absoluteTime += delta;
                 if (delta >= 0) deltaHist[(int) Math.min(delta, DELTA_HIST_MAX)]++;
-                if (keys == lastKeys && absoluteTime - lastKeptTime < MIN_FRAME_GAP_MS && absoluteTime >= lastKeptTime) continue;
+                if (pressed == lastKeys && absoluteTime - lastKeptTime < MIN_FRAME_GAP_MS && absoluteTime >= lastKeptTime) continue;
                 lastKeptTime = absoluteTime;
-                lastKeys = keys;
+                lastKeys = pressed;
 
                 ReplayFrame frame = new ReplayFrame();
                 frame.timeMs = absoluteTime;
