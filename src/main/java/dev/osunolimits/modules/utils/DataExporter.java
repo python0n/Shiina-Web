@@ -101,6 +101,9 @@ public class DataExporter {
             rs = mysql.Query("SELECT month, plays FROM `training_playcounts` WHERE `user_id` = ?", userId);
             exportResultSetAsCSVZip("training_playcounts", rs);
 
+            rs = mysql.Query("SELECT day, task FROM `training_ticks` WHERE `user_id` = ?", userId);
+            exportResultSetAsCSVZip("training_ticks", rs);
+
             rs = mysql.Query("SELECT * FROM `stats` WHERE `id` = ?", userId);
             exportResultSetAsCSVZip("stats", rs);
 

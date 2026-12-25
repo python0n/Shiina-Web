@@ -33,6 +33,7 @@ public final class SkillProfile {
 
     private static final int[] MIDDLE = {1, 2};
     private static final int ENOUGH_HITS = 150, ENOUGH_PLAYERS = 3, ENOUGH_MONTHS = 6;
+    private static final double PERIOD_COST = 10;
     private static final long DAY = 86400;
     private static final int NOW_DAYS = 60;
     private static final int BREAK = 45 * 60;
@@ -131,13 +132,16 @@ public final class SkillProfile {
         }
         out.put("months", months);
         out.put("years", years(byMonth, played));
+        List<Map<String, Object>> periods = periods(jumpsOf, byMonth, played);
+        out.put("periods", periods);
+        out.put("steady", steady(periods));
         Map<String, Object> amount = amount(jumpsOf, played, month(now, zone));
         if (amount != null) out.put("amount", amount);
 
         // streams
         PlayMeasure m = sum(recent);
         List<Map<String, Object>> streams = new ArrayList<>();
-        int clean = 0;
+        int cleanTo = 0;
         for (int g = 0; g < m.streams.length; g++) {
             double[] s = m.streams[g];
             if (s[HIT] < ENOUGH_HITS) continue;
@@ -150,11 +154,13 @@ public final class SkillProfile {
             row.put("ur", Math.round(10 * Math.sqrt(s[ERR2] / s[HIT])));
             boolean ok = bad <= 25 && miss <= 5;
             row.put("clean", ok);
-            if (ok) clean = STREAM_BPM[g];
+            if (ok) {
+                cleanTo = g + 2 < STREAM_BPM.length ? STREAM_BPM[g + 1] : STREAM_BPM[g];
+            }
             streams.add(row);
         }
         out.put("streams", streams);
-        out.put("cleanBpm", clean);
+        out.put("cleanBpm", cleanTo);
 
         Map<String, Object> habits = habits(tries, plays.stream().filter(Play::imported).map(Play::at).toList(), now);
         // the days of playing are not known when most of it happens elsewhere
@@ -162,7 +168,7 @@ public final class SkillProfile {
         habits.put("elsewhere", elsewhere.entrySet().stream().filter(e -> !e.getKey().isBefore(recently)).mapToInt(Map.Entry::getValue).sum()
                 > here.tailMap(recently).values().stream().mapToInt(n -> n).sum());
         out.put("habits", habits);
-        out.put("tips", tips(numbers, habits, clean));
+        out.put("tips", tips(numbers, habits, cleanTo, best(periods)));
         return out;
     }
 
@@ -173,6 +179,75 @@ public final class SkillProfile {
         Double rest = median(server.stream().map(of::applyAsDouble).toList());
         if (rest != null) n.put("server", round(rest));
         return n;
+    }
+
+    /**
+     * The months split where the aim changed for longer than a month: the split with the smallest
+     * distance of months from the mean of their period, where every period costs PERIOD_COST.
+     */
+    static List<Map<String, Object>> periods(TreeMap<YearMonth, Jumps> jumps, Map<YearMonth, List<Play>> plays, Map<YearMonth, Integer> played) {
+        List<Map<String, Object>> out = new ArrayList<>();
+        List<YearMonth> months = new ArrayList<>(jumps.keySet());
+        int n = months.size();
+        if (n < 4) return out;
+        double[] v = new double[n], w = new double[n];
+        for (int i = 0; i < n; i++) {
+            v[i] = jumps.get(months.get(i)).shortBy();
+            w[i] = Math.min(plays.get(months.get(i)).size(), 150) / 150.0;
+        }
+        double[] cost = new double[n + 1];
+        int[] from = new int[n + 1];
+        for (int end = 1; end <= n; end++) {
+            cost[end] = Double.MAX_VALUE;
+            for (int start = 0; start <= end - 2; start++) {
+                if (cost[start] == Double.MAX_VALUE) continue;
+                double sum = 0, weight = 0, square = 0;
+                for (int i = start; i < end; i++) {
+                    sum += w[i] * v[i];
+                    weight += w[i];
+                    square += w[i] * v[i] * v[i];
+                }
+                double c = cost[start] + square - sum * sum / weight + PERIOD_COST;
+                if (c < cost[end]) {
+                    cost[end] = c;
+                    from[end] = start;
+                }
+            }
+        }
+        for (int end = n; end > 0; end = from[end]) {
+            YearMonth first = months.get(from[end]), last = months.get(end - 1);
+            List<Play> all = new ArrayList<>();
+            int tries = 0, count = 0;
+            for (YearMonth m = first; !m.isAfter(last); m = m.plusMonths(1), count++) {
+                all.addAll(plays.getOrDefault(m, List.of()));
+                tries += played.getOrDefault(m, 0);
+            }
+            Jumps j = jumps(sum(all));
+            if (j == null) continue;
+            Map<String, Object> row = new LinkedHashMap<>();
+            row.put("from", first.toString());
+            row.put("to", last.toString());
+            row.put("short", round(j.shortBy()));
+            row.put("spread", round(j.spread()));
+            row.put("miss", round(j.miss()));
+            row.put("plays", all.size());
+            row.put("tries", Math.round((float) tries / count));
+            out.add(0, row);
+        }
+        return out;
+    }
+
+    private static Map<String, Object> best(List<Map<String, Object>> periods) {
+        return periods.size() < 2 ? null : periods.stream().filter(p -> (int) p.get("plays") >= 100)
+                .min(Comparator.comparingDouble(p -> (double) p.get("short"))).orElse(null);
+    }
+
+    /** The hits were spread the same all the time while their centre moved: it is not about a steady hand. */
+    private static boolean steady(List<Map<String, Object>> periods) {
+        if (periods.size() < 2) return false;
+        var spread = periods.stream().mapToDouble(p -> (double) p.get("spread")).summaryStatistics();
+        var shortBy = periods.stream().mapToDouble(p -> (double) p.get("short")).summaryStatistics();
+        return spread.getMax() - spread.getMin() < 2.5 && shortBy.getMax() - shortBy.getMin() > 3;
     }
 
     /** Every year with the number of tries and the numbers of its plays, when there is more than one. */
@@ -270,14 +345,18 @@ public final class SkillProfile {
 
     /** What to train, the most important first. goal is what the number should get to. */
     @SuppressWarnings("unchecked")
-    static List<Map<String, Object>> tips(List<Map<String, Object>> numbers, Map<String, Object> habits, int clean) {
+    static List<Map<String, Object>> tips(List<Map<String, Object>> numbers, Map<String, Object> habits, int clean, Map<String, Object> best) {
         List<Map<String, Object>> out = new ArrayList<>();
         Map<String, Map<String, Object>> by = new LinkedHashMap<>();
         for (Map<String, Object> n : numbers) by.put((String) n.get("key"), n);
         double shortBy = (double) by.get("short").get("value"), spread = (double) by.get("spread").get("value");
         Double shortServer = (Double) by.get("short").get("server"), spreadServer = (Double) by.get("spread").get("server");
         double usual = shortServer == null ? 5 : shortServer;
-        if (shortBy > usual + 4) out.add(tip("reach", shortBy, round((shortBy + usual) / 2)));
+        if (shortBy > usual + 4) {
+            Map<String, Object> t = tip("reach", shortBy, round((shortBy + usual) / 2));
+            if (best != null && (double) best.get("short") < shortBy - 1.5) t.put("best", best);
+            out.add(t);
+        }
         double miss = (double) by.get("miss").get("value");
         Double missServer = (Double) by.get("miss").get("server");
         if (spreadServer != null && spread > spreadServer * 1.05) out.add(tip("precision", spread, spreadServer));

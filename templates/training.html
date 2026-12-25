@@ -52,7 +52,7 @@
       <#list profile.tips as tip>
       <div class="tr-tip ps-3 <#if tip?has_next>mb-3</#if>">
         <div class="fw-semibold">${t["training.tip." + tip.key]}</div>
-        <div class="small">${t["training.tip." + tip.key + "_why"]?replace("{v}", tip.value?string("0.#"))?replace("{goal}", tip.goal?string("0.#"))?replace("{once}", (tip.once!0)?string("0"))?replace("{more}", (tip.more!0)?string("0"))}</div>
+        <div class="small">${t["training.tip." + tip.key + "_why"]?replace("{v}", tip.value?string("0.#"))?replace("{goal}", tip.goal?string("0.#"))?replace("{once}", (tip.once!0)?string("0"))?replace("{more}", (tip.more!0)?string("0"))}<#if tip.best??> ${t["training.tip.best"]?replace("{v}", tip.best.short?string("0.#"))?replace("{from}", tip.best.from?substring(5) + "." + tip.best.from?substring(0, 4))?replace("{to}", tip.best.to?substring(5) + "." + tip.best.to?substring(0, 4))}</#if></div>
         <div class="small text-muted">${t["training.tip." + tip.key + "_do"]?replace("{v}", tip.value?string("0.#"))?replace("{goal}", tip.goal?string("0.#"))}</div>
       </div>
       <#else>
@@ -108,6 +108,24 @@
       </div>
     </div>
   </div>
+
+  <#if (profile.periods?size > 1)>
+  <div class="card rounded mt-3">
+    <div class="card-header bg-body border-bottom px-4 py-3"><h6 class="mb-0 fw-semibold"><i class="fa-solid fa-timeline me-2"></i>${t["training.periods"]}</h6></div>
+    <div class="card-body px-4 py-3">
+      <p class="small text-muted mb-2">${t["training.periods_desc"]}</p>
+      <div class="table-responsive"><table class="table table-sm mb-2">
+        <thead><tr><th>${t["training.period"]}</th><th>${t["training.num.short"]}</th><th>${t["training.num.spread"]}</th><th>${t["training.num.miss_short"]}</th><th>${t["training.period_tries"]}</th></tr></thead>
+        <tbody>
+          <#list profile.periods as p>
+          <tr><td>${p.from?substring(5)}.${p.from?substring(0, 4)} - ${p.to?substring(5)}.${p.to?substring(0, 4)}</td><td class="fw-semibold">${p.short?string("0.#")}%</td><td>${p.spread?string("0.#")}%</td><td>${p.miss?string("0.#")}%</td><td>${p.tries?c}</td></tr>
+          </#list>
+        </tbody>
+      </table></div>
+      <#if profile.steady><p class="small mb-0">${t["training.steady"]}</p></#if>
+    </div>
+  </div>
+  </#if>
 
   <#if profile.years?size != 0>
   <div class="card rounded mt-3">

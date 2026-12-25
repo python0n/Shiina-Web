@@ -4,9 +4,11 @@ import static org.junit.jupiter.api.Assertions.*;
 
 import java.time.YearMonth;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.TreeMap;
 
 import org.junit.jupiter.api.Test;
 
@@ -22,7 +24,7 @@ class SkillProfileTest {
 
     private static List<Object> tips(double shortBy, double spread, double miss, Map<String, Object> habits, int clean) {
         return SkillProfile.tips(List.of(number("short", shortBy, 3), number("spread", spread, 30),
-                number("miss", miss, 2), number("ur", 120, 110)), habits, clean).stream().map(t -> t.get("key")).toList();
+                number("miss", miss, 2), number("ur", 120, 110)), habits, clean, null).stream().map(t -> t.get("key")).toList();
     }
 
     @Test
@@ -52,7 +54,7 @@ class SkillProfileTest {
         assertEquals(1.0, h.get("sessions"));
         // no row for 2-3 tries: the tip still has to compare one try with 4-6 of them
         Map<String, Object> stay = SkillProfile.tips(List.of(number("short", 3, 3), number("spread", 30, 30),
-                number("miss", 2, 2), number("ur", 120, 110)), h, 0).get(0);
+                number("miss", 2, 2), number("ur", 120, 110)), h, 0, null).get(0);
         assertEquals("stay", stay.get("key"));
         assertEquals(100, ((Number) stay.get("more")).intValue());
         assertTrue(((Number) stay.get("once")).intValue() < 10);
@@ -65,6 +67,30 @@ class SkillProfileTest {
         assertEquals(1.0, SkillProfile.habits(tries, imported, NOW).get("sessions")); // 4 in 4 weeks
         Map<String, Object> elsewhere = Map.of("single", 40, "rates", List.of(), "sessions", 1.0, "elsewhere", true);
         assertEquals(List.of(), tips(4, 30, 2, elsewhere, 0));
+    }
+
+    @Test
+    void periodsWhereTheAimChanged() {
+        double[] months = {5, 6.5, 4.3, 5, 12, 14, 11.5, 13, 12.5, 11.8};
+        TreeMap<YearMonth, SkillProfile.Jumps> jumps = new TreeMap<>();
+        TreeMap<YearMonth, List<SkillProfile.Play>> plays = new TreeMap<>();
+        Map<YearMonth, Integer> played = new HashMap<>();
+        YearMonth start = YearMonth.of(2024, 7);
+        for (int i = 0; i < months.length; i++) {
+            YearMonth m = start.plusMonths(i);
+            jumps.put(m, new SkillProfile.Jumps(2, months[i], 31, 120));
+            // 200 hits in both middle groups, all of them short by the same part of the radius
+            String group = "200 0 200 " + Math.round(-2 * months[i]) + " 30 0 20 28800 0";
+            plays.put(m, Collections.nCopies(20, new SkillProfile.Play(0, PlayMeasure.read(";" + group + ";" + group + ";;;;;;"), true)));
+            played.put(m, 100);
+        }
+        List<Map<String, Object>> periods = SkillProfile.periods(jumps, plays, played);
+        assertEquals(List.of("2024-07 2024-10", "2024-11 2025-04"), periods.stream().map(p -> p.get("from") + " " + p.get("to")).toList());
+        assertEquals(100, periods.get(1).get("tries"));
+        assertEquals(80, periods.get(0).get("plays"));
+        // one worse month is not a period
+        jumps.replaceAll((m, j) -> new SkillProfile.Jumps(2, m.equals(start.plusMonths(4)) ? 7 : 5, 31, 120));
+        assertEquals(1, SkillProfile.periods(jumps, plays, played).size());
     }
 
     @Test
