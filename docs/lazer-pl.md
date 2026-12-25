@@ -60,7 +60,7 @@ Zapisuje się wynik z każdym modem lazera. Rankingowe są mody ze stable oraz t
 
 ## Multiplayer
 
-W menu wybierz Multi. Są mecze każdy na każdego i drużynowe, hasła, limit graczy, wspólna playlista, odliczanie, zapraszanie i oglądanie całego meczu. Wyniki z pokoi zapisują się jak każde inne. Modów TSG!cheat w multi nie ma.
+W menu wybierz Multi. Są mecze każdy na każdego i drużynowe, hasła, limit graczy, wspólna playlista, odliczanie, zapraszanie i oglądanie całego meczu. Wyniki z pokoi zapisują się jak każde inne, a rozegrane mecze są na stronie w [Meczach multiplayer](/matches). Modów TSG!cheat w multi nie ma.
 
 ## TSG!cheat
 

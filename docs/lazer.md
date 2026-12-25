@@ -60,7 +60,7 @@ A score is saved with every lazer mod. Mods from stable and the ones the officia
 
 ## Multiplayer
 
-Choose Multi in the menu. There are head to head and team matches, passwords, a limit of players, a shared playlist, countdowns, invitations and watching the whole match. Scores from rooms are saved like any other. There are no TSG!cheat mods in multiplayer.
+Choose Multi in the menu. There are head to head and team matches, passwords, a limit of players, a shared playlist, countdowns, invitations and watching the whole match. Scores from rooms are saved like any other, and the matches are on the website in [Multiplayer matches](/matches). There are no TSG!cheat mods in multiplayer.
 
 ## TSG!cheat
 

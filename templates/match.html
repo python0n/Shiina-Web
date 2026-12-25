@@ -16,7 +16,7 @@
     <div class="card mb-3">
         <div class="card-body d-flex align-items-center justify-content-between flex-wrap gap-2">
             <div>
-                <h1 class="h4 mb-1"><i class="fa-solid fa-gamepad me-2"></i>${match.name}</h1>
+                <h1 class="h4 mb-1"><i class="fa-solid fa-gamepad me-2"></i>${match.name}<#if match.lazer> <span class="badge bg-dark align-middle" title="${t["match.lazer_title"]}">lazer</span></#if></h1>
                 <div class="text-muted small">
                     ${t["match.created_by"]} <#if match.creator_name??><a href="/u/${match.creator_id?c}">${match.creator_name}</a><#else>-</#if>
                     &nbsp;•&nbsp;
@@ -133,6 +133,11 @@
                                         <i class="fa-solid fa-star"></i> ${diff?string("0.00")}
                                     </div>
                                 </div>
+                                <#if game.red??>
+                                <div class="fw-bold text-nowrap" title="${t["match.teams"]}">
+                                    <span class="text-danger">${game.red}</span><span class="text-white-50"> : </span><span class="text-info">${game.blue}</span>
+                                </div>
+                                </#if>
                             </div>
                         </div>
 
@@ -157,9 +162,9 @@
                                             <tr class="<#if !s.passed>opacity-50</#if>">
                                                 <td class="ps-3 text-muted">${s?index + 1}</td>
                                                 <td>
-                                                    <a href="/u/${s.user_id?c}">${s.username!s.user_id?c}</a>
+                                                    <#if game.red?? && s.team gt 0><i class="fa-solid fa-circle fa-xs me-1 ${(s.team == 2)?then('text-danger', 'text-info')}"></i></#if><a href="/u/${s.user_id?c}">${s.username!s.user_id?c}</a>
                                                 </td>
-                                                <td class="fw-semibold">${s.score}</td>
+                                                <td class="fw-semibold"><#if s.score_id??><a href="/scores/${s.score_id?c}">${s.score}</a><#else>${s.score}</#if></td>
                                                 <td>${s.acc}%</td>
                                                 <td>${s.max_combo}x</td>
                                                 <td>

@@ -16,6 +16,7 @@ import dev.osunolimits.modules.ShiinaRoute;
 import dev.osunolimits.modules.ShiinaRoute.ShiinaRequest;
 import spark.Request;
 import spark.Response;
+import dev.osunolimits.utils.osu.LazerMods;
 import dev.osunolimits.utils.osu.LegacyScoreCalc;
 import dev.osunolimits.utils.osu.OsuConverter;
 import dev.osunolimits.utils.osu.PermissionHelper;
@@ -39,7 +40,7 @@ public class MatchView extends Shiina {
         String visibleUser = "(u.id IS NULL OR " + Visibility.sqlVisible(shiina, "u") + ")";
 
         ResultSet matchRs = shiina.mysql.Query(
-            "SELECT m.id, m.name, m.created_at, m.ended_at, m.hidden, u.name as creator_name, m.creator_id " +
+            "SELECT m.id, m.name, m.created_at, m.ended_at, m.hidden, m.lazer, u.name as creator_name, m.creator_id " +
             "FROM mp_matches m LEFT JOIN users u ON u.id = m.creator_id AND " + Visibility.sqlVisible(shiina, "u") + " " +
             "WHERE m.id = ?", matchId
         );
@@ -58,6 +59,7 @@ public class MatchView extends Shiina {
         match.put("creator_name", matchRs.getString("creator_name"));
         match.put("creator_id", matchRs.getInt("creator_id"));
         match.put("created_at", matchRs.getString("created_at"));
+        match.put("lazer", matchRs.getInt("lazer") == 1);
         match.put("ended_at", matchRs.getString("ended_at"));
         shiina.data.put("match", match);
         shiina.data.put("isLive", matchRs.getString("ended_at") == null);
@@ -137,8 +139,10 @@ public class MatchView extends Shiina {
 
             ResultSet scoresRs = shiina.mysql.Query(
                 "SELECT s.user_id, s.score, s.max_combo, s.mods, s.n300, s.n100, s.n50, " +
-                "s.nmiss, s.ngeki, s.nkatu, s.passed, s.team, u.name as username " +
+                "s.nmiss, s.ngeki, s.nkatu, s.passed, s.team, s.score_id, u.name as username, " +
+                "JSON_EXTRACT(l.data, '$.mods') AS lazer_mods " +
                 "FROM mp_match_scores s LEFT JOIN users u ON u.id = s.user_id " +
+                "LEFT JOIN lazer_scores l ON l.score_id = s.score_id " +
                 "WHERE s.game_id = ? AND " + visibleUser, gameId
             );
 
@@ -162,7 +166,10 @@ public class MatchView extends Shiina {
                 score.put("acc_value", acc);
                 score.put("acc", String.format(Locale.ROOT, "%.2f", acc * 100));
                 score.put("max_combo", scoresRs.getInt("max_combo"));
-                score.put("mods", OsuConverter.convertMods(mods));
+                // lazer has mods and speeds which do not fit in the number from stable
+                List<String> lazerMods = LazerMods.labels(scoresRs.getString("lazer_mods"));
+                score.put("mods", lazerMods.isEmpty() ? OsuConverter.convertMods(mods) : lazerMods);
+                if (scoresRs.getLong("score_id") != 0) score.put("score_id", scoresRs.getLong("score_id"));
                 score.put("n300", n300);
                 score.put("n100", n100);
                 score.put("n50", n50);
@@ -186,6 +193,12 @@ public class MatchView extends Shiina {
                     .reversed()
                     .thenComparing(byWin.reversed()));
             game.put("scores", scores);
+            // 2 is Team VS, 3 Tag Team VS; in both the points of a team are added up
+            int teamType = gamesRs.getInt("team_type");
+            if (teamType == 2 || teamType == 3) {
+                game.put("red", teamTotal(scores, 2));
+                game.put("blue", teamTotal(scores, 1));
+            }
             games.add(game);
         }
         shiina.data.put("games", games);
@@ -199,5 +212,14 @@ public class MatchView extends Shiina {
         shiina.data.put("seo", new SEOBuilder(match.get("name").toString(),
                 Embed.text(shiina, "seo.match", "games", games.size(), "players", seoPlayers.size())));
         return renderTemplate("match.html", shiina, res, req);
+    }
+
+    /** Points of a team, without those who failed. */
+    static long teamTotal(List<Map<String, Object>> scores, int team) {
+        long total = 0;
+        for (Map<String, Object> score : scores) {
+            if ((Integer) score.get("team") == team && (Boolean) score.get("passed")) total += (Long) score.get("score");
+        }
+        return total;
     }
 }

@@ -41,8 +41,7 @@ Server and website logs that contain IP addresses are deleted within 30 days.
 
 - Private messages are stored on the server with no time limit: this way they reach players who are offline, and the chat on the website shows the history of your conversations. Only the people in a conversation can see its history.
 - The latest messages of public channels (e.g. #osu) are visible in the chat on the website for 7 days.
-- The chat of multiplayer matches (from the game, the website and IRC, also in rooms with a password) is saved with the match history. Only the server staff can see it, for example when checking reports.
-- The chat of rooms in TSG Lazer is not saved. It disappears together with the room.
+- The chat of multiplayer matches (from the game, TSG Lazer, the website and IRC, also in rooms with a password) is saved with the match history. Only the server staff can see it, for example when checking reports.
 
 ## Cookies
 

@@ -32,7 +32,7 @@ public class MatchList extends Shiina {
                     || PermissionHelper.hasPrivileges(shiina.user.priv, PermissionHelper.Privileges.ADMINISTRATOR)));
 
         ResultSet rs = shiina.mysql.Query(
-            "SELECT m.id, m.name, m.created_at, m.ended_at, m.hidden, u.name as creator_name, " +
+            "SELECT m.id, m.name, m.created_at, m.ended_at, m.hidden, m.lazer, u.name as creator_name, " +
             "(SELECT COUNT(*) FROM mp_match_games WHERE match_id = m.id) as game_count " +
             // the name of a restricted creator is left out, like everywhere else on the site
             "FROM mp_matches m LEFT JOIN users u ON u.id = m.creator_id AND " + Visibility.sqlVisible(shiina, "u") + " " +
@@ -49,6 +49,7 @@ public class MatchList extends Shiina {
             m.put("created_at", rs.getString("created_at"));
             m.put("ended_at", rs.getString("ended_at"));
             m.put("hidden", rs.getInt("hidden") == 1);
+            m.put("lazer", rs.getInt("lazer") == 1);
             m.put("game_count", rs.getInt("game_count"));
             matches.add(m);
         }
