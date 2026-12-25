@@ -45,7 +45,7 @@
         </div>
       <#else>
         <div class="table-responsive">
-          <table class="table table-hover mb-0">
+          <table class="table table-hover mb-0 shiina-rows">
             <thead class="table-dark">
               <tr>
                 <th class="ps-4">${t["replays.map"]}</th>
@@ -64,18 +64,18 @@
               <#else>
               <tr class="opacity-50">
               </#if>
-                <td class="ps-4">
+                <td class="r-main ps-4">
                   <div class="fw-semibold">${s.artist} - ${s.title}</div>
                   <div class="text-muted small">[${s.version}] <span class="js-stars" data-map="${s.map_id?c}" data-mods="${s.mods?c}">★ ${s.diff}</span><#if s.mods_str?has_content> <span class="analyzer-mods">+${s.mods_str}</span></#if><#if s.mode == 1> <span class="badge text-bg-secondary">taiko</span><#elseif s.mode == 3> <span class="badge text-bg-secondary">mania</span></#if></div>
                 </td>
-                <td>${s.score?string(",##0")}</td>
-                <td>${s.acc}%</td>
-                <td>${s.pp}pp</td>
-                <td>
+                <td class="r-sub">${s.score?string(",##0")}</td>
+                <td class="r-sub">${s.acc}%</td>
+                <td class="r-side fw-semibold">${s.pp}pp</td>
+                <td class="r-side">
                   <img src="/img/ranking/ranking-${s.grade}.png" alt="${s.grade}" style="height:24px;"<#if s.grade == "F"> title="${t["analyzer.failed"]}"</#if>>
                 </td>
-                <td class="text-muted small" data-timestamp-format="relative">${s.play_time}</td>
-                <td class="pe-4">
+                <td class="r-sub text-muted small" data-timestamp-format="relative">${s.play_time}</td>
+                <td class="r-hide pe-4">
                   <#if s.hasReplay>
                     <span class="badge bg-success"><i class="fa-solid fa-check me-1"></i>${t["analyzer.available"]}</span>
                   <#else>

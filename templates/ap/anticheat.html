@@ -32,7 +32,7 @@
     <div class="alert alert-info">No reports here.</div>
   <#else>
   <div class="table-responsive">
-    <table class="table table-hover align-middle">
+    <table class="table table-hover align-middle shiina-rows">
       <thead>
         <tr>
           <th>Date</th>
@@ -47,19 +47,19 @@
       <#list reports as r>
         <#assign backQ = "state=" + state + (source?has_content)?then("&source=" + source, "") + (userFilter?has_content)?then("&user=" + userFilter, "") + (page > 0)?then("&page=" + page?c, "")>
         <tr>
-          <td class="text-nowrap"><small>${r.createdAt}</small></td>
-          <td class="text-nowrap">
+          <td class="r-sub text-nowrap"><small>${r.createdAt}</small></td>
+          <td class="r-main text-nowrap">
             <img src="${avatarServer}/${r.userId?c}?v=${avatarV!""}" width="20" class="rounded">
             <a href="/u/${r.userId?c}" target="_blank">${r.username}</a>
             <a href="/ap/anticheat?state=all&user=${r.userId?c}" class="text-muted ms-1" title="All reports of this player"><i class="fa-solid fa-filter"></i></a>
           </td>
-          <td><span class="badge <#if r.source == 'score'>bg-warning text-dark<#elseif r.source == 'lastfm'>bg-danger<#elseif r.source == 'replay'>bg-info text-dark<#else>bg-secondary</#if>">${r.source}</span></td>
-          <td style="max-width: 520px;">
+          <td class="r-side"><span class="badge <#if r.source == 'score'>bg-warning text-dark<#elseif r.source == 'lastfm'>bg-danger<#elseif r.source == 'replay'>bg-info text-dark<#else>bg-secondary</#if>">${r.source}</span></td>
+          <td class="r-wide" style="max-width: 520px;">
             <#list r.flagNames as f><span class="badge bg-dark border me-1 font-monospace">${f}</span></#list>
             <div><small>${r.detail}</small></div>
             <#if r.map?has_content><div><small class="text-muted"><a href="/b/${r.mapId?c}" target="_blank" class="text-muted">${r.map}</a></small></div></#if>
           </td>
-          <td class="text-nowrap">
+          <td class="r-wide text-nowrap">
             <#if r.scoreId gt 0>
               <#if r.hasScore>
                 <div><small>${r.mods} ${r.acc}% ${r.grade} <#if r.nmiss gt 0>${r.nmiss}x</#if> ${r.pp}pp</small></div>
@@ -70,7 +70,7 @@
               <small class="text-muted">-</small>
             </#if>
           </td>
-          <td style="min-width: 220px;">
+          <td class="r-wide" style="min-width: 220px;">
             <#if r.reviewedAt?has_content>
               <div><small><i class="fa-solid fa-check text-success"></i> ${r.reviewer} <span class="text-muted">${r.reviewedAt}</span></small></div>
               <#if r.note?has_content><div><small class="fst-italic">${r.note}</small></div></#if>

@@ -74,13 +74,13 @@
                                 <a href="/u/${player.playerId?c}?mode=${mode}" class="list-group-item list-group-item-action d-flex align-items-center py-3">
                                     <!-- Rank -->
                                     <div class="me-3">
-                                        <span class="badge bg-dark rounded-pill px-3 py-2 fw-bold" style="min-width: 50px;">
+                                        <span class="badge bg-dark rounded-pill px-3 py-2 fw-bold shiina-row-place" style="min-width: 50px;">
                                             #${offset + leaderboardC}
                                         </span>
                                     </div>
                                     
                                     <!-- Avatar (hidden on small screens) -->
-                                    <div class="me-3 d-none d-sm-block">
+                                    <div class="me-3 shiina-row-avatar">
                                         <img src="${avatarServer}/${player.playerId?c}?v=${avatarV!""}" 
                                              alt="Avatar" 
                                              class="rounded" 
@@ -103,23 +103,12 @@
                                                     <span class="badge bg-secondary me-1">[${player.clanTag}]</span>
                                                 </#if>
                                                 <span class="fw-medium <#if player.supporter>text-warning</#if>">${player.name}</span>
+                                                <img src="/img/flags/${player.country}.svg" alt="${player.country}" class="rounded ms-1 d-md-none" width="18" height="13">
                                                 <#if player.groups??>
                                                     <#list player.groups as group>
                                                         <span class="badge bg-light shiina-badge bg-opacity-25 text-white ms-2 py-2 rounded-pill pe-3"><span class="groupEmoji me-2">${group.emoji}</span>${group.name}</span>
                                                     </#list>
                                                 </#if>
-                                            </div>
-                                            
-                                            <!-- Mobile: Show avatar and country flag -->
-                                            <div class="d-flex d-sm-none mt-2 gap-2">
-                                                <img src="${avatarServer}/${player.playerId?c}?v=${avatarV!""}" 
-                                                     alt="Avatar" 
-                                                     class="rounded" 
-                                                     width="24" height="24">
-                                                <img src="/img/flags/${player.country}.svg" 
-                                                     alt="${player.country}" 
-                                                     class="rounded" 
-                                                     width="20" height="15">
                                             </div>
                                         </div>
                                     </div>

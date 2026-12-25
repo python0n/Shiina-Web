@@ -3424,7 +3424,7 @@ END LEADERBOARD */
 }
 .shiina-chat-join-item:hover { background: var(--bs-secondary-bg); }
 .shiina-chat-join-item.joined { opacity: .6; }
-.shiina-nav-chat { position: relative; color: var(--bs-body-color); padding: 6px 10px; }
+.shiina-nav-chat { display: inline-block; position: relative; color: var(--bs-body-color); padding: 6px 10px; }
 .shiina-nav-chat .shiina-chat-badge { position: absolute; top: -2px; right: -4px; font-size: .62rem; min-width: 17px; padding: 1px 4px; }
 @media (max-width: 767.98px) {
   .shiina-chat { flex-direction: column; height: calc(100vh - 110px); }
@@ -3517,4 +3517,144 @@ END LEADERBOARD */
     .logo-col {
         display: none;
     }
+}
+
+/* ---------- phones: rows of a table become a list ----------
+   r-main: name on the left, r-side: next to it on the right, r-sub: small line below, r-wide: full width, r-hide: only in the table */
+@media (max-width: 767.98px) {
+  .shiina-rows, .shiina-rows tbody { display: block; }
+  .shiina-rows thead { display: none; }
+  .shiina-rows tr { display: flex; flex-wrap: wrap; align-items: center; gap: 3px 10px; padding: 11px 14px; border-bottom: 1px solid var(--bs-border-color); }
+  .shiina-rows tbody tr:last-child { border-bottom: 0; }
+  .shiina-rows tr::before { content: ""; order: 4; flex: 0 0 100%; }
+  .shiina-rows > tbody > tr > td { display: block; min-width: 0 !important; max-width: 100% !important; padding: 0 !important; border: 0; box-shadow: none; background: none; }
+  .shiina-rows .r-main { order: 1; flex: 1 1 50%; overflow-wrap: anywhere; }
+  .shiina-rows .r-side { order: 2; margin-left: auto; }
+  .shiina-rows .r-side + .r-side { margin-left: 0; }
+  .shiina-rows .r-sub { order: 5; font-size: .82rem; color: var(--bs-secondary-color); }
+  .shiina-rows .r-sub[data-label]::before { content: attr(data-label) ": "; }
+  .shiina-rows .r-end { margin-left: auto; }
+  .shiina-rows td.r-end .btn.btn.btn { min-height: 32px; padding: 3px 8px; font-size: .78rem; }
+  .shiina-rows .r-wide { order: 6; flex: 0 0 100%; white-space: normal !important; overflow-wrap: anywhere; }
+  .shiina-rows > tbody > tr > td.r-hide { display: none; }
+}
+
+/* ---------- phones and small tablets: top bar ---------- */
+@media (max-width: 991.98px) {
+  .shiina-navbar { position: sticky; top: 0; z-index: 1030; padding: 0; }
+  .shiina-navbar > .container-fluid { min-height: 58px; padding: 0 12px; }
+  .shiina-navbar .navbar-brand { display: flex; align-items: center; height: 58px; margin: 0; padding: 0; }
+  .shiina-navbar .navbar-brand img { width: 76px; height: 38px; }
+  .shiina-nav-user { gap: 2px; }
+  .shiina-nav-user .shiina-nav-chat { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0; margin: 0 !important; text-decoration: none; }
+  .shiina-nav-user .shiina-nav-chat .shiina-chat-badge { top: 4px; right: 0; }
+  .shiina-nav-user > .dropdown { margin: 0 !important; }
+  .shiina-nav-user .shiina-nav-account { border: 0; padding: 6px 8px !important; }
+  .shiina-nav-user .shiina-nav-account::after, .shiina-nav-user .shiina-nav-name { display: none; }
+  .shiina-nav-user .shiina-nav-account img { width: 32px; height: 32px; margin: 0 !important; }
+  .shiina-nav-user > .btn { margin: 0 3px !important; }
+  .shiina-navbar .navbar-toggler { width: 44px; height: 44px; padding: 0; margin-left: 2px; border: 0; }
+  .shiina-navbar .dropdown-item { padding-top: 10px; padding-bottom: 10px; }
+
+  /* the bell and the account open right under the bar and never leave the screen */
+  .shiina-nav-user .dropdown-menu { position: fixed !important; inset: 62px 8px auto auto !important; margin: 0; transform: none !important; max-width: calc(100vw - 16px); max-height: calc(100vh - 74px); max-height: calc(100dvh - 74px); overflow-y: auto; }
+  .shiina-nav-user .shiina-notif-menu { left: 8px !important; width: auto; }
+  .shiina-nav-user .shiina-notif-menu.show { display: flex; flex-direction: column; overflow: hidden; }
+  .shiina-notif-list { max-height: none; flex: 1 1 auto; min-height: 0; }
+
+  /* the menu: links in two columns, scrolls on its own when it is long */
+  .shiina-navbar .navbar-collapse { max-height: calc(100vh - 58px); max-height: calc(100dvh - 58px); overflow-y: auto; margin: 0 -12px; padding: 0 12px; border-top: 1px solid var(--bs-border-color); }
+  .shiina-navbar .navbar-nav { display: grid; grid-template-columns: 1fr 1fr; gap: 0 8px; max-height: none; overflow: visible; margin: 8px 0 !important; }
+  .shiina-navbar .navbar-nav .nav-link { padding: 11px 8px; border-radius: 8px; }
+  .shiina-navbar .navbar-nav .nav-link.active { background: var(--bs-secondary-bg); }
+  .shiina-navbar .navbar-nav .dropdown:has(> .show) { grid-column: 1 / -1; }
+  .shiina-navbar .navbar-nav .dropdown-menu.show { margin-bottom: 8px; box-shadow: none; }
+  .shiina-navbar .navbar-nav .dropdown-item { white-space: normal; }
+  .shiina-navbar .shiina-search-input { margin: 0 !important; }
+  .shiina-navbar .navbar-collapse > .dropdown { margin: 10px 0 14px !important; }
+}
+
+/* ---------- phones: easier to hit with a finger ---------- */
+@media (max-width: 767.98px) {
+  .btn:not(.btn-link):not(.btn-close), .form-control, .form-select, .input-group-text { min-height: 40px; }
+  a.btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+  a.btn > i { margin: 0 !important; }
+  a.btn.d-none, .btn.d-none { display: none; }
+  .form-control[type=file] { line-height: 26px; }
+  .btn-sm:not(.btn-link), .form-control-sm, .form-select-sm { min-height: 36px; }
+  .form-control, .form-select { font-size: 16px; } /* smaller ones make iPhones zoom in */
+  .page-link { min-width: 40px; min-height: 40px; display: flex; align-items: center; justify-content: center; }
+  .pagination { flex-wrap: wrap; justify-content: center; }
+  .pagination-button { padding: 11px 18px; }
+  .btn-group.flex-wrap { gap: 6px; justify-content: center; }
+  .btn-group.flex-wrap > .btn { flex: 0 1 auto; margin: 0 !important; border-radius: 8px !important; }
+
+  /* cards of maps: numbers in one or two lines instead of one under another */
+  .osu-beatmap-card { min-height: 0; }
+  .osu-beatmap-info { padding-top: 32px; }
+  .osu-beatmap-creator { margin-bottom: 6px; }
+  .osu-beatmap-stats { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+  .stat-item { padding: 4px 9px; }
+  .stat-item i { width: auto; }
+  .osu-beatmap-container h1.display-6 { font-size: 1.4rem; }
+  .osu-beatmap-container h2.h4 { font-size: 1rem; }
+  .osu-beatmap-container .mb-4 { margin-bottom: 10px !important; }
+  .osu-beatmap-container[style] { min-height: 0 !important; }
+  .shiina-map-links { display: grid !important; grid-template-columns: 1fr 1fr; }
+  .shiina-map-links .btn { font-size: .85rem; padding-left: 6px; padding-right: 6px; }
+
+  /* players on a list: picture on the side, title under the name */
+  .shiina-row-place { min-width: 0 !important; padding: 6px 9px !important; }
+  .leaderboard .list-group-item > .me-3, .shiina-row-avatar { margin-right: 10px !important; }
+  .player-name .shiina-badge { display: table; margin: 5px 0 0 !important; padding-top: 4px !important; padding-bottom: 4px !important; }
+
+  /* header of a profile, a clan, friends and documents */
+  .bg-gradient > .row.p-4 { flex-wrap: nowrap; align-items: center; margin: 0; padding: 14px !important; }
+  .bg-gradient > .row.p-4 > .col-12:first-child:not(:only-child) { flex: 0 0 auto; width: auto; margin: 0 !important; padding: 0; }
+  .bg-gradient > .row.p-4 > .col-12:last-child:not(:only-child) { flex: 1 1 0; min-width: 0; width: auto; padding: 0 0 0 14px; }
+  .bg-gradient > .row.p-4 .col-12:first-child img[style*="150px"], .bg-gradient > .row.p-4 .user-collage-lg { width: 92px !important; height: 92px !important; }
+  .bg-gradient > .row.p-4 h1, .bg-gradient > .row.p-4 h2 { font-size: 1.65rem; padding: 0 !important; margin-bottom: 4px !important; overflow-wrap: anywhere; }
+  .bg-gradient > .row.p-4 .groupPlace { margin: 6px 0 0 !important; }
+  .shiina-doc-font-size { font-size: 2.4rem; }
+  .shiina-profile-actions { flex-wrap: wrap; row-gap: 8px; }
+  .shiina-profile-actions .btn { white-space: nowrap; }
+  #counts { margin-top: 12px !important; margin-bottom: 0 !important; }
+  #level { padding: 14px !important; }
+
+  /* friends, two next to each other */
+  .relationship-body, .card-body:has(> .relationship-body) { padding-left: 6px !important; padding-right: 6px !important; }
+  .relationship-grid { --bs-gutter-x: 10px; --bs-gutter-y: 10px; }
+  .relationship-grid > .rel-item { flex: 0 0 50%; width: 50%; }
+
+  /* home */
+  .container.desktop, .home-video { min-height: 300px !important; }
+  .home-video .video { height: 300px !important; }
+  #feature-cards { margin-top: 0 !important; margin-bottom: 16px !important; }
+  #feature-cards .row { --bs-gutter-x: 12px; }
+  #feature-cards .mb-3 { margin-bottom: 12px !important; }
+  #feature-cards .card-body { padding: 14px 8px !important; }
+  #feature-cards .fa-3x { font-size: 1.7rem; margin-bottom: 8px !important; }
+  #feature-cards h5 { font-size: .95rem; margin-bottom: 6px !important; }
+  #feature-cards p { font-size: .8rem; }
+  #server-stats { padding: 16px 0 !important; }
+  #server-stats .mb-4 { margin-bottom: 10px !important; }
+  #server-stats .p-4 { padding: 14px !important; }
+  #server-stats .fa-3x { font-size: 1.6rem; }
+
+  /* chat: the list or one conversation, on the whole screen */
+  .container-xl:has(> #shiina-chat) { margin-top: 0 !important; margin-bottom: 0 !important; }
+  .shiina-chat { height: calc(100vh - 100px); height: calc(100dvh - 100px); min-height: 320px; }
+  .shiina-chat-side { flex: 1 1 auto; max-height: none; border: 0; }
+  .shiina-chat-main { display: none; }
+  .shiina-chat.is-open .shiina-chat-side { display: none; }
+  .shiina-chat.is-open .shiina-chat-main { display: flex; min-height: 0; }
+  .shiina-chat-item { padding: 9px 8px; }
+  .shiina-chat-head { padding: 8px 12px; min-height: 56px; }
+  .shiina-chat-log { padding: 12px; }
+  .shiina-chat-input { padding: 10px 12px; }
+  .shiina-chat-back { width: 40px; height: 40px; flex-shrink: 0; border: 0; border-radius: 8px; background: transparent; color: var(--bs-body-color); font-size: 1.1rem; }
+  body:has(#shiina-chat) .footer-dark { display: none; }
+
+  .footer-dark { padding-top: 18px !important; }
+  .footer-dark .col-md-4 { margin-bottom: 0; }
 }

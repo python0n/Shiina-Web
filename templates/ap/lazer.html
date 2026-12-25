@@ -66,17 +66,17 @@
     </#list>
   <#else>
     <div class="table-responsive">
-      <table class="table table-hover align-middle">
+      <table class="shiina-rows table table-hover align-middle">
         <thead><tr><th>Date</th><th>Reported</th><th>Reason</th><th>From</th><th>Review</th></tr></thead>
         <tbody>
         <#list rows as r>
           <tr>
-            <td class="text-nowrap"><small>${r.created_at}</small></td>
-            <td><span class="text-nowrap"><@player id=r.reported name=r.reported_name /></span>
+            <td class="r-sub text-nowrap"><small>${r.created_at}</small></td>
+            <td class="r-main"><span class="text-nowrap"><@player id=r.reported name=r.reported_name /></span>
               <#if r.target_type == 'comment'><div><small class="text-muted">Comment: ${r.target_text}</small></div></#if></td>
-            <td style="max-width: 480px; overflow-wrap: anywhere;"><span class="badge bg-warning text-dark">${r.reason}</span> <#if r.comment?has_content><div><small>${r.comment}</small></div></#if></td>
-            <td class="text-nowrap"><@player id=r.reporter name=r.reporter_name /></td>
-            <td>
+            <td class="r-wide" style="max-width: 480px; overflow-wrap: anywhere;"><span class="badge bg-warning text-dark">${r.reason}</span> <#if r.comment?has_content><div><small>${r.comment}</small></div></#if></td>
+            <td class="r-side text-nowrap"><@player id=r.reporter name=r.reporter_name /></td>
+            <td class="r-wide">
               <#if r.reviewed_at?has_content>
                 <div><small><i class="fa-solid fa-check text-success"></i> ${r.reviewer} <span class="text-muted">${r.reviewed_at}</span></small></div>
                 <#if r.note?has_content><div><small class="fst-italic">${r.note}</small></div></#if>

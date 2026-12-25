@@ -48,7 +48,7 @@
         </div>
       <#else>
         <div class="table-responsive">
-          <table class="table table-hover mb-0">
+          <table class="shiina-rows table table-hover mb-0">
             <thead>
               <tr>
                 <th>#</th>
@@ -66,21 +66,21 @@
             <tbody>
               <#list replays as r>
               <tr>
-                <td class="text-muted small">${r.id}</td>
-                <td>
+                <td class="r-hide text-muted small">${r.id}</td>
+                <td class="r-main">
                   <a href="/u/${r.userid?c}" target="_blank" class="fw-semibold text-decoration-none">${r.username}</a>
                   <br><small class="text-muted">ID: ${r.userid?c}</small>
                   <#if r.otherPlayer><br><span class="badge text-bg-danger" title="${t["review.other_player"]}"><i class="fa-solid fa-user-secret me-1"></i>${r.player_name}</span></#if>
                 </td>
-                <td>
+                <td class="r-wide">
                   <div class="fw-semibold">${r.artist} - ${r.title}</div>
                   <small class="text-muted">[${r.version}]</small>
                   <br><span class="badge ${r.cheat?then('text-bg-danger','text-bg-secondary')} text-wrap text-start">${r.mods}</span> <small class="text-muted">${r.client}</small>
                 </td>
-                <td>${r.score?string.number}</td>
-                <td>${r.acc}%</td>
-                <td>${r.max_combo}x</td>
-                <td>
+                <td class="r-sub">${r.score?string.number}</td>
+                <td class="r-sub">${r.acc}%</td>
+                <td class="r-sub">${r.max_combo}x</td>
+                <td class="r-side">
                   <span class="badge
                     <#if r.grade == 'X' || r.grade == 'XH'>bg-warning text-dark
                     <#elseif r.grade == 'S' || r.grade == 'SH'>bg-success
@@ -91,14 +91,14 @@
                     ${r.grade}
                   </span>
                 </td>
-                <td>
+                <td class="r-sub">
                   <#if r.mode == 0>osu!
                   <#elseif r.mode == 1>Taiko
                   <#elseif r.mode == 2>CTB
                   <#else>Mania</#if>
                 </td>
-                <td><small class="text-muted">${r.submitted_at}</small></td>
-                <td>
+                <td class="r-sub"><small class="text-muted">${r.submitted_at}</small></td>
+                <td class="r-wide">
                   <div class="d-flex gap-1 flex-wrap">
                     <a href="/ap/replays/${r.id?c}" class="btn btn-sm btn-primary" title="${t["review.open"]}">
                       <i class="fa-solid fa-magnifying-glass-chart"></i>

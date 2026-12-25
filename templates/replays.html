@@ -49,7 +49,7 @@
         </div>
       <#else>
         <div class="table-responsive">
-          <table class="table table-hover mb-0">
+          <table class="table table-hover mb-0 shiina-rows">
             <thead>
               <tr>
                 <th>${t["replays.map"]}</th>
@@ -63,20 +63,20 @@
             <tbody>
               <#list replays as r>
               <tr>
-                <td>
+                <td class="r-main">
                   <div class="fw-semibold">${r.artist} - ${r.title}</div>
                   <small class="text-muted">${r.version}</small>
                 </td>
-                <td>${r.score?string.number}</td>
-                <td>${r.acc}%</td>
-                <td>
+                <td class="r-sub">${r.score?string.number}</td>
+                <td class="r-sub">${r.acc}%</td>
+                <td class="r-side">
                   <#if ['XH','X','SH','S','A','B','C','D']?seq_contains(r.grade)>
                     <img src="/img/ranking/ranking-${r.grade}.png" alt="${r.grade}" title="${r.grade}" style="height:24px;">
                   <#else>
                     <span class="text-danger fw-bold">F</span>
                   </#if>
                 </td>
-                <td>
+                <td class="r-sub">
                   <#if r.status == 0>
                     <span class="badge bg-warning text-dark"><i class="fa-solid fa-clock me-1"></i>${t["replays.pending"]}</span>
                   <#elseif r.status == 1>
@@ -85,7 +85,7 @@
                     <span class="badge bg-danger"><i class="fa-solid fa-xmark me-1"></i>${t["replays.rejected"]}</span>
                   </#if>
                 </td>
-                <td>
+                <td class="r-sub">
                   <small class="text-muted">${r.submitted_at}</small>
                 </td>
               </tr>

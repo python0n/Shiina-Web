@@ -1,14 +1,14 @@
 <div class="mx-1 mx-md-4">
     <div class="row gx-3">
         <div class="col col-12 col-sm-12 col-lg-6">
-            <div class=" py-4 px-2 rounded">
+            <div class="py-2 py-lg-4 px-2 rounded">
                 <div class="row justify-content-center align-items-center">
-                    <div class="col-12 col-md-6 d-flex flex-column align-items-center">
+                    <div class="col-6 d-flex flex-column align-items-center">
                         <small>${t["profile.rank"]}</small>
                         <h2>#<#if u.player.stats[mode?string].rank==0>-<#else>${u.player.stats[mode?string].rank}</#if>
                         </h2>
                     </div>
-                    <div class="col-12 col-md-6 d-flex flex-column align-items-center">
+                    <div class="col-6 d-flex flex-column align-items-center">
                         <small>${t["profile.country_rank"]} <img data-bs-toggle="tooltip" data-bs-placement="top"
                                 aria-label="${ucountry}" data-bs-original-title="${ucountry}" class="rounded ms-2"
                                 width="20" height="15" src="/img/flags/${u.player.info.country}.svg" alt=""></small>
@@ -17,27 +17,27 @@
                     </div>
                 </div>
                 <div class="row justify-content-center my-4" id="counts">
-                    <div class="col-4 col-md-2 d-flex flex-column align-items-center">
+                    <div class="col col-md-2 d-flex flex-column align-items-center">
                         <img src="/img/ranking/ranking-XH.png" class="img-fluid" alt="Ranking XH"
                             style="max-width: 30px;">
                         <small class="mt-1">${u.player.stats[mode?string].xh_count}</small>
                     </div>
-                    <div class="col-4 col-md-2 d-flex flex-column align-items-center">
+                    <div class="col col-md-2 d-flex flex-column align-items-center">
                         <img src="/img/ranking/ranking-X.png" class="img-fluid" alt="Ranking X"
                             style="max-width: 30px;">
                         <small class="mt-1">${u.player.stats[mode?string].x_count}</small>
                     </div>
-                    <div class="col-4 col-md-2 d-flex flex-column align-items-center">
+                    <div class="col col-md-2 d-flex flex-column align-items-center">
                         <img src="/img/ranking/ranking-SH.png" class="img-fluid" alt="Ranking SH"
                             style="max-width: 30px;">
                         <small class="mt-1">${u.player.stats[mode?string].sh_count}</small>
                     </div>
-                    <div class="col-4 col-md-2 d-flex flex-column align-items-center">
+                    <div class="col col-md-2 d-flex flex-column align-items-center">
                         <img src="/img/ranking/ranking-S.png" class="img-fluid" alt="Ranking S"
                             style="max-width: 30px;">
                         <small class="mt-1">${u.player.stats[mode?string].s_count}</small>
                     </div>
-                    <div class="col-4 col-md-2 d-flex flex-column align-items-center">
+                    <div class="col col-md-2 d-flex flex-column align-items-center">
                         <img src="/img/ranking/ranking-A.png" class="img-fluid" alt="Ranking A"
                             style="max-width: 30px;">
                         <small id="text" class="mt-1">${u.player.stats[mode?string].a_count}</small>
@@ -56,7 +56,7 @@
             </div>
         </div>
         <div class="col col-12 col-sm-12 col-lg-6 mt-2 mt-sm-0">
-            <div class="py-4 px-2 rounded">
+            <div class="py-2 py-lg-4 px-2 rounded">
                 <table class="w-100">
                     <tbody>
                         <tr>
@@ -125,7 +125,7 @@
         </div>
     </div>
 
-    <div class="d-inline-flex mt-2">
+    <div class="shiina-profile-actions d-inline-flex mt-2">
         <#if user?? && !self && (blocked!false)>
             <a class="btn shiina-btn-follow btn-outline-danger" role="button" data-user="${id?c}" data-shiina-call="block">
                 <i class="fa-solid fa-lock-open"></i> ${t["profile.unblock"]!"Unblock"}

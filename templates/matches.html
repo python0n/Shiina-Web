@@ -14,7 +14,7 @@
         <div class="card-body p-0">
             <#if matches?? && matches?size gt 0>
                 <div class="table-responsive">
-                    <table class="table table-hover mb-0">
+                    <table class="table table-hover mb-0 shiina-rows">
                         <thead>
                             <tr>
                                 <th>#</th>
@@ -29,14 +29,14 @@
                         <tbody>
                             <#list matches as m>
                                 <tr style="cursor:pointer;" class="${m.hidden?then('hidden-match', '')}" onclick="window.location.href='/matches/${m.id?c}'">
-                                    <td class="text-muted">#${m.id?c}</td>
-                                    <td class="fw-semibold">${m.name}<#if m.lazer> <span class="badge bg-dark" title="${t["match.lazer_title"]}">lazer</span></#if></td>
-                                    <td>${m.creator_name!"-"}</td>
-                                    <td>${m.game_count}</td>
-                                    <td>
+                                    <td class="r-hide text-muted">#${m.id?c}</td>
+                                    <td class="r-main fw-semibold">${m.name}<#if m.lazer> <span class="badge bg-dark" title="${t["match.lazer_title"]}">lazer</span></#if></td>
+                                    <td class="r-sub">${m.creator_name!"-"}</td>
+                                    <td class="r-sub" data-label="${t["matches.maps_played"]}">${m.game_count}</td>
+                                    <td class="r-sub">
                                         <span data-timestamp-format="date" data-timestamp="${m.created_at}">${m.created_at}</span>
                                     </td>
-                                    <td>
+                                    <td class="r-side">
                                         <#if m.ended_at??>
                                             <span class="badge bg-secondary">${t["matches.ended"]}</span>
                                         <#else>
@@ -44,7 +44,7 @@
                                         </#if>
                                     </td>
                                     <#if isAdmin?? && isAdmin>
-                                    <td onclick="event.stopPropagation()">
+                                    <td class="r-sub r-end" onclick="event.stopPropagation()">
                                         <button class="btn btn-sm ${m.hidden?then('btn-outline-success', 'btn-outline-danger')}"
                                             data-hide="${t["matches.hide"]}" data-unhide="${t["matches.unhide"]}"
                                             onclick="toggleMatch(${m.id?c}, this)">

@@ -159,7 +159,7 @@
                         <!-- Scores -->
                         <#if game.scores?? && game.scores?size gt 0>
                             <div class="card-body p-0 table-responsive">
-                                <table class="table table-sm mb-0">
+                                <table class="table table-sm mb-0 shiina-rows">
                                     <thead>
                                         <tr>
                                             <th class="ps-3">#</th>
@@ -177,21 +177,21 @@
                                         <#if side.team != 0>
                                             <#assign colour = (side.team == 2)?then("danger", "info")>
                                             <tr>
-                                                <td colspan="8" class="ps-3 fw-bold text-${colour}" style="box-shadow: inset 3px 0 0 var(--bs-${colour});">
+                                                <td colspan="8" class="r-main ps-3 fw-bold text-${colour}" style="box-shadow: inset 3px 0 0 var(--bs-${colour});">
                                                     ${(side.team == 2)?then(t["match.red"], t["match.blue"])}: ${side.total}<#if side.won> <i class="fa-solid fa-trophy ms-1" title="${t["match.map_won"]}"></i></#if>
                                                 </td>
                                             </tr>
                                         </#if>
                                         <#list side.scores as s>
                                             <tr class="<#if !s.passed>opacity-50</#if>">
-                                                <td class="ps-3 text-muted">${s?index + 1}</td>
-                                                <td>
+                                                <td class="r-hide ps-3 text-muted">${s?index + 1}</td>
+                                                <td class="r-main">
                                                     <a href="/u/${s.user_id?c}">${s.username!s.user_id?c}</a>
                                                 </td>
-                                                <td class="fw-semibold"><#if s.score_id??><a href="/scores/${s.score_id?c}">${s.score}</a><#else>${s.score}</#if></td>
-                                                <td>${s.acc}%</td>
-                                                <td>${s.max_combo}x</td>
-                                                <td>
+                                                <td class="r-side fw-semibold"><#if s.score_id??><a href="/scores/${s.score_id?c}">${s.score}</a><#else>${s.score}</#if></td>
+                                                <td class="r-sub">${s.acc}%</td>
+                                                <td class="r-sub">${s.max_combo}x</td>
+                                                <td class="r-sub">
                                                     <#if s.mods?? && s.mods?size != 0>
                                                         <#assign passedMods = s.mods>
                                                         <#include "/freemarker/modconvert.ftl">
@@ -199,7 +199,7 @@
                                                         <span class="text-muted">NM</span>
                                                     </#if>
                                                 </td>
-                                                <td>
+                                                <td class="r-side">
                                                     <#assign g = s.grade>
                                                     <#if ['XH','X','SH','S','A','B','C','D']?seq_contains(g)>
                                                         <img src="/img/ranking/ranking-${g}.png" alt="${g}" title="${g}" style="height:24px;">
@@ -207,7 +207,7 @@
                                                         <span class="text-danger fw-bold">F</span>
                                                     </#if>
                                                 </td>
-                                                <td class="pe-3">
+                                                <td class="r-hide pe-3">
                                                     <#if s.passed>
                                                         <span class="text-success"><i class="fa-solid fa-check"></i></span>
                                                     <#else>

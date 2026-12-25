@@ -246,7 +246,7 @@
     var label = tab.type === 'channel' ? tab.name.replace(/^#/, '') : (tab.type === 'multi' ? tab.name : (userOf(tab.name) || { name: tab.name }).name);
     b.innerHTML = icon + '<span class="shiina-chat-label">' + esc(label) + '</span>' +
       (tab.unread ? '<span class="shiina-chat-badge">' + (tab.unread > 99 ? '99+' : tab.unread) + '</span>' : '');
-    b.addEventListener('click', function () { activate(tab.key); });
+    b.addEventListener('click', function () { activate(tab.key); S.root.classList.add('is-open'); });
     return b;
   }
   function renderSide() {
@@ -282,7 +282,9 @@
         (tab.topic ? '<div class="small text-secondary text-truncate">' + esc(tab.topic) + '</div>' : '') + '</div>' +
         (tab.name.toLowerCase() !== '#osu' ? '<button type="button" class="btn btn-sm btn-outline-secondary" data-chat-leave>' + esc(T.leave) + '</button>' : '');
     }
-    S.head.innerHTML = html;
+    // on phones either the list or a conversation is shown, this goes back to the list
+    S.head.innerHTML = '<button type="button" class="shiina-chat-back d-md-none" data-chat-back aria-label="Back"><i class="fa-solid fa-arrow-left"></i></button>' + html;
+    S.head.querySelector('[data-chat-back]').addEventListener('click', function () { S.root.classList.remove('is-open'); });
     var leave = S.head.querySelector('[data-chat-leave]');
     if (leave) leave.addEventListener('click', function () { send('PART ' + tab.name); removeTab(tab); });
   }
@@ -396,7 +398,7 @@
         var tab = getTab(channelType(chan), chan, true);
         if (tab.type === 'channel') saveChannels();
         renderSide();
-        if (!S.active || S.pendingJoin === chan.toLowerCase()) { S.pendingJoin = null; activate(tab.key); }
+        if (!S.active || S.pendingJoin === chan.toLowerCase()) { if (S.pendingJoin) S.root.classList.add('is-open'); S.pendingJoin = null; activate(tab.key); }
         else loadHistory(tab);
         break;
       }
@@ -595,7 +597,7 @@
       });
     }).catch(function () {}).then(function () {
       renderSide();
-      if (openWith) openPm(openWith);
+      if (openWith) { root.classList.add('is-open'); openPm(openWith); }
     });
 
     S.pinger = setInterval(function () { send('PING shiina'); }, 30000);
