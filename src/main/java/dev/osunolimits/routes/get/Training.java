@@ -1,7 +1,5 @@
 package dev.osunolimits.routes.get;
 
-import java.time.ZoneId;
-import java.util.List;
 import java.util.Map;
 
 import dev.osunolimits.modules.Shiina;
@@ -23,13 +21,12 @@ public class Training extends Shiina {
 
         TrainingStore.request(shiina.user.id);
         int[] progress = TrainingStore.progress(shiina.mysql, shiina.user.id);
+        shiina.data.put("imported", TrainingStore.imported(shiina.mysql, shiina.user.id));
         shiina.data.put("done", progress[0]);
         shiina.data.put("all", progress[1]);
-        List<SkillProfile.Play> plays = TrainingStore.plays(shiina.mysql, shiina.user.id);
         // while most of the plays are still being measured the numbers would only jump around
         if (progress[0] >= progress[1] * 0.95) {
-            Map<String, Object> profile = SkillProfile.build(plays, TrainingStore.tries(shiina.mysql, shiina.user.id),
-                    TrainingStore.others(shiina.mysql, shiina.user.id), System.currentTimeMillis() / 1000, ZoneId.systemDefault());
+            Map<String, Object> profile = TrainingStore.profile(shiina.mysql, shiina.user.id);
             if (profile != null) shiina.data.put("profile", profile);
         }
         return renderTemplate("training.html", shiina, res, req);

@@ -235,6 +235,7 @@ shiinaDocs.initializeDocs();
         cron.registerFixedRateTask(9, 59, new ShiinaRankCache());
         cron.registerTaskEach15Minutes(new ServerStatsCollectorTask());
         // signals to phones with the app, off without a Firebase key
+        dev.osunolimits.modules.training.TrainingStore.answerTheGame();
         dev.osunolimits.modules.push.PushWatcher.start(env.get("FIREBASE_KEY_FILE"), env.get("STATUS_NOW_URL"));
 
         WebServer.get("/health", new Health());

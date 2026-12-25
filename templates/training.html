@@ -15,7 +15,7 @@
     <div class="card-body px-4 py-3">
       <h4 class="fw-bold mb-1"><i class="fa-solid fa-dumbbell me-2"></i>${t["training.title"]}</h4>
       <p class="mb-0 text-muted">${t["training.intro"]}</p>
-      <p class="small mt-2 mb-0"><i class="fa-solid fa-circle-info me-1 text-primary"></i>${t["training.source"]} <a href="/docs/lazer">TSG Lazer</a></p>
+      <p class="small mt-2 mb-0"><i class="fa-solid fa-circle-info me-1 text-primary"></i><#if (imported > 0)>${t["training.source_done"]?replace("{n}", imported?c)}<#else>${t["training.source"]} <a href="/docs/lazer">${t["training.source_link"]}</a></#if></p>
     </div>
   </div>
 

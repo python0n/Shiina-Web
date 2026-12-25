@@ -3658,3 +3658,18 @@ END LEADERBOARD */
   .footer-dark { padding-top: 18px !important; }
   .footer-dark .col-md-4 { margin-bottom: 0; }
 }
+
+/* The menu in Polish is longer than windows between a tablet and a full screen. */
+@media (min-width: 992px) and (max-width: 1449.98px) {
+  .shiina-navbar .navbar-nav .nav-link { padding-inline: .4rem; font-size: .95rem; white-space: nowrap; }
+  .shiina-navbar .navbar-brand { margin-right: .5rem; }
+  .shiina-navbar .navbar-brand img { width: 80px; height: auto; }
+}
+@media (min-width: 992px) and (max-width: 1249.98px) {
+  .shiina-navbar .navbar-nav .nav-link { padding-inline: .25rem; font-size: .85rem; }
+  .shiina-navbar .shiina-nav-account::after, .shiina-navbar .shiina-nav-name { display: none; }
+}
+@media (min-width: 992px) and (max-width: 1059.98px) {
+  .shiina-navbar .navbar-nav .nav-link { padding-inline: .15rem; font-size: .8rem; }
+  .shiina-navbar .navbar-brand img { width: 64px; }
+}

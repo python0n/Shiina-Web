@@ -3,6 +3,7 @@ package dev.osunolimits.modules.training;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.sql.ResultSet;
+import java.time.ZoneId;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -11,9 +12,13 @@ import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
+import java.util.concurrent.ScheduledExecutorService;
+import java.util.concurrent.TimeUnit;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+
+import com.google.gson.Gson;
 
 import dev.osunolimits.common.Database;
 import dev.osunolimits.common.MySQL;
@@ -41,7 +46,7 @@ public final class TrainingStore {
     private static final int EVERYBODY = 0, AT_ONCE = 200;
     private static final long EVERYBODY_AGAIN_MS = 3600_000;
 
-    private static final Set<Integer> WAITING = ConcurrentHashMap.newKeySet();
+    private static final Set<Integer> WAITING = ConcurrentHashMap.newKeySet(), ANSWERING = ConcurrentHashMap.newKeySet();
     private static final ExecutorService WORKER = Executors.newSingleThreadExecutor(r -> {
         Thread t = new Thread(r, "training");
         t.setDaemon(true);
@@ -63,20 +68,68 @@ public final class TrainingStore {
         if (!WAITING.add(who)) return;
         WORKER.submit(() -> {
             try {
-                fill(who);
-                if (who == EVERYBODY) everybodyDone = System.currentTimeMillis();
+                boolean finished = fill(who);
+                if (who == EVERYBODY && finished) everybodyDone = System.currentTimeMillis();
             } catch (Exception e) {
                 log.warn("Measuring plays failed: {}", e.getMessage(), e);
+                if (who == EVERYBODY) everybodyDone = System.currentTimeMillis();
             } finally {
                 WAITING.remove(who);
             }
+            if (who == EVERYBODY && everybodyDone < System.currentTimeMillis() - EVERYBODY_AGAIN_MS) submit(EVERYBODY);
         });
     }
 
+    /** Profiles for the game: bancho asks for them in training_profiles, together with plays the game has sent. */
+    public static void answerTheGame() {
+        ScheduledExecutorService watcher = Executors.newSingleThreadScheduledExecutor(r -> {
+            Thread t = new Thread(r, "training-game");
+            t.setDaemon(true);
+            return t;
+        });
+        watcher.scheduleWithFixedDelay(() -> {
+            try (MySQL mysql = Database.getConnection()) {
+                ResultSet rs = mysql.Query("SELECT user_id FROM training_profiles WHERE made_at IS NULL OR made_at < asked_at LIMIT 20");
+                while (rs != null && rs.next()) answer(rs.getInt("user_id"));
+            } catch (Exception e) {
+                log.warn("Profiles for the game failed: {}", e.getMessage());
+            }
+        }, 5, 3, TimeUnit.SECONDS);
+    }
+
+    private static void answer(int userId) {
+        if (!ANSWERING.add(userId)) return;
+        submit(userId);
+        WORKER.submit(() -> {
+            try (MySQL mysql = Database.getConnection()) {
+                ResultSet rs = mysql.Query("SELECT CAST(asked_at AS CHAR) AS asked FROM training_profiles WHERE user_id = ?", userId);
+                if (rs == null || !rs.next()) return;
+                String asked = rs.getString("asked");
+                Map<String, Object> profile = profile(mysql, userId);
+                if (profile == null) profile = Map.of("plays", plays(mysql, userId).size());
+                // when the game asked once more in the meantime, it gets another answer
+                mysql.Exec("UPDATE training_profiles SET data = ?, made_at = ? WHERE user_id = ?", new Gson().toJson(profile), asked, userId);
+            } catch (Exception e) {
+                log.warn("Profile of player {} for the game failed: {}", userId, e.getMessage(), e);
+            } finally {
+                ANSWERING.remove(userId);
+            }
+        });
+        if (System.currentTimeMillis() - everybodyDone > EVERYBODY_AGAIN_MS) submit(EVERYBODY);
+    }
+
+    /** null as long as there is too little to say */
+    public static Map<String, Object> profile(MySQL mysql, int userId) throws Exception {
+        return SkillProfile.build(plays(mysql, userId), tries(mysql, userId), others(mysql, userId),
+                System.currentTimeMillis() / 1000, ZoneId.systemDefault());
+    }
+
     /** the connection goes back between the parts: measuring thousands of plays takes minutes */
-    private static void fill(int who) throws Exception {
+    private static boolean fill(int who) throws Exception {
         int done = 0;
         while (true) {
+            // somebody is waiting for their own plays
+            if (who == EVERYBODY && done > 0 && WAITING.size() > 1) return false;
             List<Todo> todo = new ArrayList<>();
             try (MySQL mysql = Database.getConnection()) {
                 ResultSet rs = mysql.Query("SELECT s.id, s.userid, s.mods, s.nmiss, m.id AS map_id, s.play_time " + PLAYS
@@ -84,19 +137,20 @@ public final class TrainingStore {
                         + "AND s.play_time < NOW() - INTERVAL 30 SECOND AND (? = 0 OR s.userid = ?) "
                         + "AND NOT EXISTS (SELECT 1 FROM sh_training_plays t WHERE t.score_id = s.id) "
                         + "ORDER BY s.id DESC LIMIT " + AT_ONCE, who, who);
-                if (rs == null) return;
+                if (rs == null) return true;
                 while (rs.next()) todo.add(new Todo(rs.getLong("id"), rs.getInt("userid"), rs.getInt("mods"),
                         rs.getInt("nmiss"), rs.getInt("map_id"), rs.getString("play_time")));
                 for (Todo t : todo) {
                     PlayMeasure m = measure(mysql, t);
                     if (mysql.Exec("INSERT IGNORE INTO sh_training_plays (score_id, user_id, played_at, data) "
-                            + "VALUES (?, ?, ?, NULLIF(?, ''))", t.id(), t.user(), t.when(), m == null ? "" : m.save()) < 0) return;
+                            + "VALUES (?, ?, ?, NULLIF(?, ''))", t.id(), t.user(), t.when(), m == null ? "" : m.save()) < 0) return true;
                 }
             }
             done += todo.size();
             if (todo.size() < AT_ONCE) break;
         }
         if (done > 0) log.info("Measured {} plays of {}", done, who == EVERYBODY ? "everybody" : "player " + who);
+        return true;
     }
 
     private static PlayMeasure measure(MySQL mysql, Todo t) {
@@ -122,11 +176,19 @@ public final class TrainingStore {
         return rs != null && rs.next() ? new int[]{rs.getInt("done"), rs.getInt("n")} : new int[]{0, 0};
     }
 
-    /** measured plays of the player, the oldest first */
+    /** how many plays came from the computer of the player */
+    public static int imported(MySQL mysql, int userId) throws Exception {
+        ResultSet rs = mysql.Query("SELECT COUNT(data) AS n FROM training_imports WHERE user_id = ?", userId);
+        return rs != null && rs.next() ? rs.getInt("n") : 0;
+    }
+
+    /** measured plays of the player from the server and from their computer, the oldest first */
     public static List<SkillProfile.Play> plays(MySQL mysql, int userId) throws Exception {
         List<SkillProfile.Play> out = new ArrayList<>();
         ResultSet rs = mysql.Query("SELECT UNIX_TIMESTAMP(played_at) AS at, data FROM sh_training_plays "
-                + "WHERE user_id = ? AND data IS NOT NULL ORDER BY played_at", userId);
+                + "WHERE user_id = ? AND data IS NOT NULL UNION ALL "
+                + "SELECT UNIX_TIMESTAMP(played_at), data FROM training_imports "
+                + "WHERE user_id = ? AND data IS NOT NULL ORDER BY 1", userId, userId);
         while (rs != null && rs.next()) {
             PlayMeasure m = PlayMeasure.read(rs.getString("data"));
             if (m != null) out.add(new SkillProfile.Play(rs.getLong("at"), m));
@@ -143,7 +205,7 @@ public final class TrainingStore {
         return out;
     }
 
-    /** the sums of every other player */
+    /** the sums of every other player, only of plays the server measured itself */
     public static List<PlayMeasure> others(MySQL mysql, int userId) throws Exception {
         Map<Integer, PlayMeasure> sums = new HashMap<>();
         ResultSet rs = mysql.Query("SELECT user_id, data FROM sh_training_plays t JOIN users u ON u.id = t.user_id "
