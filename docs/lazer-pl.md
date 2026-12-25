@@ -48,7 +48,9 @@ Jeśli używasz własnego OpenTabletDrivera, wyłącz tablet w ustawieniach gry 
 - **Powtórki** - wyniki z lazera obejrzysz na stronie, a wyniki ze stable w lazerze.
 - **Znajomi, blokady, ulubione, komentarze i klany.**
 - **Lista osób online** - gracze obu klientów widzą się nawzajem.
-- **Mapy z serwera** - także te wysłane przez graczy (BSS).
+- **Mapy z serwera** - także te wysłane przez graczy (BSS). Swoją mapę wyślesz prosto z edytora gry, tak jak w stable.
+- **Czat** - te same kanały i prywatne wiadomości co w stable i na stronie.
+- **Oglądanie na żywo** - w obie strony. Ze stable nie obejrzysz tylko gry na modach, których stable nie zna, np. na własnym tempie.
 - **Punkty, celność, ocena i pp w trakcie gry** - liczone tak samo jak w rankingach. Wyjątek to ranking lokalny, w nim punkty, celność i ocena są z lazera.
 - **Status na Discordzie** - pokazuje, w co grasz. Wyłączysz go w ustawieniach gry, w sekcji Online.
 
@@ -56,9 +58,15 @@ Jeśli używasz własnego OpenTabletDrivera, wyłącz tablet w ustawieniach gry 
 
 Zapisuje się wynik z każdym modem lazera. Rankingowe są mody ze stable oraz te, które liczy oficjalny serwer, do tego **Daycore** i **dowolne tempo** w DT, NC, HT i DC: NC na 1.25x daje pp policzone dla 1.25x. Pozostałe mody (np. zmieniona trudność albo Magnetised) zapisują się na profilu bez pp i bez miejsca w rankingu.
 
+## Multiplayer
+
+W menu wybierz Multi. Są mecze każdy na każdego i drużynowe, hasła, limit graczy, wspólna playlista, odliczanie, zapraszanie i oglądanie całego meczu. Wyniki z pokoi zapisują się jak każde inne. Modów TSG!cheat w multi nie ma.
+
 ## TSG!cheat
 
-Cheaty włączasz w wyborze modów. Są w osobnej grupie i na razie działają tylko w osu!:
+Cheaty włączasz w wyborze modów. Są w osobnej grupie i działają w każdym trybie, każdy ma swój zestaw.
+
+osu!:
 
 - **Aim Assist** - pomaga trafić kursorem w nuty, w kilku rodzajach.
 - **Relax Cheat** - gra klika za ciebie. To nie jest mod Relax: pp liczy się normalnie.
@@ -66,12 +74,17 @@ Cheaty włączasz w wyborze modów. Są w osobnej grupie i na razie działają t
 - **AR Changer** - własne AR.
 - **Hidden Remover i Flashlight Remover** - mod się liczy, ale widzisz wszystko.
 
+Timewarp, Hidden Remover i Flashlight Remover są też w pozostałych trybach. Do tego:
+
+- **osu!taiko** - Relax Cheat i **Scroll Speed Changer** (własna prędkość nut).
+- **osu!catch** - **Auto Dash** (gra sama włącza dash), **Catch Assist** (pomaga łapać: hamulec, magnes albo szerszy talerz) i AR Changer.
+- **osu!mania** - Relax Cheat: każdy klawisz jest dobry. Możesz ustawić, czy jeden klawisz trafia cały akord.
+
 pp liczy się tak, jakby cheatów nie było. Takie wyniki mają osobne [rankingi](/leaderboard?mode=12) i zakładki na profilu, obok Relax i AutoPilot: **Cheat** i **Cheat + Relax** (cheaty razem ze zwykłym modem Relax). Do zwykłych trybów i medali nie trafiają nigdy. Zasady są w [regulaminie](/docs/rules#tsgcheat).
 
 ## Czego jeszcze nie ma
 
-- Multiplayer i czat w grze pokazują „Work in progress”. Czat jest [na stronie](/chat), a mecze w stable.
-- Gracza lazera nie da się oglądać na żywo ze stable ani odwrotnie.
+- Wspólnych meczów ze stable. Pokoje w lazerze są tylko dla graczy lazera.
 - Playlisty, daily challenge, quick play i ranked play są ukryte, bo taksiegra ich nie ma.
 
 ## Coś nie działa?

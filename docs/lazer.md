@@ -48,7 +48,9 @@ If you use your own OpenTabletDriver, turn the tablet off in the settings of the
 - **Replays**: you can watch scores from lazer on the website, and scores from stable in lazer.
 - **Friends, blocks, favourites, comments and clans.**
 - **The list of online players**: players of both clients see each other.
-- **Maps from the server**, also the ones uploaded by players (BSS).
+- **Maps from the server**, also the ones uploaded by players (BSS). You can upload your own map straight from the editor, like in stable.
+- **Chat**: the same channels and private messages as in stable and on the website.
+- **Spectating**: both ways. From stable you can't watch only plays with mods stable does not know, such as your own speed.
 - **Score, accuracy, grade and pp during a play**: counted the same way as in the rankings. The local leaderboard is an exception, its score, accuracy and grade are those of lazer.
 - **Discord status**: shows what you are playing. You can turn it off in the settings of the game, in the Online section.
 
@@ -56,9 +58,15 @@ If you use your own OpenTabletDriver, turn the tablet off in the settings of the
 
 A score is saved with every lazer mod. Mods from stable and the ones the official server counts are ranked, and so are **Daycore** and **any speed** in DT, NC, HT and DC: NC at 1.25x gives pp counted for 1.25x. Other mods (such as changed difficulty or Magnetised) are saved on your profile without pp and without a place on the leaderboard.
 
+## Multiplayer
+
+Choose Multi in the menu. There are head to head and team matches, passwords, a limit of players, a shared playlist, countdowns, invitations and watching the whole match. Scores from rooms are saved like any other. There are no TSG!cheat mods in multiplayer.
+
 ## TSG!cheat
 
-You turn cheats on in mod select. They have a group of their own and for now work only in osu!:
+You turn cheats on in mod select. They have a group of their own and work in every mode, each with its own set.
+
+osu!:
 
 - **Aim Assist**: helps the cursor hit the notes, in a few kinds.
 - **Relax Cheat**: the game taps for you. It is not the Relax mod: pp is counted as usual.
@@ -66,12 +74,17 @@ You turn cheats on in mod select. They have a group of their own and for now wor
 - **AR Changer**: your own AR.
 - **Hidden Remover and Flashlight Remover**: the mod counts, but you see everything.
 
+Timewarp, Hidden Remover and Flashlight Remover are in the other modes too. Besides them:
+
+- **osu!taiko**: Relax Cheat and **Scroll Speed Changer** (your own speed of the notes).
+- **osu!catch**: **Auto Dash** (the game dashes for you), **Catch Assist** (helps to catch: a brake, a magnet or a wider plate) and AR Changer.
+- **osu!mania**: Relax Cheat, every key is the right one. You can choose whether one key hits a whole chord.
+
 pp is counted as if there were no cheats. These scores have [rankings](/leaderboard?mode=12) and profile tabs of their own, next to Relax and AutoPilot: **Cheat** and **Cheat + Relax** (cheats together with the normal Relax mod). They never go to the normal modes or medals. The rules are [here](/docs/rules#tsgcheat).
 
 ## What is not there yet
 
-- Multiplayer and the chat in the game say "Work in progress". The chat is [on the website](/chat), and matches are in stable.
-- You can't spectate a lazer player from stable, or the other way round.
+- Matches together with stable. Rooms in lazer are only for players of lazer.
 - Playlists, daily challenge, quick play and ranked play are hidden, because taksiegra does not have them.
 
 ## Something is broken?

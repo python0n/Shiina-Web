@@ -42,6 +42,7 @@ Logi serwera i strony, w których jest adres IP, są usuwane najpóźniej po 30 
 - Wiadomości prywatne są zapisywane na serwerze bez limitu czasu: dzięki temu docierają do osób offline, a w czacie na stronie widzisz historię swoich rozmów. Historię rozmowy widzą tylko jej uczestnicy.
 - Ostatnie wiadomości z kanałów publicznych (np. #osu) są widoczne w czacie na stronie przez 7 dni.
 - Czat meczów multiplayer (z gry, ze strony i z IRC, także w pokojach z hasłem) jest zapisywany przy historii meczu. Widzi go tylko obsługa serwera, na przykład przy sprawdzaniu zgłoszeń.
+- Czat pokoi w TSG Lazer nie jest zapisywany. Znika razem z pokojem.
 
 ## Ciasteczka
 
