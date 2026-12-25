@@ -79,7 +79,7 @@ loadEventTurbo = document.addEventListener("turbo:load", function () {
 
     if (document.getElementById('video') != undefined) {
         const video = document.getElementById('video');
-        loadVideoWithDelay(video);
+        loadVideo(video);
     }
 
     initUserpageEditor();
@@ -578,17 +578,18 @@ function loadLazyLoadImage(img) {
     }
 }
 
-function loadVideoWithDelay(video) {
+function loadVideo(video) {
     const loader = document.getElementById('spinner');
-    if (!video.classList.contains('loaded')) {
-        video.style.dislay = 'none';
-        loader.style.display = 'block';
-        setTimeout(() => {
-            video.classList.add('loaded');
-            loader.style.display = 'none';
-            video.style.display = 'block';
-        }, 3000);
-    }
+    if (video.classList.contains('loaded')) return;
+    const hideLoader = () => { if (loader) loader.style.display = 'none'; };
+    const show = () => { video.classList.add('loaded'); hideLoader(); };
+    if (video.readyState >= 2) show();
+    else video.addEventListener('loadeddata', show, { once: true });
+    video.addEventListener('error', hideLoader, { once: true });
+    // Turbo puts the page in without the muted state, and browsers start by themselves only silent videos
+    video.muted = true;
+    const started = video.play();
+    if (started) started.catch(() => {});
 }
 
 

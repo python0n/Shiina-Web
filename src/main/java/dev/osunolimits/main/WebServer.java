@@ -12,6 +12,7 @@ import freemarker.cache.NullCacheStorage;
 import freemarker.core.HTMLOutputFormat;
 import freemarker.template.Configuration;
 import spark.Spark;
+import spark.staticfiles.MimeType;
 
 public class WebServer extends Spark {
 
@@ -45,6 +46,7 @@ public class WebServer extends Spark {
     }
 
     public void setDefaultDirectories() {
+        MimeType.register("mp4", "video/mp4"); // Spark does not know it
         Spark.staticFiles.externalLocation("static/");
     }
 
