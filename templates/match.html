@@ -37,6 +37,26 @@
         </div>
     </div>
 
+    <#if teams??>
+    <!-- Maps won by the teams -->
+    <div class="card mb-3">
+        <div class="card-body d-flex align-items-center justify-content-center gap-4 text-center">
+            <div class="flex-fill text-end" style="flex-basis:0;">
+                <div class="fw-bold text-danger">${t["match.red"]}<#if (teams.red > teams.blue) && !isLive> <i class="fa-solid fa-trophy ms-1"></i></#if></div>
+                <div class="small"><#list teams.red_players as p><a href="/u/${p.user_id?c}">${p.username!p.user_id?c}</a><#sep>, </#list></div>
+            </div>
+            <div title="${t["match.maps_won"]}">
+                <div class="fs-2 fw-bold text-nowrap lh-1"><span class="text-danger">${teams.red}</span> <span class="text-muted">:</span> <span class="text-info">${teams.blue}</span></div>
+                <div class="small text-muted">${t["match.maps_won"]}</div>
+            </div>
+            <div class="flex-fill text-start" style="flex-basis:0;">
+                <div class="fw-bold text-info"><#if (teams.blue > teams.red) && !isLive><i class="fa-solid fa-trophy me-1"></i> </#if>${t["match.blue"]}</div>
+                <div class="small"><#list teams.blue_players as p><a href="/u/${p.user_id?c}">${p.username!p.user_id?c}</a><#sep>, </#list></div>
+            </div>
+        </div>
+    </div>
+    </#if>
+
     <div class="row g-3">
 
         <!-- Event log -->
@@ -133,17 +153,12 @@
                                         <i class="fa-solid fa-star"></i> ${diff?string("0.00")}
                                     </div>
                                 </div>
-                                <#if game.red??>
-                                <div class="fw-bold text-nowrap" title="${t["match.teams"]}">
-                                    <span class="text-danger">${game.red}</span><span class="text-white-50"> : </span><span class="text-info">${game.blue}</span>
-                                </div>
-                                </#if>
                             </div>
                         </div>
 
                         <!-- Scores -->
                         <#if game.scores?? && game.scores?size gt 0>
-                            <div class="card-body p-0">
+                            <div class="card-body p-0 table-responsive">
                                 <table class="table table-sm mb-0">
                                     <thead>
                                         <tr>
@@ -158,11 +173,20 @@
                                         </tr>
                                     </thead>
                                     <tbody>
-                                        <#list game.scores as s>
+                                        <#list game.sides as side>
+                                        <#if side.team != 0>
+                                            <#assign colour = (side.team == 2)?then("danger", "info")>
+                                            <tr>
+                                                <td colspan="8" class="ps-3 fw-bold text-${colour}" style="box-shadow: inset 3px 0 0 var(--bs-${colour});">
+                                                    ${(side.team == 2)?then(t["match.red"], t["match.blue"])}: ${side.total}<#if side.won> <i class="fa-solid fa-trophy ms-1" title="${t["match.map_won"]}"></i></#if>
+                                                </td>
+                                            </tr>
+                                        </#if>
+                                        <#list side.scores as s>
                                             <tr class="<#if !s.passed>opacity-50</#if>">
                                                 <td class="ps-3 text-muted">${s?index + 1}</td>
                                                 <td>
-                                                    <#if game.red?? && s.team gt 0><i class="fa-solid fa-circle fa-xs me-1 ${(s.team == 2)?then('text-danger', 'text-info')}"></i></#if><a href="/u/${s.user_id?c}">${s.username!s.user_id?c}</a>
+                                                    <a href="/u/${s.user_id?c}">${s.username!s.user_id?c}</a>
                                                 </td>
                                                 <td class="fw-semibold"><#if s.score_id??><a href="/scores/${s.score_id?c}">${s.score}</a><#else>${s.score}</#if></td>
                                                 <td>${s.acc}%</td>
@@ -191,6 +215,7 @@
                                                     </#if>
                                                 </td>
                                             </tr>
+                                        </#list>
                                         </#list>
                                     </tbody>
                                 </table>

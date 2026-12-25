@@ -193,15 +193,22 @@ public class MatchView extends Shiina {
                     .reversed()
                     .thenComparing(byWin.reversed()));
             game.put("scores", scores);
-            // 2 is Team VS, 3 Tag Team VS; in both the points of a team are added up
+            // 2 is Team VS, 3 Tag Team VS
             int teamType = gamesRs.getInt("team_type");
-            if (teamType == 2 || teamType == 3) {
-                game.put("red", teamTotal(scores, 2));
-                game.put("blue", teamTotal(scores, 1));
-            }
+            game.put("sides", sides(scores, teamType == 2 || teamType == 3, scoringType));
             games.add(game);
         }
         shiina.data.put("games", games);
+        Map<String, Object> teams = standings(games);
+        // qualifiers: a room in team mode with everyone on one side is not a match of two teams
+        if (teams == null) {
+            for (Map<String, Object> game : games) {
+                @SuppressWarnings("unchecked")
+                List<Map<String, Object>> scores = (List<Map<String, Object>>) game.get("scores");
+                game.put("sides", sides(scores, false, 0));
+            }
+        }
+        shiina.data.put("teams", teams);
 
         java.util.Set<Object> seoPlayers = new java.util.HashSet<>();
         for (Map<String, Object> g : games) {
@@ -214,12 +221,75 @@ public class MatchView extends Shiina {
         return renderTemplate("match.html", shiina, res, req);
     }
 
-    /** Points of a team, without those who failed. */
-    static long teamTotal(List<Map<String, Object>> scores, int team) {
-        long total = 0;
-        for (Map<String, Object> score : scores) {
-            if ((Integer) score.get("team") == team && (Boolean) score.get("passed")) total += (Long) score.get("score");
+    private static final int BLUE = 1, RED = 2;
+
+    /** Scores of a game in groups: red and blue in team modes, everyone together in the others. */
+    static List<Map<String, Object>> sides(List<Map<String, Object>> scores, boolean teams, int scoringType) {
+        List<Map<String, Object>> sides = new ArrayList<>();
+        if (!teams) {
+            Map<String, Object> all = new HashMap<>();
+            all.put("team", 0);
+            all.put("won", false);
+            all.put("scores", scores);
+            sides.add(all);
+            return sides;
         }
-        return total;
+        double[] points = new double[2];
+        for (int i = 0; i < 2; i++) {
+            int team = i == 0 ? RED : BLUE;
+            List<Map<String, Object>> own = new ArrayList<>();
+            for (Map<String, Object> score : scores) {
+                // no team was saved for people who sat in the room before "!mp set 2"; they played as red
+                int saved = (Integer) score.get("team");
+                if ((saved == BLUE ? BLUE : RED) == team) own.add(score);
+            }
+            points[i] = teamPoints(own, scoringType);
+            Map<String, Object> side = new HashMap<>();
+            side.put("team", team);
+            side.put("scores", own);
+            side.put("total", scoringType == 1 ? String.format(Locale.ROOT, "%.2f%%", points[i] * 100)
+                    : String.format(Locale.ROOT, "%,d", (long) points[i]) + (scoringType == 2 ? "x" : ""));
+            sides.add(side);
+        }
+        sides.get(0).put("won", points[0] > points[1]);
+        sides.get(1).put("won", points[1] > points[0]);
+        return sides;
+    }
+
+    /** What the win condition compares: average accuracy, or combos or points added up. Those who failed do not count. */
+    static double teamPoints(List<Map<String, Object>> scores, int scoringType) {
+        double sum = 0;
+        int passed = 0;
+        for (Map<String, Object> score : scores) {
+            if (!(Boolean) score.get("passed")) continue;
+            passed++;
+            sum += scoringType == 1 ? (Double) score.get("acc_value")
+                    : scoringType == 2 ? (Integer) score.get("max_combo") : (Long) score.get("score");
+        }
+        return scoringType == 1 && passed > 0 ? sum / passed : sum;
+    }
+
+    /** Maps won by both teams and who played in them, or null when two teams did not play. */
+    @SuppressWarnings("unchecked")
+    static Map<String, Object> standings(List<Map<String, Object>> games) {
+        int[] won = new int[2];
+        List<Map<String, Map<String, Object>>> players = List.of(new java.util.LinkedHashMap<>(), new java.util.LinkedHashMap<>());
+        for (Map<String, Object> game : games) {
+            List<Map<String, Object>> sides = (List<Map<String, Object>>) game.get("sides");
+            if (sides.size() < 2) continue;
+            for (int i = 0; i < 2; i++) {
+                if ((Boolean) sides.get(i).get("won")) won[i]++;
+                for (Map<String, Object> score : (List<Map<String, Object>>) sides.get(i).get("scores")) {
+                    players.get(i).putIfAbsent(String.valueOf(score.get("user_id")), score);
+                }
+            }
+        }
+        if (players.get(0).isEmpty() || players.get(1).isEmpty()) return null;
+        Map<String, Object> result = new HashMap<>();
+        result.put("red", won[0]);
+        result.put("blue", won[1]);
+        result.put("red_players", new ArrayList<>(players.get(0).values()));
+        result.put("blue_players", new ArrayList<>(players.get(1).values()));
+        return result;
     }
 }
