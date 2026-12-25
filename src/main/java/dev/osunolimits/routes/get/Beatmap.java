@@ -16,6 +16,7 @@ import dev.osunolimits.modules.ShiinaRoute.ShiinaRequest;
 import dev.osunolimits.modules.utils.Embed;
 import dev.osunolimits.modules.utils.SEOBuilder;
 import dev.osunolimits.modules.utils.ShiinaSupporterBadge;
+import dev.osunolimits.utils.LazerRelease;
 import dev.osunolimits.utils.Validation;
 import dev.osunolimits.utils.Visibility;
 import dev.osunolimits.utils.osu.OsuConverter;
@@ -44,7 +45,9 @@ public class Beatmap extends Shiina {
             return notFound(res, shiina);
         }
 
-        Integer mode = getMode(req);
+        // also the rankings of TSG!cheat, for those who can see them
+        Integer mode = LazerRelease.mode(shiina, req.queryParams("mode"));
+        if (mode == null) mode = 0;
         String sort = getSort(req);
         int page = getPage(req);
 
@@ -118,13 +121,6 @@ public class Beatmap extends Shiina {
         return null;
     }
 
-    private Integer getMode(Request req) {
-        if (req.queryParams("mode") != null && Validation.isNumeric(req.queryParams("mode"))) {
-            return Integer.parseInt(req.queryParams("mode"));
-        }
-        return 0;
-    }
-
     private String getSort(Request req) {
         String sort = "pp";
 
@@ -190,10 +186,11 @@ public class Beatmap extends Shiina {
     }
 
     private Integer adjustModeIfNeeded(FullBeatmap fullBeatmap, Integer mode) {
-        if (fullBeatmap.getMode() != 0 && mode < 4) {
-            mode = fullBeatmap.getMode();
-        }
-        return mode;
+        if (fullBeatmap.getMode() == 0) return mode;
+        // a map of another game mode has only that one, relax and cheats stay chosen where there is such a ranking
+        int variant = mode - mode % 4 + fullBeatmap.getMode();
+        boolean exists = LazerRelease.isCheatMode(variant) || OsuConverter.checkForValidMode(String.valueOf(variant));
+        return exists ? variant : fullBeatmap.getMode();
     }
 
     private List<FullBeatmap.BeatmapScore> getBeatmapScores(FullBeatmap fullBeatmap, int mode, String sort, int page,

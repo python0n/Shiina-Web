@@ -26,6 +26,7 @@ public class ApReplayList extends Shiina {
 
         if (!shiina.loggedIn || shiina.user.id != 3) {
             res.status(403);
+            shiina.data.put("actNav", 0);
             shiina.data.put("seo", new dev.osunolimits.modules.utils.SEOBuilder("403", ""));
             return renderTemplate("errors/forbidden.html", shiina, res, req);
         }

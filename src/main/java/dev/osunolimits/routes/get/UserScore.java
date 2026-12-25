@@ -68,8 +68,9 @@ public class UserScore extends Shiina {
         File osrFile = new File(BanchoData.replays() + id + ".osr");
         File osuFile = new File(BanchoData.beatmaps() + mapId + ".osu");
         // osu! (also relax and autopilot) on osu! maps, taiko and mania on maps made for them (no converts)
-        // 12 and 16 are plays with cheats from TSG lazer
-        int playerMode = mode == 4 || mode == 8 || mode == 12 || mode == 16 ? 0 : mode;
+        // from 12 on are plays with cheats from TSG lazer
+        int withoutCheats = dev.osunolimits.utils.LazerRelease.withoutCheats(mode);
+        int playerMode = withoutCheats == 4 || withoutCheats == 8 ? 0 : withoutCheats;
         boolean canWatch = (playerMode == 0 || playerMode == 1 || playerMode == 2 || playerMode == 3)
             && (mapMode == playerMode || (playerMode == 2 && mapMode == 0))
             && osrFile.exists() && osuFile.exists();

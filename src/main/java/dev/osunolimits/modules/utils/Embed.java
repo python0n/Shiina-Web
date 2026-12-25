@@ -37,7 +37,12 @@ public final class Embed {
             case 6: return "osu!catch relax";
             case 8: return "osu! autopilot";
             case 12: return "osu! cheat";
+            case 13: return "osu!taiko cheat";
+            case 14: return "osu!catch cheat";
+            case 15: return "osu!mania cheat";
             case 16: return "osu! cheat + relax";
+            case 17: return "osu!taiko cheat + relax";
+            case 18: return "osu!catch cheat + relax";
             default: return "osu!";
         }
     }

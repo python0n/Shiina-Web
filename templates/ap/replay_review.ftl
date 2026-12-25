@@ -1,5 +1,5 @@
 <#-- who sent a replay and what accepting it would give, above the analysis -->
-<#assign modeNames = {"0":"osu!","1":"osu!taiko","2":"osu!catch","3":"osu!mania","4":"Relax osu!","5":"Relax taiko","6":"Relax catch","8":"Autopilot","12":"Cheat","16":"Cheat + Relax"}>
+<#assign modeNames = {"0":"osu!","1":"osu!taiko","2":"osu!catch","3":"osu!mania","4":"Relax osu!","5":"Relax taiko","6":"Relax catch","8":"Autopilot","12":"Cheat osu!","13":"Cheat taiko","14":"Cheat catch","15":"Cheat mania","16":"Cheat + Relax osu!","17":"Cheat + Relax taiko","18":"Cheat + Relax catch"}>
 <div class="card rounded mb-4" id="replayReview" data-id="${review.id?c}">
   <div class="card-header bg-body d-flex justify-content-between align-items-center py-3 flex-wrap gap-2">
     <span class="fw-bold"><i class="fa-solid fa-film me-2"></i>${t["review.title"]} #${review.id?c}</span>

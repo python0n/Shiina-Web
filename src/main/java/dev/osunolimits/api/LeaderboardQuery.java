@@ -119,7 +119,7 @@ public class LeaderboardQuery extends APIQueryGson {
         }
     }
 
-    /** Rankings of TSG!cheat (modes 12 and 16). The public API doesn't have them, so they come from the database. */
+    /** Rankings of TSG!cheat (modes 12-18). The public API doesn't have them, so they come from the database. */
     public LeaderboardResponse getCheatLeaderboard(String sort, int mode, int limit, int offset, Optional<String> country) {
         LeaderboardResponse leaderboardResponse = new LeaderboardResponse();
         List<LeaderboardItem> items = new java.util.ArrayList<>();

@@ -17,13 +17,18 @@ public final class LazerRelease {
         return "true".equalsIgnoreCase(App.env.get("LAZER_PUBLIC"));
     }
 
-    /** TSG!cheat: plays with the cheats of TSG lazer, cheat (12) and cheat + relax (16). */
+    /** TSG!cheat: plays with the cheats of TSG lazer, cheat (12-15, one for each game mode) and cheat + relax (16-18). */
     public static boolean isCheatMode(String mode) {
-        return "12".equals(mode) || "16".equals(mode);
+        return mode != null && mode.matches("1[2-8]");
     }
 
     public static boolean isCheatMode(int mode) {
-        return mode == 12 || mode == 16;
+        return mode >= 12 && mode <= 18;
+    }
+
+    /** What such a mode would be without the cheats, relax included (0-6). Other modes stay as they are. */
+    public static int withoutCheats(int mode) {
+        return isCheatMode(mode) ? mode - 12 : mode;
     }
 
     /** The mode from the address, or null when there is no such mode (or not for this visitor). */

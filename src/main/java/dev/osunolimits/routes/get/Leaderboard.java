@@ -42,7 +42,7 @@ public class Leaderboard extends Shiina {
         if (OsuConverter.checkForValidMode(req.queryParams("mode"))) {
             mode = Integer.parseInt(req.queryParams("mode"));
         }
-        // TSG!cheat: cheat (12) and cheat + relax (16)
+        // TSG!cheat: cheat (12-15) and cheat + relax (16-18)
         boolean cheat = LazerRelease.isCheatMode(req.queryParams("mode")) && LazerRelease.visible(shiina);
         if (cheat) mode = Integer.parseInt(req.queryParams("mode"));
 
@@ -74,7 +74,7 @@ public class Leaderboard extends Shiina {
         shiina.data.put("leaderboard", leaderboardResponse.getLeaderboard());
 
         shiina.data.put("hasNextPage", hasNextPage);
-        shiina.data.put("seo", new SEOBuilder("Leaderboard | " + (cheat ? (mode == 16 ? "Cheat + Relax" : "Cheat") : OsuConverter.convertModeBack(String.valueOf(mode))) + " | " + OsuConverter.SortHelper.convertSortBack(sort), App.customization.get("homeDescription").toString()));
+        shiina.data.put("seo", new SEOBuilder("Leaderboard | " + (cheat ? OsuConverter.convertModeBackNoRx(String.valueOf(mode)) + (mode >= 16 ? " Cheat + Relax" : " Cheat") : OsuConverter.convertModeBack(String.valueOf(mode))) + " | " + OsuConverter.SortHelper.convertSortBack(sort), App.customization.get("homeDescription").toString()));
         shiina.data.put("sort", sort);
         shiina.data.put("mode", mode);
         shiina.data.put("offset", offset + 1);

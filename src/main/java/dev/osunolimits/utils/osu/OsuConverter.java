@@ -217,7 +217,7 @@ public class OsuConverter {
     public static String convertModeBackNoRx(String mode) {
         switch (mode) {
             case "0":
-            case "12": // TSG!cheat
+            case "12": // TSG!cheat, the same for the other modes below
             case "16":
                 return "OSU";
             case "4":
@@ -225,10 +225,15 @@ public class OsuConverter {
             case "8":
                 return "OSU";
             case "1":
+            case "13":
+            case "17":
                 return "TAIKO";
             case "2":
+            case "14":
+            case "18":
                 return "CATCH";
             case "3":
+            case "15":
                 return "MANIA";
             case "5":
                 return "TAIKO";

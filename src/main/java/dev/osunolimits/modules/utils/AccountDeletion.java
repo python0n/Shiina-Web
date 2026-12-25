@@ -28,8 +28,8 @@ public class AccountDeletion {
         // Delete all sessions
         SessionBuilder.deleteAllSessions(userId);
 
-        // 8: Autopilot, 12 and 16: TSG!cheat
-        final int[] modes = {0, 1, 2, 3, 4, 5, 6, 8, 12, 16};
+        // 8: Autopilot, 12-18: TSG!cheat
+        final int[] modes = {0, 1, 2, 3, 4, 5, 6, 8, 12, 13, 14, 15, 16, 17, 18};
         for (int i : modes) {
             App.jedisPool.zrem("bancho:leaderboard:" + i, String.valueOf(userId));
         }
