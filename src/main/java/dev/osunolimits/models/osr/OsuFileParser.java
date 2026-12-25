@@ -88,6 +88,7 @@ public class OsuFileParser {
     private static final int MAX_HIT_OBJECTS = 30_000;
     private static final int MAX_TIMING_POINTS = 20_000;
     private static final double MAX_SLIDER_LENGTH = 100_000;
+    private static final long MAX_SLIDERS_MS = 5_000;
 
     public static OsuData parse(String filePath) throws IOException {
         if (new java.io.File(filePath).length() > MAX_FILE_BYTES) {
@@ -228,9 +229,12 @@ public class OsuFileParser {
         return new double[]{beatLength, sv};
     }
 
-    private static void computeSliders(OsuData data) {
+    private static void computeSliders(OsuData data) throws IOException {
+        long until = System.nanoTime() + MAX_SLIDERS_MS * 1_000_000;
         for (HitObject o : data.hitObjects) {
             if (!o.isSlider() || o.curve == null) continue;
+            // some aspire maps have sliders made to take forever
+            if (System.nanoTime() > until) throw new IOException("Sliders of this beatmap are too complicated to analyze");
             o.path = SliderPath.parse(o.x, o.y, o.curve, o.pixelLength);
             double[] tm = timingAt(data, o.timeMs);
             double velocity = 100 * data.sliderMultiplier * tm[1] / tm[0]; // px per ms

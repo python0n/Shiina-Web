@@ -21,6 +21,7 @@ Serwer zbiera tylko to, czego potrzebuje do działania i pilnowania [regulaminu]
 | Nick, e-mail, kraj, data rejestracji | Konto. E-mail nie jest pokazywany publicznie. |
 | Hasło | Logowanie. Zapisane wyłącznie w postaci zaszyfrowanej, admin go nie widzi. |
 | Wyniki, powtórki, statystyki, ulubione mapy, oceny map | Rankingi i profil |
+| Liczby policzone z Twoich powtórek: jak trafiasz skoki i streamy (widzisz je tylko Ty) | Training center |
 | Avatar, baner, opis profilu, nick Discorda (jeśli go podasz) | Profil |
 | Komentarze i wiadomości prywatne | Komentarze na stronie, dostarczanie wiadomości, historia rozmów w czacie na stronie |
 | Ostatnie wiadomości z kanałów publicznych (7 dni) | Historia kanałów w czacie na stronie |

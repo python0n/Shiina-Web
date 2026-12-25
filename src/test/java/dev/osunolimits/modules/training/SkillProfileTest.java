@@ -1,0 +1,67 @@
+package dev.osunolimits.modules.training;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+
+import org.junit.jupiter.api.Test;
+
+import dev.osunolimits.modules.training.SkillProfile.Try;
+
+class SkillProfileTest {
+
+    private static final long NOW = 1_800_000_000L, DAY = 86400;
+
+    private static Map<String, Object> number(String key, double value, double server) {
+        return Map.of("key", key, "value", value, "server", server);
+    }
+
+    private static List<Object> tips(double shortBy, double spread, double miss, Map<String, Object> habits, int clean) {
+        return SkillProfile.tips(List.of(number("short", shortBy, 3), number("spread", spread, 30),
+                number("miss", miss, 2), number("ur", 120, 110)), habits, clean).stream().map(t -> t.get("key")).toList();
+    }
+
+    @Test
+    void measureSurvivesSaving() {
+        String empty = PlayMeasure.empty().save();
+        assertEquals(empty, PlayMeasure.read(empty).save());
+        String one = "10 1 9 -0.500 2.250 0.125 3 900 2" + empty;
+        PlayMeasure m = PlayMeasure.read(one);
+        assertEquals(one, m.save());
+        m.add(PlayMeasure.read(one));
+        assertEquals(20, m.jumps[0][PlayMeasure.N]);
+        assertEquals(-1, m.jumps[0][PlayMeasure.ALONG]);
+        assertNull(PlayMeasure.read("1 2 3"));
+    }
+
+    @Test
+    void habitsCountTriesInARow() {
+        List<Try> tries = new ArrayList<>();
+        long at = NOW - 60 * DAY;
+        // 60 maps left after one failed try, 40 maps passed on the fifth one
+        for (int i = 0; i < 60; i++) tries.add(new Try(at += 60, i, false));
+        for (int i = 0; i < 40; i++) for (int k = 1; k <= 5; k++) tries.add(new Try(at += 60, 1000 + i, k == 5));
+        // four sessions in the last four weeks
+        for (int i = 4; i > 0; i--) tries.add(new Try(NOW - i * DAY, 5000 + i, true));
+        Map<String, Object> h = SkillProfile.habits(tries, NOW);
+        assertEquals(62, ((Number) h.get("single")).intValue()); // 64 of 104
+        assertEquals(1.0, h.get("sessions"));
+        // no row for 2-3 tries: the tip still has to compare one try with 4-6 of them
+        Map<String, Object> stay = SkillProfile.tips(List.of(number("short", 3, 3), number("spread", 30, 30),
+                number("miss", 2, 2), number("ur", 120, 110)), h, 0).get(0);
+        assertEquals("stay", stay.get("key"));
+        assertEquals(100, ((Number) stay.get("more")).intValue());
+        assertTrue(((Number) stay.get("once")).intValue() < 10);
+    }
+
+    @Test
+    void tipsNeedARealDifference() {
+        Map<String, Object> fine = Map.of("single", 40, "rates", List.of(), "sessions", 5.0);
+        assertEquals(List.of(), tips(4, 30.9, 2.5, fine, 0));
+        assertEquals(List.of("reach", "misses"), tips(11, 31, 3.9, fine, 0));
+        assertEquals(List.of("precision", "streams"), tips(4, 35, 3.9, fine, 165));
+        assertEquals(List.of("regular"), tips(4, 30, 2, Map.of("single", 40, "rates", List.of(), "sessions", 1.5), 0));
+    }
+}

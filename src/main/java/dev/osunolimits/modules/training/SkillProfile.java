@@ -1,0 +1,243 @@
+package dev.osunolimits.modules.training;
+
+import java.time.Instant;
+import java.time.YearMonth;
+import java.time.ZoneId;
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.TreeMap;
+import java.util.function.ToDoubleFunction;
+
+import static dev.osunolimits.modules.training.PlayMeasure.*;
+
+/**
+ * Where a player is better or worse than before and than the rest of the server, and what to train because of that.
+ * Everything comes from measures and fixed rules, so every tip can say where it is from.
+ */
+public final class SkillProfile {
+
+    public record Play(long at, PlayMeasure measure) {}
+    public record Try(long at, int map, boolean passed) {}
+
+    /**
+     * Jumps of a middle speed (25-45 radiuses a second), both groups counting the same, so months with harder maps
+     * can be compared with months with easier ones.
+     * shortBy: how far before the centre the cursor stops, in % of the radius; spread: of the hits around their middle, in % of the radius
+     */
+    public record Jumps(double miss, double shortBy, double spread, double ur) {}
+
+    private static final int[] MIDDLE = {1, 2};
+    private static final int ENOUGH_HITS = 150, ENOUGH_PLAYERS = 3;
+    private static final long DAY = 86400;
+    private static final int NOW_DAYS = 60;
+    private static final int BREAK = 45 * 60;
+
+    private SkillProfile() {}
+
+    static Jumps jumps(PlayMeasure m) {
+        double miss = 0, shortBy = 0, spread = 0, err = 0;
+        for (int g : MIDDLE) {
+            double[] s = m.jumps[g];
+            if (s[HIT] < ENOUGH_HITS) return null;
+            double along = s[ALONG] / s[HIT], side = s[SIDE] / s[HIT];
+            miss += 100 * s[MISS] / s[N];
+            shortBy -= 100 * along;
+            spread += 100 * Math.sqrt((s[ALONG2] / s[HIT] - along * along + s[SIDE2] / s[HIT] - side * side) / 2);
+            err += s[ERR2] / s[HIT];
+        }
+        int n = MIDDLE.length;
+        return new Jumps(miss / n, shortBy / n, spread / n, 10 * Math.sqrt(err / n));
+    }
+
+    private static PlayMeasure sum(List<Play> plays) {
+        PlayMeasure m = PlayMeasure.empty();
+        for (Play p : plays) m.add(p.measure());
+        return m;
+    }
+
+    private static Double median(List<Double> v) {
+        if (v.size() < ENOUGH_PLAYERS) return null;
+        double[] s = v.stream().mapToDouble(d -> d).sorted().toArray();
+        return s.length % 2 == 1 ? s[s.length / 2] : (s[s.length / 2 - 1] + s[s.length / 2]) / 2;
+    }
+
+    private static YearMonth month(long at, ZoneId zone) {
+        return YearMonth.from(Instant.ofEpochSecond(at).atZone(zone));
+    }
+
+    /** numbers for the page and for the game; null as long as there is too little to say */
+    public static Map<String, Object> build(List<Play> plays, List<Try> tries, List<PlayMeasure> others, long now, ZoneId zone) {
+        if (plays.isEmpty()) return null;
+        // "now" is the last two months of playing, or more when there was little of it
+        long last = plays.get(plays.size() - 1).at();
+        Jumps today = null;
+        List<Play> recent = plays;
+        for (int days = NOW_DAYS; days <= 16 * NOW_DAYS && today == null; days *= 2) {
+            long from = last - days * DAY;
+            recent = plays.stream().filter(p -> p.at() >= from).toList();
+            today = jumps(sum(recent));
+        }
+        if (today == null) return null;
+        Map<String, Object> out = new LinkedHashMap<>();
+        out.put("plays", plays.size());
+        out.put("recentPlays", recent.size());
+
+        List<Jumps> server = others.stream().map(SkillProfile::jumps).filter(j -> j != null).toList();
+        List<Map<String, Object>> numbers = new ArrayList<>();
+        numbers.add(number("short", today.shortBy(), server, Jumps::shortBy));
+        numbers.add(number("spread", today.spread(), server, Jumps::spread));
+        numbers.add(number("miss", today.miss(), server, Jumps::miss));
+        numbers.add(number("ur", today.ur(), server, Jumps::ur));
+        out.put("numbers", numbers);
+
+        // months
+        TreeMap<YearMonth, List<Play>> byMonth = new TreeMap<>();
+        for (Play p : plays) byMonth.computeIfAbsent(month(p.at(), zone), k -> new ArrayList<>()).add(p);
+        TreeMap<YearMonth, Integer> played = new TreeMap<>();
+        for (Try t : tries) played.merge(month(t.at(), zone), 1, Integer::sum);
+        List<Map<String, Object>> months = new ArrayList<>();
+        if (!played.isEmpty()) {
+            YearMonth end = played.lastKey(), first = end.minusMonths(11);
+            for (YearMonth m = played.firstKey().isAfter(first) ? played.firstKey() : first; !m.isAfter(end); m = m.plusMonths(1)) {
+                Jumps j = byMonth.containsKey(m) ? jumps(sum(byMonth.get(m))) : null;
+                Map<String, Object> row = new LinkedHashMap<>();
+                row.put("month", m.toString());
+                row.put("tries", played.getOrDefault(m, 0));
+                if (j != null) {
+                    row.put("short", round(j.shortBy()));
+                    row.put("miss", round(j.miss()));
+                }
+                months.add(row);
+            }
+        }
+        out.put("months", months);
+
+        // streams
+        PlayMeasure m = sum(recent);
+        List<Map<String, Object>> streams = new ArrayList<>();
+        int clean = 0;
+        for (int g = 0; g < m.streams.length; g++) {
+            double[] s = m.streams[g];
+            if (s[HIT] < ENOUGH_HITS) continue;
+            double bad = 100 * s[BAD] / s[HIT], miss = 100 * s[MISS] / s[N];
+            Map<String, Object> row = new LinkedHashMap<>();
+            row.put("from", STREAM_BPM[g]);
+            row.put("to", g + 2 < STREAM_BPM.length ? STREAM_BPM[g + 1] : 0);
+            row.put("bad", round(bad));
+            row.put("miss", round(miss));
+            row.put("ur", Math.round(10 * Math.sqrt(s[ERR2] / s[HIT])));
+            boolean ok = bad <= 25 && miss <= 5;
+            row.put("clean", ok);
+            if (ok) clean = STREAM_BPM[g];
+            streams.add(row);
+        }
+        out.put("streams", streams);
+        out.put("cleanBpm", clean);
+
+        Map<String, Object> habits = habits(tries, now);
+        out.put("habits", habits);
+        out.put("tips", tips(numbers, habits, clean));
+        return out;
+    }
+
+    private static Map<String, Object> number(String key, double value, List<Jumps> server, ToDoubleFunction<Jumps> of) {
+        Map<String, Object> n = new LinkedHashMap<>();
+        n.put("key", key);
+        n.put("value", round(value));
+        Double rest = median(server.stream().map(of::applyAsDouble).toList());
+        if (rest != null) n.put("server", round(rest));
+        return n;
+    }
+
+    /** How somebody plays: staying on a map or not, and how often they sit down to it. */
+    static Map<String, Object> habits(List<Try> tries, long now) {
+        int[] ends = {1, 3, 6, 10};
+        int[][] byLength = new int[ends.length][2]; // {rows of tries, of them ended with a pass at some point}
+        int rows = 0, single = 0;     // of the last three months
+        int allRows = 0, allSingle = 0;
+        for (int i = 0; i < tries.size(); ) {
+            int j = i;
+            boolean passed = false;
+            while (j < tries.size() && tries.get(j).map() == tries.get(i).map()) passed |= tries.get(j++).passed();
+            int length = j - i;
+            allRows++;
+            if (length == 1) allSingle++;
+            if (tries.get(i).at() >= now - 90 * DAY) {
+                rows++;
+                if (length == 1) single++;
+            }
+            for (int k = 0; k < ends.length; k++) {
+                if (length > ends[k]) continue;
+                byLength[k][0]++;
+                if (passed) byLength[k][1]++;
+                break;
+            }
+            i = j;
+        }
+        Map<String, Object> out = new LinkedHashMap<>();
+        if (rows < 50) { rows = allRows; single = allSingle; }
+        out.put("single", rows == 0 ? 0 : Math.round(100f * single / rows));
+        List<Map<String, Object>> rates = new ArrayList<>();
+        for (int k = 0; k < ends.length; k++) {
+            if (byLength[k][0] < 20) continue;
+            rates.add(Map.of("from", k == 0 ? 1 : ends[k - 1] + 1, "to", ends[k], "passed", Math.round(100f * byLength[k][1] / byLength[k][0])));
+        }
+        out.put("rates", rates);
+        int sessions = 0;
+        long before = 0;
+        for (Try t : tries) {
+            if (t.at() >= now - 28 * DAY && t.at() - before > BREAK) sessions++;
+            before = t.at();
+        }
+        out.put("sessions", round(sessions / 4.0));
+        return out;
+    }
+
+    /** What to train, the most important first. goal is what the number should get to. */
+    @SuppressWarnings("unchecked")
+    static List<Map<String, Object>> tips(List<Map<String, Object>> numbers, Map<String, Object> habits, int clean) {
+        List<Map<String, Object>> out = new ArrayList<>();
+        Map<String, Map<String, Object>> by = new LinkedHashMap<>();
+        for (Map<String, Object> n : numbers) by.put((String) n.get("key"), n);
+        double shortBy = (double) by.get("short").get("value"), spread = (double) by.get("spread").get("value");
+        Double shortServer = (Double) by.get("short").get("server"), spreadServer = (Double) by.get("spread").get("server");
+        double usual = shortServer == null ? 5 : shortServer;
+        if (shortBy > usual + 4) out.add(tip("reach", shortBy, round((shortBy + usual) / 2)));
+        double miss = (double) by.get("miss").get("value");
+        Double missServer = (Double) by.get("miss").get("server");
+        if (spreadServer != null && spread > spreadServer * 1.05) out.add(tip("precision", spread, spreadServer));
+        else if (missServer != null && miss > missServer * 1.5 && miss > missServer + 1) out.add(tip("misses", miss, missServer));
+        long single = ((Number) habits.get("single")).longValue();
+        List<Map<String, Object>> rates = (List<Map<String, Object>>) habits.get("rates");
+        Object once = passed(rates, 1), more = passed(rates, 4);
+        if (single > 60 && once != null && more != null) {
+            Map<String, Object> t = tip("stay", single, 50);
+            t.put("once", once);
+            t.put("more", more);
+            out.add(t);
+        }
+        double sessions = (double) habits.get("sessions");
+        if (sessions < 4) out.add(tip("regular", sessions, 4));
+        if (clean > 0) out.add(tip("streams", clean, 0));
+        return out;
+    }
+
+    private static Object passed(List<Map<String, Object>> rates, int from) {
+        for (Map<String, Object> r : rates) if (r.get("from").equals(from)) return r.get("passed");
+        return null;
+    }
+
+    private static Map<String, Object> tip(String key, Object value, Object goal) {
+        Map<String, Object> t = new LinkedHashMap<>();
+        t.put("key", key);
+        t.put("value", value);
+        t.put("goal", goal);
+        return t;
+    }
+
+    static double round(double v) {
+        return Math.round(v * 10) / 10.0;
+    }
+}

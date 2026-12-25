@@ -95,6 +95,7 @@ import dev.osunolimits.routes.get.UserScore;
 import dev.osunolimits.routes.get.MultiplayerMatch;
 import dev.osunolimits.routes.get.MatchView;
 import dev.osunolimits.routes.get.Analyzer;
+import dev.osunolimits.routes.get.Training;
 import dev.osunolimits.routes.get.MatchList;
 import dev.osunolimits.routes.get.auth.Login;
 import dev.osunolimits.routes.get.auth.Register;
@@ -273,6 +274,7 @@ shiinaDocs.initializeDocs();
         WebServer.post("/api/v1/app/device", new dev.osunolimits.routes.api.AppDeviceApi());
         WebServer.get("/analyzer", new Analyzer());
         WebServer.get("/analyzer/:score_id", new Analyzer());
+        WebServer.get("/training", new Training());
         WebServer.get("/matches/:id", new MatchView());
         WebServer.get("/mp/:id", new MpRedirect());
 

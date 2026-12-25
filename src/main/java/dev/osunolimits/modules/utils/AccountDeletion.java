@@ -103,6 +103,8 @@ public class AccountDeletion {
             mysql.Exec("DELETE FROM `userpages` WHERE `user_id` = ?", userId);
             mysql.Exec("DELETE FROM `user_achievements` WHERE `userid` = ?", userId);
             mysql.Exec("DELETE FROM `sh_rank_cache` WHERE `user_id` = ?", userId);
+            mysql.Exec("DELETE FROM `sh_training_plays` WHERE `user_id` = ?", userId);
+            mysql.Exec("DELETE FROM `sh_app_devices` WHERE `user_id` = ?", userId);
             // Finally delete the user record
             mysql.Exec("DELETE FROM `users` WHERE `id` = ?", userId);
 

@@ -128,12 +128,16 @@ public final class SliderPath {
         return out;
     }
 
+    private static final long BEZIER_WORK = 50_000_000;
+
     private static List<float[]> bezier(List<float[]> pts) {
         double polygon = 0;
         for (int i = 1; i < pts.size(); i++) polygon += dist(pts.get(i - 1), pts.get(i));
         int steps = (int) Math.max(8, Math.min(2000, polygon / 2));
         List<float[]> out = new ArrayList<>();
         int n = pts.size();
+        // every step costs n * n: curves with thousands of points (aspire maps) get fewer of them
+        steps = (int) Math.max(8, Math.min(steps, BEZIER_WORK / n / n));
         double[] xs = new double[n], ys = new double[n];
         for (int s = 0; s <= steps; s++) {
             double t = (double) s / steps;

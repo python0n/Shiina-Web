@@ -1,0 +1,127 @@
+<#include "assets/base.html">
+<style>
+  .tr-num { font-size: 1.7rem; font-weight: 700; line-height: 1.1; }
+  .tr-bar { height: 6px; border-radius: 3px; background: var(--bs-secondary-bg); position: relative; }
+  .tr-chart { display: flex; align-items: flex-end; gap: 6px; height: 150px; }
+  .tr-col { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; height: 100%; }
+  .tr-col i { display: block; width: 100%; max-width: 34px; border-radius: 4px 4px 0 0; background: var(--bs-primary); }
+  .tr-col b { font-size: .72rem; font-weight: 600; }
+  .tr-col small { font-size: .68rem; white-space: nowrap; }
+  .tr-tip { border-left: 3px solid var(--bs-primary); }
+</style>
+<#macro unit key><#if key == "ur"><#else>%</#if></#macro>
+<div class="container mb-4">
+  <div class="card rounded mb-3">
+    <div class="card-body px-4 py-3">
+      <h4 class="fw-bold mb-1"><i class="fa-solid fa-dumbbell me-2"></i>${t["training.title"]}</h4>
+      <p class="mb-0 text-muted">${t["training.intro"]}</p>
+      <p class="small mt-2 mb-0"><i class="fa-solid fa-circle-info me-1 text-primary"></i>${t["training.source"]} <a href="/docs/lazer">TSG Lazer</a></p>
+    </div>
+  </div>
+
+  <#if !profile??>
+  <div class="card rounded">
+    <div class="card-body px-4 py-4 text-center">
+      <#if (done < all * 0.95)>
+        <p class="mb-2">${t["training.counting"]?replace("{n}", done?c)?replace("{all}", all?c)}</p>
+        <div class="progress mx-auto" style="max-width: 420px; height: 8px;"><div class="progress-bar" style="width: ${(done * 100 / all)?floor?c}%"></div></div>
+        <script><#noautoesc>setTimeout(function() { if (location.pathname === "/training") Turbo.visit("/training", { action: "replace" }); }, 4000);</#noautoesc></script>
+      <#else>
+        <p class="mb-0 text-muted">${t["training.too_little"]}</p>
+      </#if>
+    </div>
+  </div>
+  <#else>
+
+  <div class="row g-3 mb-3">
+    <#list profile.numbers as n>
+    <div class="col-6 col-lg-3">
+      <div class="card rounded h-100"><div class="card-body p-3">
+        <div class="small text-muted">${t["training.num." + n.key]}</div>
+        <div class="tr-num my-1">${n.value?string("0.#")}<@unit n.key/></div>
+        <div class="small text-muted"><#if n.server??>${t["training.server"]} ${n.server?string("0.#")}<@unit n.key/><#else>&nbsp;</#if></div>
+        <div class="small mt-2">${t["training.num." + n.key + "_desc"]}</div>
+      </div></div>
+    </div>
+    </#list>
+  </div>
+
+  <div class="card rounded mb-3">
+    <div class="card-header bg-body border-bottom px-4 py-3"><h6 class="mb-0 fw-semibold"><i class="fa-solid fa-list-check me-2"></i>${t["training.tips"]}</h6></div>
+    <div class="card-body px-4 py-3">
+      <#list profile.tips as tip>
+      <div class="tr-tip ps-3 <#if tip?has_next>mb-3</#if>">
+        <div class="fw-semibold">${t["training.tip." + tip.key]}</div>
+        <div class="small">${t["training.tip." + tip.key + "_why"]?replace("{v}", tip.value?string("0.#"))?replace("{goal}", tip.goal?string("0.#"))?replace("{once}", (tip.once!0)?string("0"))?replace("{more}", (tip.more!0)?string("0"))}</div>
+        <div class="small text-muted">${t["training.tip." + tip.key + "_do"]?replace("{v}", tip.value?string("0.#"))?replace("{goal}", tip.goal?string("0.#"))}</div>
+      </div>
+      <#else>
+      <p class="mb-0 text-muted">${t["training.no_tips"]}</p>
+      </#list>
+    </div>
+  </div>
+
+  <div class="row g-3">
+    <div class="col-12 col-lg-7">
+      <div class="card rounded h-100">
+        <div class="card-header bg-body border-bottom px-4 py-3"><h6 class="mb-0 fw-semibold"><i class="fa-solid fa-chart-column me-2"></i>${t["training.months"]}</h6></div>
+        <div class="card-body px-4 py-3">
+          <p class="small text-muted mb-3">${t["training.months_desc"]}</p>
+          <#assign top = 5>
+          <#list profile.months as m><#if m.short?? && (m.short > top)><#assign top = m.short></#if></#list>
+          <div class="tr-chart">
+            <#list profile.months as m>
+            <div class="tr-col" title="${m.month}: <#if m.short??>${m.short?string("0.#")}%, ${t["training.num.miss"]} ${m.miss?string("0.#")}%, </#if>${m.tries?c} ${t["training.tries"]}">
+              <#if m.short??><b>${m.short?string("0")}</b><i style="height: ${([m.short, 0.3]?max / top * 100)?string("0")}px"></i><#else><b class="text-muted">-</b></#if>
+              <small class="text-muted mt-1">${m.month?substring(5)}</small>
+              <small class="text-muted">${m.tries?c}</small>
+            </div>
+            </#list>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-12 col-lg-5">
+      <div class="card rounded h-100">
+        <div class="card-header bg-body border-bottom px-4 py-3"><h6 class="mb-0 fw-semibold"><i class="fa-solid fa-water me-2"></i>${t["training.streams"]}</h6></div>
+        <div class="card-body px-4 py-3">
+          <#if profile.streams?size == 0>
+          <p class="mb-0 text-muted">${t["training.streams_none"]}</p>
+          <#else>
+          <table class="table table-sm mb-2">
+            <thead><tr><th>BPM</th><th>${t["training.streams_bad"]}</th><th>${t["training.num.miss_short"]}</th><th>UR</th></tr></thead>
+            <tbody>
+              <#list profile.streams as s>
+              <tr<#if s.clean> class="fw-semibold"</#if>><td>${s.from?c}<#if s.to == 0>+<#else>-${s.to?c}</#if></td><td>${s.bad?string("0")}%</td><td>${s.miss?string("0.#")}%</td><td>${s.ur?c}</td></tr>
+              </#list>
+            </tbody>
+          </table>
+          <p class="small text-muted mb-0"><#if (profile.cleanBpm > 0)>${t["training.streams_clean"]?replace("{v}", profile.cleanBpm?c)}<#else>${t["training.streams_not_clean"]}</#if></p>
+          </#if>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card rounded mt-3">
+    <div class="card-header bg-body border-bottom px-4 py-3"><h6 class="mb-0 fw-semibold"><i class="fa-solid fa-repeat me-2"></i>${t["training.habits"]}</h6></div>
+    <div class="card-body px-4 py-3">
+      <p class="mb-2">${t["training.habits_single"]?replace("{v}", profile.habits.single?c)}</p>
+      <#if profile.habits.rates?size != 0>
+      <div class="row g-2">
+        <#list profile.habits.rates as r>
+        <div class="col-6 col-md-3">
+          <div class="small text-muted"><#if r.from == r.to>${t["training.one_try"]}<#else>${r.from?c}-${r.to?c} ${t["training.tries"]}</#if></div>
+          <div class="fw-semibold">${r.passed?c}% ${t["training.passed"]}</div>
+          <div class="tr-bar"><div style="position:absolute;inset:0 auto 0 0;width:${r.passed?c}%;border-radius:3px;background:var(--bs-primary)"></div></div>
+        </div>
+        </#list>
+      </div>
+      <p class="small text-muted mt-2 mb-0">${t["training.habits_note"]}</p>
+      </#if>
+    </div>
+  </div>
+  <p class="small text-muted mt-3 mb-0">${t["training.about"]?replace("{n}", profile.plays?c)?replace("{r}", profile.recentPlays?c)}</p>
+  </#if>
+</div>
+<#include "assets/footer.html">
