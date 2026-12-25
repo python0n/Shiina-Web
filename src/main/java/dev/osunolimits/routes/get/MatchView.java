@@ -50,8 +50,8 @@ public class MatchView extends Shiina {
                 && (PermissionHelper.hasPrivileges(shiina.user.priv, PermissionHelper.Privileges.MODERATOR)
                     || PermissionHelper.hasPrivileges(shiina.user.priv, PermissionHelper.Privileges.ADMINISTRATOR)
                     || PermissionHelper.hasPrivileges(shiina.user.priv, PermissionHelper.Privileges.DEVELOPER));
-        // a hidden match does not exist for anyone but the staff, also by direct link
-        if (matchRs.getInt("hidden") == 1 && !staffView) return notFound(res, shiina);
+        // a hidden match exists only for the staff and for those who were in it, also by direct link
+        if (matchRs.getInt("hidden") == 1 && !staffView && !wasInside(shiina, matchId)) return notFound(res, shiina);
 
         Map<String, Object> match = new HashMap<>();
         match.put("id", matchRs.getLong("id"));
@@ -291,5 +291,14 @@ public class MatchView extends Shiina {
         result.put("red_players", new ArrayList<>(players.get(0).values()));
         result.put("blue_players", new ArrayList<>(players.get(1).values()));
         return result;
+    }
+
+    private static boolean wasInside(ShiinaRequest shiina, long matchId) throws java.sql.SQLException {
+        if (!shiina.loggedIn) return false;
+        ResultSet joined = shiina.mysql.Query(
+            "SELECT 1 FROM mp_match_events WHERE match_id = ? AND user_id = ? AND type = 'join' LIMIT 1",
+            matchId, shiina.user.id
+        );
+        return joined != null && joined.next();
     }
 }

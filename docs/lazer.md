@@ -60,7 +60,7 @@ A score is saved with every lazer mod. Mods from stable, Classic and the ones th
 
 ## Multiplayer
 
-Choose Multi in the menu. There are head to head and team matches, passwords, a limit of players, a shared playlist, countdowns, invitations and watching the whole match. Scores from rooms are saved like any other, and the matches are on the website in [Multiplayer matches](/matches). There are no TSG!cheat mods in multiplayer.
+Choose Multi in the menu. A new room is **shared with stable** at first: players of both games see it, play in it and talk in one chat, and `!mp` commands work. Such a room has up to 16 places, one map at a time and the mods of stable, and it is played for the score (Head To Head or Team VS). Turn "Shared with stable" off when making the room to get everything lazer has: more players, a shared playlist, own speeds and other mods, countdowns and watching the whole match. Rooms made in stable are on the same list, except for Tag and other win conditions, which only stable can play. Scores from rooms are saved like any other, and the matches are on the website in [Multiplayer matches](/matches). There are no TSG!cheat mods in multiplayer.
 
 ## TSG!cheat
 
