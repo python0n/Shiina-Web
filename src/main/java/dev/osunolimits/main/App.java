@@ -233,6 +233,8 @@ shiinaDocs.initializeDocs();
         cron.registerTimedTask(30, new DonatorCleanUpTask());
         cron.registerFixedRateTask(9, 59, new ShiinaRankCache());
         cron.registerTaskEach15Minutes(new ServerStatsCollectorTask());
+        // signals to phones with the app, off without a Firebase key
+        dev.osunolimits.modules.push.PushWatcher.start(env.get("FIREBASE_KEY_FILE"), env.get("STATUS_NOW_URL"));
 
         WebServer.get("/health", new Health());
 
@@ -268,6 +270,7 @@ shiinaDocs.initializeDocs();
         WebServer.get("/api/v1/chat/users", new dev.osunolimits.routes.api.chat.ChatApi.Users());
         WebServer.get("/api/v1/notifications", new dev.osunolimits.routes.api.chat.NotificationsApi.ListRoute());
         WebServer.post("/api/v1/notifications/read", new dev.osunolimits.routes.api.chat.NotificationsApi.ReadRoute());
+        WebServer.post("/api/v1/app/device", new dev.osunolimits.routes.api.AppDeviceApi());
         WebServer.get("/analyzer", new Analyzer());
         WebServer.get("/analyzer/:score_id", new Analyzer());
         WebServer.get("/matches/:id", new MatchView());

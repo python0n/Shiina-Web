@@ -61,7 +61,7 @@ public final class ChatApi {
         }
     }
 
-    static String json(ShiinaRequest shiina, Object body) {
+    public static String json(ShiinaRequest shiina, Object body) {
         close(shiina);
         return GSON.toJson(body);
     }
