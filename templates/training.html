@@ -71,7 +71,7 @@
           <#list profile.months as m><#if m.short?? && (m.short > top)><#assign top = m.short></#if></#list>
           <div class="tr-chart">
             <#list profile.months as m>
-            <div class="tr-col" title="${m.month}: <#if m.short??>${m.short?string("0.#")}%, ${t["training.num.miss"]} ${m.miss?string("0.#")}%, </#if>${m.tries?c} ${t["training.tries"]}">
+            <div class="tr-col" title="${m.month}: <#if m.short??>${m.short?string("0.#")}%, ${t["training.num.miss"]} ${m.miss?string("0.#")}%, </#if>${m.tries?c} ${t["training.plays"]}">
               <#if m.short??><b>${m.short?string("0")}</b><i style="height: ${([m.short, 0.3]?max / top * 100)?string("0")}px"></i><#else><b class="text-muted">-</b></#if>
               <small class="text-muted mt-1">${m.month?substring(5)}</small>
               <small class="text-muted">${m.tries?c}</small>
@@ -131,6 +131,7 @@
   <div class="card rounded mt-3">
     <div class="card-header bg-body border-bottom px-4 py-3"><h6 class="mb-0 fw-semibold"><i class="fa-solid fa-calendar me-2"></i>${t["training.years"]}</h6></div>
     <div class="card-body px-4 py-3">
+      <p class="small text-muted mb-2">${t["training.years_desc"]}</p>
       <table class="table table-sm mb-0">
         <thead><tr><th>${t["training.year"]}</th><th>${t["training.year_tries"]}</th><th>${t["training.num.short"]}</th><th>${t["training.num.miss_short"]}</th><th>UR</th></tr></thead>
         <tbody>
