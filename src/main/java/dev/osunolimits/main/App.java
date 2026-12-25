@@ -1,6 +1,7 @@
 package dev.osunolimits.main;
 
 import java.sql.SQLException;
+import java.util.List;
 import java.util.Map;
 
 import org.slf4j.Logger;
@@ -275,7 +276,14 @@ shiinaDocs.initializeDocs();
         WebServer.post("/api/v1/app/device", new dev.osunolimits.routes.api.AppDeviceApi());
         WebServer.get("/analyzer", new Analyzer());
         WebServer.get("/analyzer/:score_id", new Analyzer());
-        WebServer.get("/training", new Training());
+        WebServer.get(Training.PATH, new Training());
+        // the short address, and the other spelling
+        for (String other : List.of("/training", "/training-centre")) {
+            WebServer.get(other, (req, res) -> {
+                res.redirect(Training.PATH);
+                return "";
+            });
+        }
         WebServer.get("/matches/:id", new MatchView());
         WebServer.get("/mp/:id", new MpRedirect());
 

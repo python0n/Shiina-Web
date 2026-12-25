@@ -25,7 +25,7 @@
       <#if (done < all * 0.95)>
         <p class="mb-2">${t["training.counting"]?replace("{n}", done?c)?replace("{all}", all?c)}</p>
         <div class="progress mx-auto" style="max-width: 420px; height: 8px;"><div class="progress-bar" style="width: ${(done * 100 / all)?floor?c}%"></div></div>
-        <script><#noautoesc>setTimeout(function() { if (location.pathname === "/training") Turbo.visit("/training", { action: "replace" }); }, 4000);</#noautoesc></script>
+        <script><#noautoesc>setTimeout(function() { if (location.pathname === "/training-center") Turbo.visit("/training-center", { action: "replace" }); }, 4000);</#noautoesc></script>
       <#else>
         <p class="mb-0 text-muted">${t["training.too_little"]}</p>
       </#if>
