@@ -341,7 +341,7 @@ public class Analyzer extends Shiina {
             }
 
             Map<String, Object> recInfo = new HashMap<>();
-            List<Map<String, Object>> recommendedMaps = getRecommendedMaps(shiina, analysis, mapId, diff, mode, rawMode,
+            List<Map<String, Object>> recommendedMaps = getRecommendedMaps(shiina, analysis, osu, mapId, diff, mode, rawMode,
                     mods, ownerId, scoreAcc, scoreGrade, recInfo);
             analysis.setRecommendedMaps(recommendedMaps);
             shiina.data.put("recInfo", recInfo);
@@ -412,10 +412,12 @@ public class Analyzer extends Shiina {
      * played, around their level. The level is the stars of this score (with its mods), moved towards
      * the median of their 20 best scores when this map was far below it, a bit up when this play went
      * well and down when it did not or when timing or aim was the problem. Maps are picked for the
-     * same difficulty mods, so a DT score gets maps that fit with DT. In osu! weak streams or jumps
-     * narrow the pick to maps of that kind. recInfo gets what the page shows above the list.
+     * same difficulty mods, so a DT score gets maps that fit with DT. Maps somebody has already
+     * passed on this server come first. The part of the map the player lost the most in (streams or
+     * jumps in osu!, MapPatterns in the other modes) narrows the pick to maps of that kind.
+     * recInfo gets what the page shows above the list.
      */
-    private List<Map<String, Object>> getRecommendedMaps(ShiinaRequest shiina, AnalysisResult analysis, int currentMapId,
+    private List<Map<String, Object>> getRecommendedMaps(ShiinaRequest shiina, AnalysisResult analysis, dev.osunolimits.modules.osr.OsuFileParser.OsuData osu, int currentMapId,
                                                          float currentDiff, int mode, int rawMode, int mods, int ownerId,
                                                          float acc, String grade, Map<String, Object> recInfo) {
         List<Map<String, Object>> result = new ArrayList<>();
@@ -439,11 +441,14 @@ public class Analyzer extends Shiina {
             }
 
             List<String> wk = analysis.getWeaknesses();
+            String weak = mode == 0 ? null : dev.osunolimits.modules.osr.MapPatterns.weakest(mode,
+                    dev.osunolimits.modules.osr.MapPatterns.of(osu, mode, mods), analysis.getNoteResults());
             boolean failed = "F".equals(grade);
             String focus = "level";
-            String target = null; // osu! only: "stream" or "jump"
+            String target = null; // the kind of maps to look for
             if (mode == 0 && wk.contains("weak_streams")) { focus = "streams"; target = "stream"; }
             else if (mode == 0 && wk.contains("weak_jumps")) { focus = "jumps"; target = "jump"; }
+            else if (mode != 0 && weak != null) { focus = weak; target = weak; }
             else if (wk.contains("unstable_timing") || wk.contains("poor_aim")) { focus = "acc"; center -= 0.4f; }
             else if (!failed && acc >= 97f) { focus = "up"; center += 0.3f; }
             else if (failed || acc < 90f) { focus = "down"; center -= 0.3f; }
@@ -451,30 +456,43 @@ public class Analyzer extends Shiina {
 
             // the stars wanted with the mods of this score, turned back into stars without mods
             float lo = (center - 0.4f) / factor, hi = (center + 0.4f) / factor;
-            String sql = String.format(java.util.Locale.US,
-                "SELECT m.id, m.title, m.artist, m.version, m.diff, m.set_id, m.bpm "
-                + "FROM maps m WHERE m.id != %d AND m.mode = %d AND m.diff BETWEEN %.3f AND %.3f AND m.status IN (2,5) "
-                + "AND m.md5 NOT IN (SELECT map_md5 FROM scores WHERE userid = %d) ORDER BY RAND() LIMIT %d",
-                currentMapId, mode, lo, hi, ownerId, mode == 0 ? 40 : 5);
+            String what = "SELECT m.id, m.title, m.artist, m.version, m.diff, m.set_id, m.bpm, ", where = String.format(java.util.Locale.US,
+                " WHERE m.id != %d AND m.mode = %d AND m.diff BETWEEN %.3f AND %.3f AND m.status IN (2,5) "
+                + "AND m.md5 NOT IN (SELECT map_md5 FROM scores WHERE userid = %d)", currentMapId, mode, lo, hi, ownerId);
+            // Relax, Autopilot and cheat scores have modes of their own; the rest of dividing by 4 is the game mode
+            String played = "SELECT s.map_md5, COUNT(DISTINCT s.userid) AS players FROM scores s JOIN users u ON u.id = s.userid "
+                + "WHERE s.status > 0 AND s.mode % 4 = " + mode + " AND (u.priv & 1) <> 0 GROUP BY s.map_md5";
             List<Map<String, Object>> candidates = new ArrayList<>();
-            readRecommendations(shiina.mysql.Query(sql), candidates, factor);
-            if (mode == 0) {
-                // styles worked out from the map files; the missing ones are worked out in the background
-                List<Integer> ids = new ArrayList<>();
-                for (Map<String, Object> m : candidates) ids.add((Integer) m.get("id"));
-                Map<Integer, String> styles = dev.osunolimits.modules.osr.MapStyleCache.known(shiina.mysql, ids);
+            readRecommendations(shiina.mysql.Query(what + "p.players FROM maps m JOIN (" + played + ") p ON p.map_md5 = m.md5"
+                + where + " ORDER BY RAND() LIMIT 60"), candidates, factor);
+            if (candidates.size() < 60) {
+                List<Map<String, Object>> others = new ArrayList<>();
+                readRecommendations(shiina.mysql.Query(what + "0 AS players FROM maps m" + where + " ORDER BY RAND() LIMIT 40"), others, factor);
+                java.util.Set<Object> seen = new java.util.HashSet<>();
+                for (Map<String, Object> m : candidates) seen.add(m.get("id"));
+                for (Map<String, Object> m : others) if (seen.add(m.get("id"))) candidates.add(m);
+            }
+            // styles worked out from the map files; the missing ones are worked out in the background
+            List<Integer> ids = new ArrayList<>();
+            for (Map<String, Object> m : candidates) ids.add((Integer) m.get("id"));
+            Map<Integer, String> styles = dev.osunolimits.modules.osr.MapStyleCache.known(shiina.mysql, ids);
+            for (Map<String, Object> m : candidates) {
+                String st = styles.get((Integer) m.get("id"));
+                m.put("skillset", st == null ? "" : st);
+                if (st == null) dev.osunolimits.modules.osr.MapStyleCache.request((Integer) m.get("id"));
+            }
+            if (target != null) {
+                // the played ones are first in the list, so they are taken first here too
+                for (Map<String, Object> m : candidates) if (target.equals(m.get("skillset")) && result.size() < 5) result.add(m);
+                if (result.isEmpty()) focus = "level"; // none of that kind known yet at this level
+            }
+            // not two difficulties of one set, as long as there is something else
+            for (int pass = 0; pass < 2; pass++) {
                 for (Map<String, Object> m : candidates) {
-                    String st = styles.get((Integer) m.get("id"));
-                    m.put("skillset", st == null ? "" : st);
-                    if (st == null) dev.osunolimits.modules.osr.MapStyleCache.request((Integer) m.get("id"));
+                    if (result.size() >= 5) break;
+                    boolean sameSet = result.stream().anyMatch(r -> r.get("set_id").equals(m.get("set_id")));
+                    if (!result.contains(m) && (pass == 1 || !sameSet)) result.add(m);
                 }
-                if (target != null) {
-                    for (Map<String, Object> m : candidates) if (target.equals(m.get("skillset")) && result.size() < 5) result.add(m);
-                    if (result.isEmpty()) focus = "level"; // none of that kind known yet at this level
-                }
-                for (Map<String, Object> m : candidates) if (result.size() < 5 && !result.contains(m)) result.add(m);
-            } else {
-                result.addAll(candidates);
             }
             recInfo.put("stars", String.format(java.util.Locale.US, "%.1f", center));
             recInfo.put("mods", dmods);
@@ -496,6 +514,7 @@ public class Analyzer extends Shiina {
             m.put("set_id", rs.getInt("set_id"));
             m.put("bpm", String.format(java.util.Locale.US, "%.0f", rs.getFloat("bpm")));
             m.put("skillset", "");
+            m.put("players", rs.getInt("players"));
             out.add(m);
         }
     }

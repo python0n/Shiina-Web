@@ -24,8 +24,9 @@ import dev.osunolimits.common.Database;
 import dev.osunolimits.common.MySQL;
 
 /**
- * Styles of osu! maps (stream, burst, jump, tech) kept in sh_map_style. A map that is not there yet
- * is worked out in the background: from the .osu file bancho already has, otherwise downloaded once
+ * Styles of maps (MapStyle for osu!, MapPatterns for the other modes) kept in sh_map_style. Maps
+ * played on this server are gone through once after a start, any other one that is not there yet is
+ * worked out in the background: from the .osu file bancho already has, otherwise downloaded once
  * from osu.ppy.sh (one map at a time, at most one download a second, the file is not kept).
  */
 public final class MapStyleCache {
@@ -45,11 +46,14 @@ public final class MapStyleCache {
             .connectTimeout(Duration.ofSeconds(10))
             .build();
 
+    private static final java.util.concurrent.atomic.AtomicBoolean STARTED = new java.util.concurrent.atomic.AtomicBoolean();
+
     private MapStyleCache() {}
 
     /** map id -> style for the maps whose style is known already */
     public static Map<Integer, String> known(MySQL mysql, Collection<Integer> ids) {
         Map<Integer, String> out = new HashMap<>();
+        playedMaps();
         if (ids.isEmpty()) return out;
         String in = ids.stream().map(String::valueOf).collect(Collectors.joining(","));
         try {
@@ -59,6 +63,36 @@ public final class MapStyleCache {
             log.warn("Could not read map styles: {}", e.getMessage());
         }
         return out;
+    }
+
+    /** The maps somebody has played here: bancho has their files, so nothing is downloaded. */
+    private static void playedMaps() {
+        if (!STARTED.compareAndSet(false, true)) return;
+        Thread t = new Thread(() -> {
+            java.util.List<Integer> ids = new java.util.ArrayList<>();
+            try (MySQL mysql = Database.getConnection()) {
+                ResultSet rs = mysql.Query("SELECT DISTINCT m.id FROM maps m JOIN scores s ON s.map_md5 = m.md5 "
+                        + "LEFT JOIN sh_map_style st ON st.map_id = m.id WHERE st.map_id IS NULL AND m.status IN (2, 5)");
+                while (rs != null && rs.next()) ids.add(rs.getInt("id"));
+            } catch (Exception e) {
+                log.warn("Could not read the played maps: {}", e.getMessage());
+            }
+            int done = 0;
+            for (int id : ids) {
+                try {
+                    if (!Files.isReadable(Path.of(dev.osunolimits.utils.BanchoData.beatmaps() + id + ".osu"))) continue;
+                    compute(id);
+                    done++;
+                    Thread.sleep(20);
+                } catch (Exception e) {
+                    log.debug("Map style of {} failed: {}", id, e.getMessage());
+                }
+            }
+            if (done > 0) log.info("Worked out the styles of {} played maps", done);
+        }, "map-style-played");
+        t.setDaemon(true);
+        t.setPriority(Thread.MIN_PRIORITY);
+        t.start();
     }
 
     /** Works out the style of the map in the background, unless it is queued already or the queue is full. */
@@ -96,8 +130,8 @@ public final class MapStyleCache {
         }
         try {
             var osu = OsuFileParser.parse(file.toString());
-            if (osu.getMode() != 0) return;
-            MapStyle.Style s = MapStyle.of(osu);
+            MapStyle.Style s = osu.getMode() == 0 ? MapStyle.of(osu)
+                    : new MapStyle.Style(MapPatterns.style(osu.getMode(), MapPatterns.of(osu, osu.getMode(), 0)), 0, 0, 0);
             try (MySQL mysql = Database.getConnection()) {
                 mysql.Exec("REPLACE INTO sh_map_style (map_id, style, stream, burst, jump) VALUES (?, ?, ?, ?, ?)",
                         mapId, s.name(), s.stream(), s.burst(), s.jump());

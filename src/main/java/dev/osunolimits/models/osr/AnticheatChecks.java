@@ -82,16 +82,17 @@ public final class AnticheatChecks {
             out.put("snaps", snaps(osr.getFrames(), analysis, lazer != null));
         }
         if (game != null) {
-            boolean judged = lazer != null && lazer.exact() && !lazer.classic() && (mode == 3 || mode == 0 && !autopilot);
-            Map<String, Object> c = judged ? lazerCounts(osr, osu, mode, mods, game) : counts(analysis, osu, mode, game);
+            boolean judged = lazer != null && lazer.exact() && (mode == 1 || mode == 3 || mode == 0 && !autopilot);
+            Map<String, Object> c = judged ? lazerCounts(osr, osu, mode, mods, game, lazer.classic()) : counts(analysis, osu, mode, game);
             // catch is the same game in both clients. On 141 plays from stable at most 1.3% came out
-            // otherwise; a wide margin, because there were no plays from lazer to check yet
-            boolean catches = lazer != null && lazer.exact() && !lazer.classic() && mode == 2;
+            // otherwise, and at most 1.9% when lazer itself played the replays: the position of the
+            // catcher is known only at the frames of the replay
+            boolean catches = lazer != null && lazer.exact() && mode == 2;
             if (catches) {
                 int off = (Integer) c.get("off"), total = (Integer) c.get("total");
                 c.put("verdict", off <= Math.max(5, total * 0.015) ? "ok" : off <= Math.max(12, total * 0.05) ? "info" : "suspicious");
             }
-            // where lazer cannot be judged again (taiko, Autopilot, Classic) its rules differ from
+            // where lazer cannot be judged again (Autopilot) its rules differ from
             // the ones of the analyzer, so the difference says nothing about the player
             if (lazer != null && !judged && !catches) {
                 c.put("lazer", true);
@@ -587,21 +588,37 @@ public final class AnticheatChecks {
         return new LazerJudge(osu, mods, osr.getFrames(), ReplayAnalyzer.placedPositions(osu, mods), 54.4 - 4.48 * cs, od);
     }
 
+    private static LazerClassicJudge classicJudge(OsrData osr, OsuData osu, int mods) {
+        float od = ReplayAnalyzer.applyMods(osu.getOd(), mods, 1.4f), cs = ReplayAnalyzer.applyMods(osu.getCs(), mods, 1.3f);
+        return new LazerClassicJudge(osu, mods, osr.getFrames(), ReplayAnalyzer.placedPositions(osu, mods), 54.4 - 4.48 * cs, od);
+    }
+
     /** The replay judged again by the rules of lazer against the counts the client sent. */
-    static Map<String, Object> lazerCounts(OsrData osr, OsuData osu, int mode, int mods, Map<String, Integer> game) {
+    static Map<String, Object> lazerCounts(OsrData osr, OsuData osu, int mode, int mods, Map<String, Integer> game, boolean classic) {
         String[] names;
         int[] mine;
         double fine, odd; // shares of notes judged otherwise
         if (mode == 3) {
-            int[] c = new LazerManiaJudge(osu, mods, osr.getFrames()).counts;
+            int[] c = new LazerManiaJudge(osu, mods, osr.getFrames(), classic).counts;
             names = new String[]{"ngeki", "n300", "nkatu", "n100", "n50", "nmiss"};
             mine = new int[]{c[5], c[4], c[3], c[2], c[1], c[0]};
             fine = 0.01;
             odd = 0.03;
+        } else if (mode == 1) {
+            LazerTaikoJudge judge = new LazerTaikoJudge(osu, mods, osr.getFrames());
+            names = new String[]{"n300", "n100", "nmiss"};
+            mine = new int[]{judge.great, judge.ok, judge.misses};
+            fine = 0.005;
+            odd = 0.02;
         } else {
-            LazerJudge judge = osuJudge(osr, osu, mods);
             names = new String[]{"n300", "n100", "n50", "nmiss"};
-            mine = new int[]{judge.n300, judge.n100, judge.n50, judge.misses};
+            if (classic) {
+                LazerClassicJudge judge = classicJudge(osr, osu, mods);
+                mine = new int[]{judge.n300, judge.n100, judge.n50, judge.misses};
+            } else {
+                LazerJudge judge = osuJudge(osr, osu, mods);
+                mine = new int[]{judge.n300, judge.n100, judge.n50, judge.misses};
+            }
             // Relax looks at the cursor more often than the replay does, and the faster the song
             // goes the more of it is between two frames
             boolean relax = (mods & 128) != 0;

@@ -414,16 +414,11 @@
                    onerror="this.style.display='none'">
               <div class="flex-grow-1">
                 <div class="fw-semibold small">${m.artist} - ${m.title}</div>
-                <div class="text-muted" style="font-size:0.75rem;">[${m.version}] &#9733; ${m.diff}<#if recInfo?? && recInfo.mods?has_content> ${recInfo.mods}</#if> &nbsp;&bull;&nbsp; ${m.bpm} BPM</div>
+                <div class="text-muted" style="font-size:0.75rem;">[${m.version}] &#9733; ${m.diff}<#if recInfo?? && recInfo.mods?has_content> ${recInfo.mods}</#if> &nbsp;&bull;&nbsp; ${m.bpm} BPM<#if ((m.players!0) > 0)> &nbsp;&bull;&nbsp; ${t["analyzer.rec_players"]?replace("{n}", m.players)}</#if></div>
               </div>
-              <#if m.skillset == "stream">
-                <span class="badge" style="background:#3b82f6;">Stream</span>
-              <#elseif m.skillset == "burst">
-                <span class="badge" style="background:#14b8a6;">Burst</span>
-              <#elseif m.skillset == "jump">
-                <span class="badge" style="background:#f59e0b;color:#111;">Jump</span>
-              <#elseif m.skillset == "tech">
-                <span class="badge" style="background:#8b5cf6;">Tech</span>
+              <#assign recStyles = {"stream": "#3b82f6", "burst": "#14b8a6", "jump": "#f59e0b", "tech": "#8b5cf6", "jack": "#ef4444", "chord": "#f59e0b", "ln": "#8b5cf6", "hyper": "#ef4444", "flow": "#14b8a6", "fast": "#ef4444", "color": "#ec4899"}>
+              <#if recStyles[m.skillset]??>
+                <span class="badge" style="background:${recStyles[m.skillset]};<#if recStyles[m.skillset] == "#f59e0b">color:#111;</#if>">${t["analyzer.style_" + m.skillset]!m.skillset?cap_first}</span>
               </#if>
             </a>
             </#list>

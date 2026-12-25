@@ -10,7 +10,7 @@ import dev.osunolimits.modules.osr.OsuFileParser.HitObject;
 import dev.osunolimits.modules.osr.OsuFileParser.OsuData;
 
 /**
- * Judges an osu!mania replay by the rules of lazer (without the Classic mod and converts).
+ * Judges an osu!mania replay by the rules of lazer (without converts).
  *
  * A press takes the earliest note of its column that is still open, unless the time of the next
  * one has come. The end of a long note is judged apart, with windows 1.5 times as wide, and is
@@ -37,6 +37,11 @@ final class LazerManiaJudge {
     }
 
     LazerManiaJudge(OsuData osu, int mods, List<ReplayFrame> frames) {
+        this(osu, mods, frames, false);
+    }
+
+    /** classic: with the Classic mod, whose windows are the ones of stable */
+    LazerManiaJudge(OsuData osu, int mods, List<ReplayFrame> frames, boolean classic) {
         double od = osu.getOd();
         double mult = ReplayAnalyzer.clockRate(mods);
         if ((mods & ReplayAnalyzer.MOD_HARDROCK) != 0) mult /= 1.4;
@@ -45,7 +50,7 @@ final class LazerManiaJudge {
         windows = new double[ranges.length];
         for (int i = 0; i < ranges.length; i++) {
             double[] r = ranges[i];
-            double base = od > 5 ? r[1] + (r[2] - r[1]) * (od - 5) / 5 : r[1] + (r[1] - r[0]) * (od - 5) / 5;
+            double base = classic ? i == 5 ? 16 : r[2] + 3 * Math.max(0, Math.min(10, 10 - od)) : od > 5 ? r[1] + (r[2] - r[1]) * (od - 5) / 5 : r[1] + (r[1] - r[0]) * (od - 5) / 5;
             windows[i] = Math.floor(base * mult) + 0.5;
         }
         boolean mirror = (mods & ManiaAnalyzer.MOD_MIRROR) != 0;

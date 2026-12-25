@@ -54,11 +54,12 @@ public final class CatchAnalyzer {
         List<Double> all = new ArrayList<>();
         int edge = 0, caughtMain = 0, hyperMissed = 0, misses = 0;
 
+        boolean lazer = LazerSpeed.info() != null;
         int f = 0;
         for (CatchObject o : objects) {
             if (o.kind == Kind.BANANA) continue;
             while (f + 1 < frames.size() && frames.get(f + 1).getTimeMs() <= o.time) f++;
-            double catcher = catcherAt(frames, f, o.time);
+            double catcher = catcherAt(frames, f, o.time, lazer);
             double offset = o.x() - catcher;
             boolean caught = Math.abs(offset) <= half;
             int kind = o.kind == Kind.FRUIT ? 0 : o.kind == Kind.DROPLET ? 1 : 2;
@@ -123,11 +124,15 @@ public final class CatchAnalyzer {
         return result;
     }
 
-    /** Catcher x at a time, moving straight between the replay frames. */
+    /** Catcher x at a time. */
+    // lazer moves it straight between the replay frames.
     // stable checks the catch on the last replay frame at or before the object time,
     // without interpolating to the next frame (checked on 4706 objects of a replay with misses)
-    private static double catcherAt(List<ReplayFrame> frames, int i, double t) {
-        return frames.get(i).getX();
+    private static double catcherAt(List<ReplayFrame> frames, int i, double t, boolean lazer) {
+        ReplayFrame a = frames.get(i);
+        if (!lazer || i + 1 >= frames.size() || a.getTimeMs() >= t) return a.getX();
+        ReplayFrame b = frames.get(i + 1);
+        return a.getX() + (b.getX() - a.getX()) * (t - a.getTimeMs()) / Math.max(1, b.getTimeMs() - a.getTimeMs());
     }
 
     private static void insights(AnalysisResult r, int misses, int hyperMissed, double edgeRate, int[][] counts) {

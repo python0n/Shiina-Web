@@ -173,4 +173,85 @@ class LazerChecksTest {
         assertEquals(List.of(), LazerFile.labels(broken));
         assertEquals(false, LazerFile.cheat(broken));
     }
+
+    private OsuData file(String name, String text) throws Exception {
+        Path f = folder.resolve(name);
+        Files.writeString(f, "osu file format v14\n\n" + text);
+        return OsuFileParser.parse(f.toString());
+    }
+
+    /** {time, keys, x, y} */
+    private static List<ReplayFrame> keys(int[][] list) {
+        List<ReplayFrame> frames = new ArrayList<>();
+        for (int[] k : list) {
+            ReplayFrame f = new ReplayFrame();
+            f.setTimeMs(k[0]);
+            f.setKeys(k[1]);
+            f.setX(k.length > 2 ? k[2] : 0);
+            f.setY(k.length > 2 ? k[3] : 0);
+            frames.add(f);
+        }
+        return frames;
+    }
+
+    @Test
+    void taikoByTheRulesOfLazer() throws Exception {
+        // a don, a big kat, a don; OD 5: 34.5 ms for a 300, 79.5 for a 100, 94.5 for a miss
+        OsuData osu = file("taiko.osu", "[General]\nMode: 1\n\n[Difficulty]\nCircleSize:5\nOverallDifficulty:5\nSliderMultiplier:1.4\nSliderTickRate:1\n\n"
+                + "[TimingPoints]\n0,500,4,2,1,50,1,0\n\n[HitObjects]\n256,192,1000,1,0,0:0:0:0:\n256,192,1250,1,12,0:0:0:0:\n256,192,1330,1,0,0:0:0:0:\n");
+        // the other rim key 20 ms later is a part of the big note, 40 ms later it hits the next one, and with a wrong colour
+        var second = new LazerTaikoJudge(osu, 0, keys(new int[][]{{0, 0}, {1010, 1}, {1040, 0}, {1250, 2}, {1270, 10}, {1300, 0}, {1330, 4}, {1360, 0}, {3000, 0}}));
+        assertEquals(List.of(3, 0, 0), List.of(second.great, second.ok, second.misses));
+        var late = new LazerTaikoJudge(osu, 0, keys(new int[][]{{0, 0}, {1050, 1}, {1080, 0}, {1250, 2}, {1290, 10}, {1300, 0}, {1330, 4}, {1360, 0}, {3000, 0}}));
+        assertEquals(List.of(1, 1, 1), List.of(late.great, late.ok, late.misses));
+    }
+
+    @Test
+    void osuWithTheClassicMod() throws Exception {
+        // two circles and a slider 100 px long, 250 ms; CS 4 OD 5
+        OsuData osu = file("classic.osu", "[General]\nMode: 0\nStackLeniency: 0.7\n\n[Difficulty]\nCircleSize:4\nOverallDifficulty:5\nApproachRate:5\nSliderMultiplier:2\nSliderTickRate:1\n\n"
+                + "[TimingPoints]\n0,500,4,2,1,50,1,0\n\n[HitObjects]\n100,100,1000,1,0,0:0:0:0:\n300,100,1500,1,0,0:0:0:0:\n100,300,2000,2,0,L|200:300,1,100\n");
+        int[][] play = {{0, 0, 100, 100}, {1000, 5, 100, 100}, {1050, 0, 300, 100}, {1500, 5, 300, 100}, {1550, 0, 100, 300},
+                {2000, 5, 100, 300}, {2250, 5, 200, 300}, {2300, 0, 200, 300}, {4000, 0, 200, 300}};
+        var good = classic(osu, play);
+        assertEquals(List.of(3, 0, 0, 0), List.of(good.n300, good.n100, good.n50, good.misses));
+        // 300 ms too early: a miss with this mod, nothing at all without it
+        play[3][0] = 1200;
+        play[4][0] = 1250;
+        assertEquals(1, classic(osu, play).misses);
+        // the slider let go in the middle: half of it
+        play[3][0] = 1500;
+        play[4][0] = 1550;
+        play[6][1] = 0;
+        play[6][0] = 2100;
+        assertEquals(1, classic(osu, play).n100);
+    }
+
+    private static LazerClassicJudge classic(OsuData osu, int[][] play) {
+        return new LazerClassicJudge(osu, 0, keys(play), ReplayAnalyzer.placedPositions(osu, 0), 54.4 - 4.48 * 4, 5);
+    }
+
+    @Test
+    void patternsOfManiaMaps() throws Exception {
+        String head = "[General]\nMode: 3\n\n[Difficulty]\nCircleSize:4\nOverallDifficulty:5\n\n[TimingPoints]\n0,500,4,2,1,50,1,0\n\n[HitObjects]\n";
+        StringBuilder stairs = new StringBuilder(head), jacks = new StringBuilder(head);
+        for (int i = 0; i < 100; i++) {
+            stairs.append(64 + 128 * (i % 4)).append(",192,").append(1000 + i * 100).append(",1,0,0:0:0:0:\n");
+            jacks.append(64 + 128 * (i / 4 % 4)).append(",192,").append(1000 + i * 150).append(",1,0,0:0:0:0:\n");
+        }
+        assertEquals("stream", MapPatterns.style(3, MapPatterns.of(file("stairs.osu", stairs.toString()), 3, 0)));
+        String[] patterns = MapPatterns.of(file("jacks.osu", jacks.toString()), 3, 0);
+        assertEquals("jack", MapPatterns.style(3, patterns));
+        // every second note of the jacks missed, none of the others
+        List<ReplayAnalyzer.NoteResult> notes = new ArrayList<>();
+        for (int i = 0; i < patterns.length; i++) {
+            var n = new ReplayAnalyzer.NoteResult();
+            n.setVerdict("jack".equals(patterns[i]) && i % 2 == 0 ? "miss" : "MAX");
+            notes.add(n);
+        }
+        // too few other notes to compare with
+        assertEquals(null, MapPatterns.weakest(3, patterns, notes));
+        for (int i = 0; i < 10; i++) patterns[i * 10 + 1] = "stream";
+        assertEquals("jack", MapPatterns.weakest(3, patterns, notes));
+    }
 }

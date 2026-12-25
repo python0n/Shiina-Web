@@ -182,6 +182,10 @@ public class ReplayAnalyzer {
             LazerJudge judge = new LazerJudge(osu, mods, osr.getFrames(), pos, radius, od);
             for (int k = 0; k < n; k++) hitBy[k] = judge.hitBy[idx.get(k)];
             clicks = List.of();
+        } else if (!relax && lazer != null) {
+            LazerClassicJudge judge = new LazerClassicJudge(osu, mods, osr.getFrames(), pos, radius, od);
+            for (int k = 0; k < n; k++) hitBy[k] = judge.hitBy[idx.get(k)];
+            clicks = List.of();
         }
 
         // notelock matching
@@ -351,7 +355,7 @@ public class ReplayAnalyzer {
     }
 
     /** Slider ball position at time t, placed like the notes (stack offset, HR). */
-    private static double[] ball(HitObject o, double t, double start, double span, int slides, double shift, boolean hardRock) {
+    static double[] ball(HitObject o, double t, double start, double span, int slides, double shift, boolean hardRock) {
         double k = span > 0 ? Math.max(0, Math.min(slides, (t - start) / span)) : 0;
         int si = (int) Math.min(slides - 1, Math.floor(k));
         double frac = k - si;
