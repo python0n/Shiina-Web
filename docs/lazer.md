@@ -56,7 +56,7 @@ If you use your own OpenTabletDriver, turn the tablet off in the settings of the
 
 ## Mods
 
-A score is saved with every lazer mod. Mods from stable and the ones the official server counts are ranked, and so are **Daycore** and **any speed** in DT, NC, HT and DC: NC at 1.25x gives pp counted for 1.25x. Other mods (such as changed difficulty or Magnetised) are saved on your profile without pp and without a place on the leaderboard.
+A score is saved with every lazer mod. Mods from stable, Classic and the ones the official server counts are ranked, and so are **Daycore** and **any speed** in DT, NC, HT and DC: NC at 1.25x gives pp counted for 1.25x. Other mods (such as changed difficulty or Magnetised) are saved on your profile without pp and without a place on the leaderboard.
 
 ## Multiplayer
 

@@ -56,7 +56,7 @@ Jeśli używasz własnego OpenTabletDrivera, wyłącz tablet w ustawieniach gry 
 
 ## Mody
 
-Zapisuje się wynik z każdym modem lazera. Rankingowe są mody ze stable oraz te, które liczy oficjalny serwer, do tego **Daycore** i **dowolne tempo** w DT, NC, HT i DC: NC na 1.25x daje pp policzone dla 1.25x. Pozostałe mody (np. zmieniona trudność albo Magnetised) zapisują się na profilu bez pp i bez miejsca w rankingu.
+Zapisuje się wynik z każdym modem lazera. Rankingowe są mody ze stable, Classic oraz te, które liczy oficjalny serwer, do tego **Daycore** i **dowolne tempo** w DT, NC, HT i DC: NC na 1.25x daje pp policzone dla 1.25x. Pozostałe mody (np. zmieniona trudność albo Magnetised) zapisują się na profilu bez pp i bez miejsca w rankingu.
 
 ## Multiplayer
 
