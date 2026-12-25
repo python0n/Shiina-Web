@@ -2,7 +2,9 @@ package dev.osunolimits.modules.training;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+import java.time.YearMonth;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -45,7 +47,7 @@ class SkillProfileTest {
         for (int i = 0; i < 40; i++) for (int k = 1; k <= 5; k++) tries.add(new Try(at += 60, 1000 + i, k == 5));
         // four sessions in the last four weeks
         for (int i = 4; i > 0; i--) tries.add(new Try(NOW - i * DAY, 5000 + i, true));
-        Map<String, Object> h = SkillProfile.habits(tries, NOW);
+        Map<String, Object> h = SkillProfile.habits(tries, List.of(), NOW);
         assertEquals(62, ((Number) h.get("single")).intValue()); // 64 of 104
         assertEquals(1.0, h.get("sessions"));
         // no row for 2-3 tries: the tip still has to compare one try with 4-6 of them
@@ -54,6 +56,38 @@ class SkillProfileTest {
         assertEquals("stay", stay.get("key"));
         assertEquals(100, ((Number) stay.get("more")).intValue());
         assertTrue(((Number) stay.get("once")).intValue() < 10);
+    }
+
+    @Test
+    void sessionsOnAnotherServerCount() {
+        List<Try> tries = List.of(new Try(NOW - 2 * DAY, 1, true));
+        List<Long> imported = List.of(NOW - 2 * DAY + 600, NOW - 5 * DAY, NOW - 9 * DAY, NOW - 9 * DAY + 60, NOW - 20 * DAY, NOW - 50 * DAY);
+        assertEquals(1.0, SkillProfile.habits(tries, imported, NOW).get("sessions")); // 4 in 4 weeks
+        Map<String, Object> elsewhere = Map.of("single", 40, "rates", List.of(), "sessions", 1.0, "elsewhere", true);
+        assertEquals(List.of(), tips(4, 30, 2, elsewhere, 0));
+    }
+
+    @Test
+    void moreAndLessPlaying() {
+        Map<YearMonth, SkillProfile.Jumps> jumps = new HashMap<>();
+        Map<YearMonth, Integer> played = new HashMap<>();
+        YearMonth start = YearMonth.of(2026, 1);
+        for (int i = 0; i < 8; i++) {
+            boolean much = i % 2 == 0;
+            jumps.put(start.plusMonths(i), new SkillProfile.Jumps(2, (much ? 8 : 12) + i * 0.1, 30, 120));
+            played.put(start.plusMonths(i), much ? 900 : 200);
+        }
+        Map<String, Object> a = SkillProfile.amount(jumps, played, YearMonth.of(2026, 12));
+        assertEquals(900L, a.get("more"));
+        assertEquals(200L, a.get("less"));
+        assertEquals(8.3, a.get("moreShort"));
+        assertEquals(12.4, a.get("lessShort"));
+        assertEquals(false, a.get("same"));
+        // the same amount of aim everywhere: nothing to see
+        jumps.replaceAll((m, j) -> new SkillProfile.Jumps(2, 10 + m.getMonthValue() * 0.1, 30, 120));
+        assertEquals(true, SkillProfile.amount(jumps, played, YearMonth.of(2026, 12)).get("same"));
+        // the current month is not over yet, and five are too few
+        assertNull(SkillProfile.amount(jumps, played, YearMonth.of(2026, 6)));
     }
 
     @Test

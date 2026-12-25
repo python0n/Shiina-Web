@@ -4,11 +4,13 @@ import java.time.Instant;
 import java.time.YearMonth;
 import java.time.ZoneId;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.TreeMap;
 import java.util.function.ToDoubleFunction;
+import java.util.stream.LongStream;
 
 import static dev.osunolimits.modules.training.PlayMeasure.*;
 
@@ -18,7 +20,8 @@ import static dev.osunolimits.modules.training.PlayMeasure.*;
  */
 public final class SkillProfile {
 
-    public record Play(long at, PlayMeasure measure) {}
+    /** imported: from the computer of the player, not played on this server */
+    public record Play(long at, PlayMeasure measure, boolean imported) {}
     public record Try(long at, int map, boolean passed) {}
 
     /**
@@ -29,7 +32,7 @@ public final class SkillProfile {
     public record Jumps(double miss, double shortBy, double spread, double ur) {}
 
     private static final int[] MIDDLE = {1, 2};
-    private static final int ENOUGH_HITS = 150, ENOUGH_PLAYERS = 3;
+    private static final int ENOUGH_HITS = 150, ENOUGH_PLAYERS = 3, ENOUGH_MONTHS = 6;
     private static final long DAY = 86400;
     private static final int NOW_DAYS = 60;
     private static final int BREAK = 45 * 60;
@@ -67,8 +70,13 @@ public final class SkillProfile {
         return YearMonth.from(Instant.ofEpochSecond(at).atZone(zone));
     }
 
-    /** numbers for the page and for the game; null as long as there is too little to say */
-    public static Map<String, Object> build(List<Play> plays, List<Try> tries, List<PlayMeasure> others, long now, ZoneId zone) {
+    /**
+     * numbers for the page and for the game; null as long as there is too little to say
+     *
+     * elsewhere: playcount of months on the official server, as typed in by the player
+     */
+    public static Map<String, Object> build(List<Play> plays, List<Try> tries, List<PlayMeasure> others,
+            Map<YearMonth, Integer> elsewhere, long now, ZoneId zone) {
         if (plays.isEmpty()) return null;
         // "now" is the last two months of playing, or more when there was little of it
         long last = plays.get(plays.size() - 1).at();
@@ -95,13 +103,22 @@ public final class SkillProfile {
         // months
         TreeMap<YearMonth, List<Play>> byMonth = new TreeMap<>();
         for (Play p : plays) byMonth.computeIfAbsent(month(p.at(), zone), k -> new ArrayList<>()).add(p);
-        TreeMap<YearMonth, Integer> played = new TreeMap<>();
-        for (Try t : tries) played.merge(month(t.at(), zone), 1, Integer::sum);
+        TreeMap<YearMonth, Integer> here = new TreeMap<>(), played = new TreeMap<>();
+        for (Try t : tries) here.merge(month(t.at(), zone), 1, Integer::sum);
+        // without the playcount passed maps from the computer are all that is known about playing elsewhere
+        for (Play p : plays) if (p.imported() && !elsewhere.containsKey(month(p.at(), zone))) played.merge(month(p.at(), zone), 1, Integer::sum);
+        here.forEach((m, n) -> played.merge(m, n, Integer::sum));
+        elsewhere.forEach((m, n) -> played.merge(m, n, Integer::sum));
         List<Map<String, Object>> months = new ArrayList<>();
+        TreeMap<YearMonth, Jumps> jumpsOf = new TreeMap<>();
+        byMonth.forEach((m, list) -> {
+            Jumps j = jumps(sum(list));
+            if (j != null) jumpsOf.put(m, j);
+        });
         if (!played.isEmpty()) {
             YearMonth end = played.lastKey(), first = end.minusMonths(11);
             for (YearMonth m = played.firstKey().isAfter(first) ? played.firstKey() : first; !m.isAfter(end); m = m.plusMonths(1)) {
-                Jumps j = byMonth.containsKey(m) ? jumps(sum(byMonth.get(m))) : null;
+                Jumps j = jumpsOf.get(m);
                 Map<String, Object> row = new LinkedHashMap<>();
                 row.put("month", m.toString());
                 row.put("tries", played.getOrDefault(m, 0));
@@ -113,6 +130,9 @@ public final class SkillProfile {
             }
         }
         out.put("months", months);
+        out.put("years", years(byMonth, played));
+        Map<String, Object> amount = amount(jumpsOf, played, month(now, zone));
+        if (amount != null) out.put("amount", amount);
 
         // streams
         PlayMeasure m = sum(recent);
@@ -136,7 +156,11 @@ public final class SkillProfile {
         out.put("streams", streams);
         out.put("cleanBpm", clean);
 
-        Map<String, Object> habits = habits(tries, now);
+        Map<String, Object> habits = habits(tries, plays.stream().filter(Play::imported).map(Play::at).toList(), now);
+        // the days of playing are not known when most of it happens elsewhere
+        YearMonth recently = month(now, zone).minusMonths(2);
+        habits.put("elsewhere", elsewhere.entrySet().stream().filter(e -> !e.getKey().isBefore(recently)).mapToInt(Map.Entry::getValue).sum()
+                > here.tailMap(recently).values().stream().mapToInt(n -> n).sum());
         out.put("habits", habits);
         out.put("tips", tips(numbers, habits, clean));
         return out;
@@ -151,8 +175,57 @@ public final class SkillProfile {
         return n;
     }
 
+    /** Every year with the number of tries and the numbers of its plays, when there is more than one. */
+    private static List<Map<String, Object>> years(TreeMap<YearMonth, List<Play>> plays, TreeMap<YearMonth, Integer> played) {
+        TreeMap<Integer, Integer> tries = new TreeMap<>();
+        played.forEach((m, n) -> tries.merge(m.getYear(), n, Integer::sum));
+        List<Map<String, Object>> out = new ArrayList<>();
+        if (tries.size() < 2) return out;
+        tries.forEach((year, n) -> {
+            Map<String, Object> row = new LinkedHashMap<>();
+            row.put("year", year);
+            row.put("tries", n);
+            Jumps j = jumps(sum(plays.subMap(YearMonth.of(year, 1), true, YearMonth.of(year, 12), true).values().stream().flatMap(List::stream).toList()));
+            if (j != null) {
+                row.put("short", round(j.shortBy()));
+                row.put("miss", round(j.miss()));
+                row.put("ur", Math.round(j.ur()));
+            }
+            out.add(row);
+        });
+        return out;
+    }
+
+    /**
+     * Months with more playing against months with less of it: does the aim follow?
+     * same is true when the difference is no bigger than what such months differ by anyway.
+     */
+    static Map<String, Object> amount(Map<YearMonth, Jumps> jumps, Map<YearMonth, Integer> played, YearMonth current) {
+        List<YearMonth> months = jumps.keySet().stream().filter(m -> m.isBefore(current) && played.getOrDefault(m, 0) > 0)
+                .sorted(Comparator.comparing(played::get)).toList();
+        if (months.size() < ENOUGH_MONTHS) return null;
+        int half = months.size() / 2;
+        List<YearMonth> less = months.subList(0, half), more = months.subList(months.size() - half, months.size());
+        Map<String, Object> out = new LinkedHashMap<>();
+        out.put("months", months.size());
+        out.put("less", Math.round(mean(less, played::get)));
+        out.put("more", Math.round(mean(more, played::get)));
+        double a = mean(less, m -> jumps.get(m).shortBy()), b = mean(more, m -> jumps.get(m).shortBy());
+        out.put("lessShort", round(a));
+        out.put("moreShort", round(b));
+        out.put("lessMiss", round(mean(less, m -> jumps.get(m).miss())));
+        out.put("moreMiss", round(mean(more, m -> jumps.get(m).miss())));
+        double spread = Math.sqrt((mean(less, m -> Math.pow(jumps.get(m).shortBy() - a, 2)) + mean(more, m -> Math.pow(jumps.get(m).shortBy() - b, 2))) / (half - 1));
+        out.put("same", Math.abs(a - b) < Math.max(1, 2 * spread));
+        return out;
+    }
+
+    private static double mean(List<YearMonth> months, ToDoubleFunction<YearMonth> of) {
+        return months.stream().mapToDouble(of).average().orElse(0);
+    }
+
     /** How somebody plays: staying on a map or not, and how often they sit down to it. */
-    static Map<String, Object> habits(List<Try> tries, long now) {
+    static Map<String, Object> habits(List<Try> tries, List<Long> importedAt, long now) {
         int[] ends = {1, 3, 6, 10};
         int[][] byLength = new int[ends.length][2]; // {rows of tries, of them ended with a pass at some point}
         int rows = 0, single = 0;     // of the last three months
@@ -187,9 +260,9 @@ public final class SkillProfile {
         out.put("rates", rates);
         int sessions = 0;
         long before = 0;
-        for (Try t : tries) {
-            if (t.at() >= now - 28 * DAY && t.at() - before > BREAK) sessions++;
-            before = t.at();
+        for (long at : LongStream.concat(tries.stream().mapToLong(Try::at), importedAt.stream().mapToLong(n -> n)).sorted().toArray()) {
+            if (at >= now - 28 * DAY && at - before > BREAK) sessions++;
+            before = at;
         }
         out.put("sessions", round(sessions / 4.0));
         return out;
@@ -219,7 +292,7 @@ public final class SkillProfile {
             out.add(t);
         }
         double sessions = (double) habits.get("sessions");
-        if (sessions < 4) out.add(tip("regular", sessions, 4));
+        if (sessions < 4 && !Boolean.TRUE.equals(habits.get("elsewhere"))) out.add(tip("regular", sessions, 4));
         if (clean > 0) out.add(tip("streams", clean, 0));
         return out;
     }

@@ -78,6 +78,12 @@
             </div>
             </#list>
           </div>
+          <#if profile.amount??>
+          <#assign a = profile.amount>
+          <p class="small mt-3 mb-0">${t["training.amount"]?replace("{more}", a.more?c)?replace("{moreShort}", a.moreShort?string("0.#"))?replace("{less}", a.less?c)?replace("{lessShort}", a.lessShort?string("0.#"))}
+            ${t["training.amount_" + a.same?then("same", (a.moreShort < a.lessShort)?then("better", "worse"))]}</p>
+          </#if>
+          <p class="small text-muted mt-2 mb-0">${t["training.playcount_where"]}</p>
         </div>
       </div>
     </div>
@@ -102,6 +108,22 @@
       </div>
     </div>
   </div>
+
+  <#if profile.years?size != 0>
+  <div class="card rounded mt-3">
+    <div class="card-header bg-body border-bottom px-4 py-3"><h6 class="mb-0 fw-semibold"><i class="fa-solid fa-calendar me-2"></i>${t["training.years"]}</h6></div>
+    <div class="card-body px-4 py-3">
+      <table class="table table-sm mb-0">
+        <thead><tr><th>${t["training.year"]}</th><th>${t["training.year_tries"]}</th><th>${t["training.num.short"]}</th><th>${t["training.num.miss_short"]}</th><th>UR</th></tr></thead>
+        <tbody>
+          <#list profile.years as y>
+          <tr><td>${y.year?c}</td><td>${y.tries?c}</td><#if y.short??><td>${y.short?string("0.#")}%</td><td>${y.miss?string("0.#")}%</td><td>${y.ur?c}</td><#else><td>-</td><td>-</td><td>-</td></#if></tr>
+          </#list>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  </#if>
 
   <div class="card rounded mt-3">
     <div class="card-header bg-body border-bottom px-4 py-3"><h6 class="mb-0 fw-semibold"><i class="fa-solid fa-repeat me-2"></i>${t["training.habits"]}</h6></div>

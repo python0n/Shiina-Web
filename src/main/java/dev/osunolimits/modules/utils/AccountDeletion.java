@@ -105,6 +105,7 @@ public class AccountDeletion {
             mysql.Exec("DELETE FROM `sh_rank_cache` WHERE `user_id` = ?", userId);
             mysql.Exec("DELETE FROM `sh_training_plays` WHERE `user_id` = ?", userId);
             mysql.Exec("DELETE FROM `training_imports` WHERE `user_id` = ?", userId);
+            mysql.Exec("DELETE FROM `training_playcounts` WHERE `user_id` = ?", userId);
             mysql.Exec("DELETE FROM `training_profiles` WHERE `user_id` = ?", userId);
             mysql.Exec("DELETE FROM `sh_app_devices` WHERE `user_id` = ?", userId);
             // Finally delete the user record

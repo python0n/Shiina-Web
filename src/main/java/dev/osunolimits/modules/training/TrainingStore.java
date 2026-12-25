@@ -3,12 +3,14 @@ package dev.osunolimits.modules.training;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.sql.ResultSet;
+import java.time.YearMonth;
 import java.time.ZoneId;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.TreeMap;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
@@ -120,7 +122,7 @@ public final class TrainingStore {
 
     /** null as long as there is too little to say */
     public static Map<String, Object> profile(MySQL mysql, int userId) throws Exception {
-        return SkillProfile.build(plays(mysql, userId), tries(mysql, userId), others(mysql, userId),
+        return SkillProfile.build(plays(mysql, userId), tries(mysql, userId), others(mysql, userId), playcounts(mysql, userId),
                 System.currentTimeMillis() / 1000, ZoneId.systemDefault());
     }
 
@@ -128,8 +130,8 @@ public final class TrainingStore {
     private static boolean fill(int who) throws Exception {
         int done = 0;
         while (true) {
-            // somebody is waiting for their own plays
-            if (who == EVERYBODY && done > 0 && WAITING.size() > 1) return false;
+            // somebody is waiting for their own plays or profile
+            if (who == EVERYBODY && done > 0 && (WAITING.size() > 1 || !ANSWERING.isEmpty())) return false;
             List<Todo> todo = new ArrayList<>();
             try (MySQL mysql = Database.getConnection()) {
                 ResultSet rs = mysql.Query("SELECT s.id, s.userid, s.mods, s.nmiss, m.id AS map_id, s.play_time " + PLAYS
@@ -176,6 +178,14 @@ public final class TrainingStore {
         return rs != null && rs.next() ? new int[]{rs.getInt("done"), rs.getInt("n")} : new int[]{0, 0};
     }
 
+    /** plays on the official server in every month the player typed in */
+    public static TreeMap<YearMonth, Integer> playcounts(MySQL mysql, int userId) throws Exception {
+        TreeMap<YearMonth, Integer> out = new TreeMap<>();
+        ResultSet rs = mysql.Query("SELECT month, plays FROM training_playcounts WHERE user_id = ?", userId);
+        while (rs != null && rs.next()) out.put(YearMonth.parse(rs.getString("month")), rs.getInt("plays"));
+        return out;
+    }
+
     /** how many plays came from the computer of the player */
     public static int imported(MySQL mysql, int userId) throws Exception {
         ResultSet rs = mysql.Query("SELECT COUNT(data) AS n FROM training_imports WHERE user_id = ?", userId);
@@ -185,13 +195,13 @@ public final class TrainingStore {
     /** measured plays of the player from the server and from their computer, the oldest first */
     public static List<SkillProfile.Play> plays(MySQL mysql, int userId) throws Exception {
         List<SkillProfile.Play> out = new ArrayList<>();
-        ResultSet rs = mysql.Query("SELECT UNIX_TIMESTAMP(played_at) AS at, data FROM sh_training_plays "
+        ResultSet rs = mysql.Query("SELECT UNIX_TIMESTAMP(played_at) AS at, data, 0 AS imported FROM sh_training_plays "
                 + "WHERE user_id = ? AND data IS NOT NULL UNION ALL "
-                + "SELECT UNIX_TIMESTAMP(played_at), data FROM training_imports "
+                + "SELECT UNIX_TIMESTAMP(played_at), data, 1 FROM training_imports "
                 + "WHERE user_id = ? AND data IS NOT NULL ORDER BY 1", userId, userId);
         while (rs != null && rs.next()) {
             PlayMeasure m = PlayMeasure.read(rs.getString("data"));
-            if (m != null) out.add(new SkillProfile.Play(rs.getLong("at"), m));
+            if (m != null) out.add(new SkillProfile.Play(rs.getLong("at"), m, rs.getBoolean("imported")));
         }
         return out;
     }

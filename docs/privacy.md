@@ -21,7 +21,7 @@ The server only collects what it needs to run and to enforce the [rules](/docs/r
 | Username, e-mail, country, registration date | Your account. Your e-mail is never shown publicly. |
 | Password | Logging in. Stored only in encrypted form, the admin can't see it. |
 | Scores, replays, statistics, favourite maps, map ratings | Rankings and your profile |
-| Numbers counted from your replays: how your jumps and streams land (visible only to you). Replays on your computer are counted by TSG Lazer when you start it yourself, and only the numbers are sent, not the replays | Training center |
+| Numbers counted from your replays: how your jumps and streams land (visible only to you). Replays on your computer are counted by TSG Lazer when you start it yourself, and only the numbers are sent, not the replays. Also your playcount from bancho if you type it in | Training center |
 | Avatar, banner, profile page, Discord name (if you add it) | Your profile |
 | Comments and private messages | Comments on the website, delivering messages, conversation history in the website chat |
 | Latest messages of public channels (7 days) | Channel history in the website chat |
