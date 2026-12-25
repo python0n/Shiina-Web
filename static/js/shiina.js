@@ -588,8 +588,21 @@ function loadVideo(video) {
     video.addEventListener('error', hideLoader, { once: true });
     // Turbo puts the page in without the muted state, and browsers start by themselves only silent videos
     video.muted = true;
-    const started = video.play();
-    if (started) started.catch(() => {});
+    const play = () => {
+        if (!video.isConnected) { // another page is open by now
+            document.removeEventListener('visibilitychange', play);
+            document.removeEventListener('pointerdown', play);
+            return;
+        }
+        if (document.hidden || !video.paused) return;
+        const started = video.play();
+        if (started) started.catch(() => {});
+    };
+    play();
+    // a phone may stop it when the page goes to the background, or not start it before a touch
+    document.addEventListener('visibilitychange', play);
+    document.addEventListener('pointerdown', play, { passive: true });
+    video.addEventListener('ended', () => { video.currentTime = 0; play(); });
 }
 
 

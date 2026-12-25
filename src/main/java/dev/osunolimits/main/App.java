@@ -432,6 +432,7 @@ shiinaDocs.initializeDocs();
         WebServer.post("/ap/user/badge/delete", new dev.osunolimits.routes.ap.post.HandleBadgeDelete());
         WebServer.post("/ap/user/badge/move", new dev.osunolimits.routes.ap.post.HandleBadgeMove());
         WebServer.get("/badge/img/:name", new dev.osunolimits.routes.get.ServeBadge());
+        WebServer.get("/film/:name", new dev.osunolimits.routes.get.ServeVideo());
         WebServer.get("/ss/:name", new dev.osunolimits.routes.get.ServeScreenshot());
         WebServer.post("/ap/themes/change", new ChangeTheme());
         WebServer.post("/ap/settings/update", new ChangeSetting());
