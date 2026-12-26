@@ -37,6 +37,7 @@ import dev.osunolimits.modules.utils.ThemeLoader;
 import dev.osunolimits.modules.utils.UserInfoCache;
 import dev.osunolimits.plugins.PluginLoader;
 import dev.osunolimits.plugins.ShiinaRegistry;
+import dev.osunolimits.routes.videos.Videos;
 import dev.osunolimits.routes.ap.api.PubSubHandler;
 import dev.osunolimits.routes.ap.api.RecoverAccount;
 import dev.osunolimits.routes.ap.get.Audit;
@@ -288,6 +289,20 @@ shiinaDocs.initializeDocs();
         WebServer.get("/matches/:id", new MatchView());
         WebServer.get("/mp/:id", new MpRedirect());
 
+        // replays as videos, also those from the Discord bot
+        WebServer.get("/videos", new Videos.ListPage());
+        WebServer.get("/videos/settings", new Videos.SettingsPage());
+        WebServer.get("/videos/:id", new Videos.Page());
+        WebServer.get("/videos/:id/status", new Videos.Status());
+        WebServer.post("/videos/upload", new Videos.Upload());
+        WebServer.post("/videos/score/:id", new Videos.FromScore());
+        WebServer.post("/videos/settings", new Videos.Save());
+        WebServer.post("/videos/settings/reset", new Videos.Reset());
+        WebServer.post("/videos/skins", new Videos.AddSkin());
+        WebServer.post("/videos/skins/delete", new Videos.RemoveSkin());
+        WebServer.post("/videos/:id/show", new Videos.Show());
+        WebServer.post("/videos/:id/delete", new Videos.Delete());
+
         WebServer.get("/replays", new ReplayList());
         WebServer.post("/replays/submit", new HandleReplaySubmit());
         WebServer.get("/ap/replays", new ApReplayList());
@@ -324,6 +339,11 @@ shiinaDocs.initializeDocs();
             }
         });
         WebServer.before("/post/*", App::requireSameOrigin);
+        WebServer.before("/videos/*", (req, res) -> {
+            if (!"GET".equals(req.requestMethod())) {
+                requireSameOrigin(req, res);
+            }
+        });
 
         // Support osu-style /mp<id> URLs (no slash)
         WebServer.before("/mp*", (req, res) -> {

@@ -98,14 +98,16 @@
           <a class="nav-link" href="/matches">${t["nav.matches"]}</a>
         </li>
 
-        <#if user??>
-          <li class="nav-item">
-            <a class="nav-link" href="/replays">${t["nav.score_submit"]}</a>
-          </li>
-        </#if>
-
-        <li class="nav-item">
-          <a class="nav-link" href="/analyzer">${t["nav.analyzer"]}</a>
+        <!-- everything about replays in one menu, so the bar fits on smaller screens -->
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle <#if actNav == 97>active</#if>" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+            ${t["nav.replays"]}
+          </a>
+          <ul class="dropdown-menu mt-lg-2 rounded-top-0">
+            <#if videosOn!false><li><a class="dropdown-item" href="/videos">${t["nav.videos"]}</a></li></#if>
+            <li><a class="dropdown-item" href="/analyzer">${t["nav.analyzer"]}</a></li>
+            <#if user??><li><a class="dropdown-item" href="/replays">${t["nav.score_submit"]}</a></li></#if>
+          </ul>
         </li>
 
         <!-- PP Lab dropdown: pp calculator and pp reworks -->

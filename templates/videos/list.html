@@ -1,0 +1,62 @@
+<#include "/assets/base.html">
+<#function pageUrl n><#return "/videos?page=" + n?c + own?then("&mine=1", "") + (q != "")?then("&q=" + q?url, "") + (player != "")?then("&player=" + player?url, "")></#function>
+<div class="container mb-4">
+  <#if error??><div class="alert alert-danger" role="alert">${msg(error)}</div></#if>
+  <div class="card mb-3">
+    <div class="card-body">
+      <div class="d-flex flex-wrap align-items-center gap-2">
+        <h1 class="h4 mb-0 me-auto"><i class="fa-solid fa-film me-2"></i>${t["videos.title"]}</h1>
+        <#if user??>
+          <a class="btn btn-sm <#if own>btn-primary<#else>btn-outline-secondary</#if>" href="/videos<#if !own>?mine=1</#if>">${t["videos.mine"]}</a>
+          <a class="btn btn-sm btn-outline-secondary" href="/videos/settings"><i class="fa-solid fa-sliders me-1"></i>${t["videos.settings"]}</a>
+        </#if>
+      </div>
+      <p class="text-muted mt-2 mb-3">${t["videos.intro"]}</p>
+      <div class="row g-2">
+        <form class="col-md-6 d-flex gap-2" method="get" action="/videos">
+          <#if own><input type="hidden" name="mine" value="1"></#if>
+          <input class="form-control" type="search" name="q" value="${q}" maxlength="60" placeholder="${t["videos.search"]}" aria-label="${t["videos.search"]}">
+          <button class="btn btn-secondary" type="submit" aria-label="${t["videos.search"]}"><i class="fa-solid fa-magnifying-glass"></i></button>
+        </form>
+        <#if user??>
+        <form class="col-md-6 d-flex gap-2" data-turbo="false" method="post" action="/videos/upload" enctype="multipart/form-data" onsubmit="this.querySelector('button').disabled = true">
+          <input class="form-control" type="file" name="replay" accept=".osr" required aria-label="${t["videos.file"]}">
+          <button class="btn btn-primary text-nowrap" type="submit"><i class="fa-solid fa-video me-1"></i>${t["videos.record"]}</button>
+        </form>
+        <#else>
+        <p class="col-md-6 mb-0 align-self-center text-muted"><a href="/login?path=/videos">${t["nav.login"]}</a> ${t["videos.login"]}</p>
+        </#if>
+      </div>
+    </div>
+  </div>
+
+  <#if videos?size == 0>
+    <div class="card"><div class="card-body text-center text-muted py-5">${t[own?then("videos.none_mine", "videos.none")]}</div></div>
+  </#if>
+  <div class="shiina-videos">
+    <#list videos as v>
+    <a class="shiina-video" href="/videos/${v.id}">
+      <span class="shiina-video-cover">
+        <#if v.okladka??><img src="${v.okladka}" alt="" loading="lazy" width="640" height="360"></#if>
+        <#if v.stan != "gotowe"><b class="shiina-video-state">${t["videos.state_" + v.stan]}</b>
+        <#elseif v.dlugosc??><b>${(v.dlugosc / 60)?floor}:${(v.dlugosc % 60)?string("00")}</b></#if>
+        <#if v.pp??><b class="shiina-video-pp">${v.pp?round?c}pp</b></#if>
+      </span>
+      <span class="shiina-video-text">
+        <strong>${v.tytul!"..."}</strong>
+        <span>${v.trudnosc!""}</span>
+        <span>${v.nick} | ${v.celnosc?string("0.00")}% | +${v.mody}<#if v.cheat> | ${t["videos.cheat"]}</#if></span>
+        <span class="text-muted">${t["videos.views"]?replace("{n}", v.odslony?c)}<#if v.koniec??> | <span data-timestamp-format="date" data-timestamp="${(v.koniec * 1000)?long?number_to_datetime?iso_utc}">${(v.koniec * 1000)?long?number_to_date?iso_utc}</span></#if><#if !v.publiczny> | ${t["videos.hidden"]}</#if></span>
+      </span>
+    </a>
+    </#list>
+  </div>
+  <#if pages gt 1>
+  <nav class="d-flex justify-content-center gap-2 mt-4">
+    <#if page gt 1><a class="btn btn-secondary" href="${pageUrl(page - 1)}">${t["videos.newer"]}</a></#if>
+    <span class="align-self-center text-muted">${page} / ${pages}</span>
+    <#if page lt pages><a class="btn btn-secondary" href="${pageUrl(page + 1)}">${t["videos.older"]}</a></#if>
+  </nav>
+  </#if>
+</div>
+<#include "/assets/footer.html">

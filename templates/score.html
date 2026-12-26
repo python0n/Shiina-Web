@@ -57,6 +57,11 @@
                             <i class="fa-solid fa-play me-2"></i><span>${t["score.watch_replay"]}</span>
                         </button>
                         </#if>
+                        <#if canWatch?? && canWatch && canRecord?? && canRecord>
+                        <form data-turbo="false" method="post" action="/videos/score/${score.id?c}" onsubmit="this.querySelector('button').disabled = true">
+                            <button type="submit" class="btn btn-outline-light btn-lg"><i class="fa-solid fa-video me-2"></i>${t["videos.record"]}</button>
+                        </form>
+                        </#if>
                         <#if canAnalyze?? && canAnalyze>
                         <a href="/analyzer/${score.id?c}" class="btn btn-outline-light btn-lg">
                             <i class="fa-solid fa-magnifying-glass-chart me-2"></i>${t["score.analyze"]}

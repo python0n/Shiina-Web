@@ -1,0 +1,70 @@
+<#include "/assets/base.html">
+<div class="container mb-4">
+  <div class="card shiina-video-page">
+    <#if ready>
+    <video controls preload="metadata" playsinline <#if v.okladka??>poster="${v.okladka}"</#if> src="${v.url}"></video>
+    <#else>
+    <div class="shiina-video-wait" id="videoWait" data-id="${v.id}" data-state="${v.stan}"
+         data-queue="${t["videos.wait_queue"]}" data-next="${t["videos.wait_next"]}" data-map="${t["videos.wait_map"]}" data-recording="${t["videos.wait_recording"]}" data-left="${t["videos.wait_left"]}">
+      <#if v.stan == "blad">
+        <i class="fa-solid fa-triangle-exclamation fa-2x mb-3"></i>
+        <p class="mb-0">${msg((v.blad!"")?cap_first + ".")}</p>
+      <#else>
+        <p class="mb-3" id="videoWaitText">${t["videos.wait_map"]}</p>
+        <div class="progress" role="progressbar"><div class="progress-bar" id="videoWaitBar" style="width: ${v.postep?c}%"></div></div>
+      </#if>
+    </div>
+    </#if>
+    <div class="card-body">
+      <h1 class="h4 mb-1">${v.artysta!""}<#if v.tytul??> - ${v.tytul}<#else>${t["videos.replay"]}</#if><#if v.trudnosc??> [${v.trudnosc}]</#if></h1>
+      <p class="mb-3">
+        <#if playerId??><a href="/u/${playerId?c}">${v.nick}</a><#else>${v.nick}</#if>
+        <span class="text-muted">| +${v.mody} | ${v.celnosc?string("0.00")}% | ${v.combo?c}x | <#if v.miss == 0>FC<#else>${v.miss?c} miss</#if><#if v.pp??> | <b>${v.pp?round?c}pp</b></#if><#if v.cheat> | ${t["videos.cheat"]}</#if></span>
+      </p>
+      <div class="d-flex flex-wrap gap-2">
+        <#if ready>
+        <a class="btn btn-primary" download href="${v.url}"><i class="fa-solid fa-download me-2"></i>${t["videos.download"]} (${(v.rozmiar / 1000000)?round} MB)</a>
+        <button class="btn btn-secondary" type="button" data-done="${t["videos.copied"]}" onclick="navigator.clipboard.writeText(location.origin + location.pathname).then(() => this.lastElementChild.textContent = this.dataset.done)"><i class="fa-solid fa-link me-2"></i><span>${t["videos.copy"]}</span></button>
+        </#if>
+        <#if v.id_wyniku?? && v.id_wyniku gt 0 && playerId??><a class="btn btn-secondary" href="/scores/${v.id_wyniku?c}">${t["videos.score"]}</a></#if>
+        <#if mapId??><a class="btn btn-secondary" href="/b/${mapId?c}">${t["videos.map"]}</a></#if>
+        <#if mine && ready>
+        <form data-turbo="false" method="post" action="/videos/${v.id}/show">
+          <input type="hidden" name="public" value="${v.publiczny?then("0", "1")}">
+          <button class="btn btn-outline-secondary" type="submit">${t[v.publiczny?then("videos.hide", "videos.show")]}</button>
+        </form>
+        </#if>
+        <#if canDelete && v.stan != "nagrywa" && v.stan != "mapa">
+        <form data-turbo="false" method="post" action="/videos/${v.id}/delete" onsubmit="return confirm(this.dataset.ask)" data-ask="${t["videos.delete_ask"]}">
+          <button class="btn btn-outline-danger" type="submit">${t["videos.delete"]}</button>
+        </form>
+        </#if>
+      </div>
+      <#if ready>
+      <p class="text-muted small mt-3 mb-0">${t["videos.views"]?replace("{n}", v.odslony?c)} | ${t["videos.until"]} ${(v.wygasa * 1000)?long?number_to_date?iso_utc}<#if !v.publiczny> | ${t["videos.hidden"]}</#if><#if v.uwaga??> | ${msg(v.uwaga)}</#if></p>
+      </#if>
+    </div>
+  </div>
+  <a class="btn btn-link px-0 mt-2" href="/videos">${t["videos.back"]}</a>
+</div>
+<script>
+(function () {
+  const box = document.getElementById("videoWait");
+  if (!box || box.dataset.state === "blad") return;
+  async function look() {
+    if (!document.body.contains(box)) return;
+    try {
+      const s = await (await fetch("/videos/" + box.dataset.id + "/status")).json();
+      if (["gotowe", "blad", "brak"].includes(s.stan)) return location.reload();
+      const text = s.stan === "czeka" ? (s.przed > 1 ? box.dataset.queue.replace("{n}", s.przed) : box.dataset.next)
+        : s.stan === "mapa" ? box.dataset.map
+        : box.dataset.recording.replace("{n}", s.postep) + (s.zostalo && s.postep ? ", " + box.dataset.left.replace("{time}", s.zostalo) : "");
+      document.getElementById("videoWaitText").textContent = text;
+      document.getElementById("videoWaitBar").style.width = s.postep + "%";
+    } catch (e) { /* the next look will tell */ }
+    setTimeout(look, 3000);
+  }
+  look();
+})();
+</script>
+<#include "/assets/footer.html">

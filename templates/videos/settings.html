@@ -1,0 +1,56 @@
+<#include "/assets/base.html">
+<div class="container mb-4">
+  <#if error??><div class="alert alert-danger" role="alert">${msg(error)}</div></#if>
+  <#if saved><div class="alert alert-success" role="alert">${t["videos.saved"]}</div></#if>
+  <div class="card mb-3">
+    <div class="card-body">
+      <h1 class="h4 mb-2"><i class="fa-solid fa-sliders me-2"></i>${t["videos.settings_title"]}</h1>
+      <p class="mb-0 text-muted">${t["videos.settings_intro"]} <#if fromGame>${t["videos.from_game"]}<#else>${t["videos.from_game_how"]}</#if></p>
+    </div>
+  </div>
+  <form data-turbo="false" method="post" action="/videos/settings" id="videoSettings">
+    <div class="card mb-3"><div class="card-body">
+      <h2 class="h5">${t["videos.skin"]}</h2>
+      <select class="form-select" name="skin" aria-label="${t["videos.skin"]}">
+        <option value="default" <#if skin == "default">selected</#if>>${t["videos.skin_default"]}</option>
+        <#list skins as s><option value="${s.id}" <#if skin == s.id>selected</#if>>${s.name}<#if s.game> (${t["videos.skin_game"]})<#elseif s.from != ""> (${s.from})</#if></option></#list>
+      </select>
+    </div></div>
+    <div class="shiina-video-options">
+      <#list groups as g>
+      <fieldset class="card"><div class="card-body">
+        <legend class="h5">${g.name}</legend>
+        <#list g.options as o>
+          <#if o.type == "bool">
+          <label class="shiina-video-option"><span>${o.name}</span><input class="form-check-input" type="checkbox" name="${o.key}" value="1" <#if o.on>checked</#if>></label>
+          <#elseif o.type == "number">
+          <label class="shiina-video-option"><span>${o.name}</span><output>${o.value?c}</output><input class="form-range" type="range" name="${o.key}" min="${o.min?c}" max="${o.max?c}" value="${o.value?c}" oninput="this.previousElementSibling.value = this.value"></label>
+          <#else>
+          <label class="shiina-video-option"><span>${o.name}</span><select class="form-select form-select-sm" name="${o.key}"><#list o.choices as value, name><option value="${value}" <#if value == o.value>selected</#if>>${name}</option></#list></select></label>
+          </#if>
+        </#list>
+      </div></fieldset>
+      </#list>
+    </div>
+  </form>
+  <div class="d-flex flex-wrap gap-2 my-3">
+    <button class="btn btn-primary" type="submit" form="videoSettings">${t["videos.save"]}</button>
+    <form data-turbo="false" method="post" action="/videos/settings/reset" onsubmit="return confirm(this.dataset.ask)" data-ask="${t["videos.reset_ask"]}"><button class="btn btn-outline-secondary" type="submit">${t["videos.reset"]}</button></form>
+    <a class="btn btn-link" href="/videos">${t["videos.back"]}</a>
+  </div>
+  <div class="card"><div class="card-body">
+    <h2 class="h5">${t["videos.skins_mine"]}</h2>
+    <p class="text-muted">${t["videos.skins_intro"]}</p>
+    <#list skins?filter(s -> s.mine) as s>
+    <form class="d-flex align-items-center gap-2 mb-2" data-turbo="false" method="post" action="/videos/skins/delete">
+      <input type="hidden" name="id" value="${s.id}"><span class="me-auto">${s.name}<#if s.game> <span class="text-muted">(${t["videos.skin_game"]})</span></#if></span>
+      <button class="btn btn-sm btn-outline-danger" type="submit">${t["videos.delete"]}</button>
+    </form>
+    </#list>
+    <form class="d-flex gap-2 mt-3" data-turbo="false" method="post" action="/videos/skins" enctype="multipart/form-data" onsubmit="this.querySelector('button').disabled = true">
+      <input class="form-control" type="file" name="skin" accept=".osk" required aria-label="${t["videos.skin"]}">
+      <button class="btn btn-secondary text-nowrap" type="submit">${t["videos.skin_add"]}</button>
+    </form>
+  </div></div>
+</div>
+<#include "/assets/footer.html">

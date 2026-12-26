@@ -45,6 +45,13 @@ public class AccountDeletion {
         UserInfoObject userInfo = new UserInfoObject(userId);
         new OnAccountDeletionEvent(userInfo).callListeners();
         App.jedisPool.del("shiina:user:" + userId);
+        if (dev.osunolimits.modules.videos.Recorder.available()) {
+            try {
+                dev.osunolimits.modules.videos.Recorder.reset(userId, true);
+            } catch (dev.osunolimits.modules.videos.Recorder.RecorderException e) {
+                logger.warn("Videos of {} were not deleted: {}", userId, e.getMessage());
+            }
+        }
 
         try {
             // files on disk: avatar, replays of the player's scores, pending replays

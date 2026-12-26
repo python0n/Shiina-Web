@@ -25,7 +25,8 @@ Serwer zbiera tylko to, czego potrzebuje do działania i pilnowania [regulaminu]
 | Pojedynki TSG!tilt: z kim grałeś, na jakich mapach i z jakim wynikiem | Historia pojedynków i postęp z tsgsamą |
 | Avatar, baner, opis profilu, nick Discorda (jeśli go podasz) | Profil |
 | Które konto Discord należy do którego gracza, jeśli je połączysz przyciskiem bota | Komendy bota bez wpisywania nicku i pingi za zabrane #1. `=unlink` u bota to usuwa. |
-| Replaye wysłane do bota na Discordzie, żeby zrobił z nich film, Twoje ustawienia filmów i dodane skiny | Nagranie filmu. Replay jest kasowany zaraz po nagraniu, film po 7 dniach. Obejrzy go każdy, kto ma link. Skin zostaje, dopóki go nie usuniesz, i każdy może go użyć. |
+| Replaye wysłane na stronę albo do bota na Discordzie, żeby powstał z nich film, Twoje ustawienia filmów i dodane skiny | Nagranie filmu. Replay jest kasowany zaraz po nagraniu, film po 7 dniach. Film jest na [liście na stronie](/videos), chyba że wyłączysz to w ustawieniach filmów, wtedy zobaczą go tylko osoby z linkiem. Skin zostaje, dopóki go nie usuniesz, i każdy może go użyć. |
+| Skin i ustawienia gry (przyciemnienie, głośność, kursor i tym podobne), tylko gdy naciśniesz przycisk w ustawieniach TSG Lazer | Żeby Twoje filmy wyglądały jak Twoja gra. Tego skina nie może użyć nikt inny. |
 | Komentarze i wiadomości prywatne | Komentarze na stronie, dostarczanie wiadomości, historia rozmów w czacie na stronie |
 | Ostatnie wiadomości z kanałów publicznych (7 dni) | Historia kanałów w czacie na stronie |
 | Czat meczów multiplayer | Historia meczu, widoczna tylko dla obsługi |

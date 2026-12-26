@@ -39,7 +39,15 @@
     <meta property="og:title" content="${seo.title}">
     <meta name="twitter:title" content="${seo.title}">
     <meta name="robots" content="index, follow">
+    <#if ogVideo??>
+    <meta property="og:type" content="video.other" />
+    <meta property="og:video" content="${ogVideo}">
+    <meta property="og:video:type" content="video/mp4">
+    <meta property="og:video:width" content="1280">
+    <meta property="og:video:height" content="720">
+    <#else>
     <meta property="og:type" content="website" />
+    </#if>
     <meta property="og:site_name" content="${(t["seo.site_name"]!"{server}")?replace("{server}", (c.serverName)!"osu!")}">
     <meta name="twitter:card" content="summary">
     <!-- <meta property="og:url" content="" />
