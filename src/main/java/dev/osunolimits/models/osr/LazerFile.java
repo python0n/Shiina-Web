@@ -15,7 +15,7 @@ import dev.osunolimits.utils.osu.LazerMods;
 public final class LazerFile {
 
     /** mods of TSG!cheat; a play with any of them belongs to the cheat rankings */
-    private static final List<String> CHEATS = List.of("AA", "RXC", "TW", "HDR", "FLR", "ARC", "SSC", "ADC", "CAS");
+    private static final List<String> CHEATS = List.of("AA", "RXC", "TW", "HDR", "FLR", "ARC", "SSC", "ADC", "CAS", "CGD");
 
     private LazerFile() {}
 

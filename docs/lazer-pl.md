@@ -90,7 +90,7 @@ osu!:
 Timewarp, Hidden Remover i Flashlight Remover są też w pozostałych trybach. Do tego:
 
 - **osu!taiko** - Relax Cheat i **Scroll Speed Changer** (własna prędkość nut).
-- **osu!catch** - **Auto Dash** (gra sama włącza dash), **Catch Assist** (pomaga łapać: hamulec, magnes albo szerszy talerz) i AR Changer. Magnes wie, gdzie stanąć, żeby złapać też całą ścianę owoców, i pomaga tam zostać, ale dojść musisz sam. AR nie ma dla niego znaczenia.
+- **osu!catch** - **Auto Dash** (gra sama włącza dash), **Catch Assist** (pomaga łapać: hamulec, magnes albo szerszy talerz) i AR Changer. Magnes wie, gdzie stanąć, żeby złapać też całą ścianę owoców, i pomaga tam zostać, ale dojść musisz sam. AR nie ma dla niego znaczenia. **Catch Guide** pokazuje strzałkami, gdzie zaraz jechać: gdy strzałka spadnie do kreski nad talerzem, czas na ruch. Sam niczego nie rusza, więc dobrze się na nim uczy map.
 - **osu!mania** - Relax Cheat: każdy klawisz jest dobry. Możesz ustawić, czy jeden klawisz trafia cały akord.
 
 pp liczy się tak, jakby cheatów nie było. Takie wyniki mają osobne [rankingi](/leaderboard?mode=12) i zakładki na profilu, obok Relax i AutoPilot: **Cheat** i **Cheat + Relax** (cheaty razem ze zwykłym modem Relax). Do zwykłych trybów i medali nie trafiają nigdy. Zasady są w [regulaminie](/docs/rules#tsgcheat).

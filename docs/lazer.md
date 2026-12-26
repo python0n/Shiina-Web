@@ -90,7 +90,7 @@ osu!:
 Timewarp, Hidden Remover and Flashlight Remover are in the other modes too. Besides them:
 
 - **osu!taiko**: Relax Cheat and **Scroll Speed Changer** (your own speed of the notes).
-- **osu!catch**: **Auto Dash** (the game dashes for you), **Catch Assist** (helps to catch: a brake, a magnet or a wider plate) and AR Changer. The magnet knows where to stand to catch even a whole wall of fruit and helps you to stay there, but you have to go there yourself. AR does not matter to it.
+- **osu!catch**: **Auto Dash** (the game dashes for you), **Catch Assist** (helps to catch: a brake, a magnet or a wider plate) and AR Changer. The magnet knows where to stand to catch even a whole wall of fruit and helps you to stay there, but you have to go there yourself. AR does not matter to it. **Catch Guide** shows with arrows where to go next: when an arrow falls to the line above the plate, it is time for the movement. It never moves the plate, so it is good for learning maps.
 - **osu!mania**: Relax Cheat, every key is the right one. You can choose whether one key hits a whole chord.
 
 pp is counted as if there were no cheats. These scores have [rankings](/leaderboard?mode=12) and profile tabs of their own, next to Relax and AutoPilot: **Cheat** and **Cheat + Relax** (cheats together with the normal Relax mod). They never go to the normal modes or medals. The rules are [here](/docs/rules#tsgcheat).
