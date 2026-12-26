@@ -1,0 +1,75 @@
+
+<#include "assets/base.html">
+<div class="container">
+    <div class="card w-100">
+        <div class="bg-secondary border-0 card-header text-body d-flex justify-content-between align-items-center py-4">
+            <span class="h1 fw-bold mb-0">${t["2fa.title"]}</span>
+        </div>
+        <div class="card-body bg-body px-4">
+            <#if error??>
+                <div data-turbo-temporary class="alert alert-danger" role="alert">${msg(error)}</div>
+            </#if>
+
+            <#if step == "setup">
+                <p>${t["2fa.setup_intro"]}</p>
+                <ol>
+                    <li>${t["2fa.setup_app"]}</li>
+                    <li>${t["2fa.setup_scan"]}</li>
+                    <li>${t["2fa.setup_code"]}</li>
+                </ol>
+                <div class="d-flex flex-wrap gap-4 align-items-center my-3">
+                    <div class="rounded overflow-hidden" style="line-height:0">${qr?no_esc}</div>
+                    <div>
+                        <p class="mb-1">${t["2fa.setup_same_phone"]}</p>
+                        <p><a class="btn btn-secondary" href="${link}">${t["2fa.setup_open_app"]}</a></p>
+                        <p class="mb-1">${t["2fa.setup_by_hand"]}</p>
+                        <code class="user-select-all" style="font-size:1.05rem">${secret}</code>
+                    </div>
+                </div>
+                <form data-turbo="false" method="post" action="/2fa/setup" autocomplete="off">
+                    <input type="hidden" name="path" value="${path}">
+                    <div class="form-group mb-3">
+                        <label for="tf-password">${t["auth.password"]}</label>
+                        <input id="tf-password" required name="password" type="password" class="form-control" autocomplete="current-password">
+                    </div>
+                    <div class="form-group mb-3">
+                        <label for="tf-code">${t["2fa.code"]}</label>
+                        <input id="tf-code" required name="code" class="form-control" inputmode="numeric" autocomplete="one-time-code" maxlength="7" placeholder="123 456">
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-lg">${t["2fa.turn_on"]}</button>
+                </form>
+            <#elseif step == "done">
+                <div class="alert alert-success" role="alert">${t["2fa.done"]}</div>
+                <h2 class="h4">${t["2fa.recovery_title"]}</h2>
+                <p>${t["2fa.recovery_text"]}</p>
+                <pre class="user-select-all bg-body-tertiary rounded p-3" style="font-size:1.05rem"><#list recovery as code>${code}
+</#list></pre>
+                <a class="btn btn-primary btn-lg" href="${path}">${t["2fa.saved_them"]}</a>
+            <#elseif step == "code">
+                <p>${t["2fa.code_text"]}</p>
+                <form data-turbo="false" method="post" action="/2fa/code">
+                    <input type="hidden" name="path" value="${path}">
+                    <div class="form-group mb-3">
+                        <label for="tf-code">${t["2fa.code"]}</label>
+                        <input id="tf-code" required autofocus name="code" class="form-control" autocomplete="one-time-code" maxlength="20" placeholder="123 456">
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-lg">${t["2fa.enter"]}</button>
+                </form>
+                <p class="mt-4 mb-0 text-muted">${t["2fa.lost"]}</p>
+            <#else>
+                <p>${t["2fa.is_on"]?replace("{n}", recoveryLeft)}</p>
+                <a class="btn btn-primary mb-4" href="${path}">${t["2fa.to_panel"]}</a>
+                <h2 class="h4">${t["2fa.off_title"]}</h2>
+                <p>${t["2fa.off_text"]}</p>
+                <form data-turbo="false" method="post" action="/2fa/off">
+                    <div class="form-group mb-3">
+                        <label for="tf-code">${t["2fa.code"]}</label>
+                        <input id="tf-code" required name="code" class="form-control" autocomplete="one-time-code" maxlength="20" placeholder="123 456">
+                    </div>
+                    <button type="submit" class="btn btn-danger">${t["2fa.turn_off"]}</button>
+                </form>
+            </#if>
+        </div>
+    </div>
+</div>
+<#include "assets/footer.html">

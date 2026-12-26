@@ -98,6 +98,7 @@ import dev.osunolimits.routes.get.MatchView;
 import dev.osunolimits.routes.get.Analyzer;
 import dev.osunolimits.routes.get.Training;
 import dev.osunolimits.routes.get.MatchList;
+import dev.osunolimits.routes.get.auth.TwoFactorPage;
 import dev.osunolimits.routes.get.auth.Login;
 import dev.osunolimits.routes.get.auth.Register;
 import dev.osunolimits.routes.get.clans.Clan;
@@ -303,6 +304,10 @@ shiinaDocs.initializeDocs();
         // The admin panel changes state with plain GET links too, so it only
         // accepts requests from this site itself, not from other subdomains.
         WebServer.before("/ap/*", App::requireSameOrigin);
+        // a code from the phone before anything in the panel
+        WebServer.before("/ap/*", dev.osunolimits.modules.utils.TwoFactor::guard);
+        WebServer.before("/api/v1/get_ap_players", dev.osunolimits.modules.utils.TwoFactor::guard);
+        WebServer.before("/2fa/*", App::requireSameOrigin);
         // read-only API calls may come from the other taksiegra subdomains,
         // anything that changes data only from this site
         WebServer.before("/api/v1/*", (req, res) -> {
@@ -328,6 +333,11 @@ shiinaDocs.initializeDocs();
                 spark.Spark.halt();
             }
         });
+
+        WebServer.get("/2fa", new TwoFactorPage(TwoFactorPage.Action.SHOW));
+        WebServer.post("/2fa/setup", new TwoFactorPage(TwoFactorPage.Action.SETUP));
+        WebServer.post("/2fa/code", new TwoFactorPage(TwoFactorPage.Action.CODE));
+        WebServer.post("/2fa/off", new TwoFactorPage(TwoFactorPage.Action.OFF));
 
         WebServer.get("/settings", new Settings());
 
