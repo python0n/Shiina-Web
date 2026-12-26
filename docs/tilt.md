@@ -1,0 +1,109 @@
+placeholder
+icon:fa-solid fa-fire
+route:tilt
+krz  :TSG!tilt
+title:TSG!tilt
+navbar:true
+footer:true
+behindLogin:false
+
+TSG!tilt is a duel of nerves in [TSG Lazer](/docs/lazer). Three maps lie face down on the table. Hard maps and misses raise your tilt, and whoever reaches their limit first loses. Everybody gets maps of their own level, so a weaker player has a chance too.
+
+In the game: **Play**, then **tilt**. You can look for an opponent or play with tsgsama. Stable does not have this mode.
+
+## A round
+
+1. **You see the powers of three maps**, from 1 (a stroll) to 9 (a wall). The challenger takes them or asks for other ones. The first change in a round is free, the second costs a token, the third two and so on.
+2. **The maps go face down** and are shuffled. Nobody knows which one is which.
+3. **The challenger plays cards**, as many as they like, then takes one map and plays it. The opponent watches live.
+4. **The boss does the same** with the two maps that are left.
+5. When somebody goes over their limit, the round ends and they lose. When both do it in the same round, it is a draw: the tilt of both goes down and you play on.
+
+A duel usually takes about 11 short maps (30 to 75 seconds), which is a quarter of an hour. The server draws who is the boss, and in duels with tsgsama it is always her.
+
+## How much tilt a map gives
+
+- **The power of the map**, the number on its card.
+- **1 point for each percent of missed notes**, at most 10.
+- **Without a single miss** the power counts as half.
+- **A breather** (power -3) takes tilt away instead.
+
+It is an ordinary play: the score counts for rankings and your profile like any other. Running out of health does not end the map, but the score gets grade F. There is no pausing and no retrying. When you leave halfway, the rest of the notes count as missed.
+
+The limit is 40 at the start.
+
+## Tokens
+
+You start with two. Each map gives you one, a map with power 6 or more another one, and playing without a miss one more. You spend them on other maps and on swapping a rule (2 tokens).
+
+## Cards
+
+You get a card after each map, and after strong maps the better ones come more often. You can hold four, and for each one over that you get a token. **The more tilted you are, the stronger your cards:** from 14 they work on the second level and from 27 on the third.
+
+| Card | What it does (level 1 / 2 / 3) |
+|---|---|
+| Peek | Shows the power of one covered map. On higher levels with a 40% / 80% chance of another one too |
+| Two at once | You play two maps in a row and the opponent gets what is left. With a 10% / 25% / 50% chance the first one gives half of its tilt |
+| Deep breath | Takes away 6 / 8 / 10 tilt, but your limit falls by 3 for good |
+| Now you see me | The next map of the opponent is with Hidden |
+| Small circles | The next map of the opponent is with Hard Rock. Works from 14 tilt |
+| Coin toss | Turns one map into a breather or into a wall, nobody knows which |
+| Smash | Breaks one map and you don't play in this round |
+| Encore | With a 50% / 65% / 80% chance the opponent plays both maps you leave. Works from 8 tilt |
+| Hype | Multiplies the power of one map by 2 / 2.5 / 3. Works from 8 tilt |
+| Warm hands | Every map gives you 1 / 2 / 3 less tilt until the end of the duel |
+| New hand | Swaps the rest of your cards for random ones |
+| Your problem | The tilt of your next map goes to the opponent. Works when you are at most 6 / 8 / 10 away from your limit |
+
+## Silly rules
+
+Every second round the boss makes up a new rule: they choose one of two drawn for them. The challenger can agree or pay to have it swapped for another one. From the fourth round two of them work at once.
+
+| Rule | What it changes |
+|---|---|
+| Double | The power of every map counts twice, and so do tokens |
+| Lights out | Everything is with Flashlight |
+| Backwards | The more you miss, the less tilt, but you have to survive the map |
+| Exactly 3 misses | Three misses are perfect, each one more or less is 2 tilt |
+| Breather | One of the maps takes tilt away |
+| No mercy | Only maps with power 5 and more |
+| Card tax | Every card costs a token |
+| Shuffled cards | The cards of the challenger turn into random ones |
+| Sulking | The boss takes the easiest map off the table |
+| Last call | The boss loses only when 5 over the limit |
+| Brain lag | The challenger needs 10 more tilt for every card |
+| Shaky hands | One card of the challenger is gone, and for three rounds each map gives them 2 more tilt |
+| I like it hard | The power of a map calms the boss down instead |
+| Coward tax | When the challenger doesn't take a stronger map than the boss, their limit falls by 4 |
+| All or nothing | Only breathers and walls |
+
+## tsgsama and the ghosts
+
+Duels with tsgsama have four levels. Three wins take you to the next one, and her limit grows: 32, 40, 48 and 58.
+
+You start with the first five cards of the table. After each win **ghosts of wasted notes** fly out of her, and you can keep one of three for good:
+
+| Ghost | What it gives |
+|---|---|
+| Ghost of the Full Combo | the card Coin toss |
+| Ghost of the Retry | the card Smash |
+| Ghost of AFK | the card Encore |
+| Ghost of the Farm | the card Hype |
+| Ghost of the Energy Drink | the card Warm hands |
+| Ghost of the Sniper | the card New hand |
+| Ghost of the Choke | the card Your problem |
+| Ghost of the Old Player | stronger basic cards |
+| Ghost of Eight Hours of Sleep | a limit bigger by 2 |
+
+The same ghost taken again makes its card stronger, up to the third level.
+
+tsgsama is still learning to play and misses a lot. That is why her misses are compared with how she usually does: a play which is good for her gives little tilt, and one which is bad for her a lot.
+
+In duels between players ghosts change nothing. You both have all the cards from the start.
+
+## Good to know
+
+- You have 30 to 60 seconds for a choice. After that the server chooses for you, and after three such moves in a row you lose.
+- Maps are downloaded by themselves, for you and for the one who watches.
+- Leaving the table means losing.
+- Your level comes from the maps you have been passing cleanly.

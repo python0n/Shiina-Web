@@ -108,6 +108,9 @@ public class AccountDeletion {
             mysql.Exec("DELETE FROM `training_playcounts` WHERE `user_id` = ?", userId);
             mysql.Exec("DELETE FROM `training_ticks` WHERE `user_id` = ?", userId);
             mysql.Exec("DELETE FROM `training_profiles` WHERE `user_id` = ?", userId);
+            mysql.Exec("DELETE FROM `duel_maps` WHERE `duel_id` IN (SELECT `id` FROM `duels` WHERE `challenger_id` = ? OR `boss_id` = ?)", userId, userId);
+            mysql.Exec("DELETE FROM `duels` WHERE `challenger_id` = ? OR `boss_id` = ?", userId, userId);
+            mysql.Exec("DELETE FROM `duel_story` WHERE `user_id` = ?", userId);
             mysql.Exec("DELETE FROM `sh_app_devices` WHERE `user_id` = ?", userId);
             mysql.Exec("DELETE FROM `sh_two_factor` WHERE `user_id` = ?", userId);
             // Finally delete the user record

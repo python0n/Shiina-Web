@@ -62,6 +62,10 @@ Zapisuje się wynik z każdym modem lazera. Rankingowe są mody ze stable, Class
 
 W menu wybierz Multi. Nowy pokój jest na początku **wspólny ze stable**: gracze obu gier go widzą, grają w nim razem i mają jeden czat, działają też komendy `!mp`. Taki pokój ma do 16 miejsc, jedną mapę naraz i mody ze stable, a gra się na punkty (Head To Head albo Team VS). Gdy przy tworzeniu wybierzesz coś, co ma tylko lazer, np. własne tempo, inny mod, freestyle albo wspólną playlistę, pokój sam przestaje być wspólny, a gra pisze dlaczego. „Shared with stable” możesz też wyłączyć ręcznie. Taki pokój ma wszystko, co potrafi lazer, także więcej graczy, odliczanie i oglądanie całego meczu. W pokoju, który już jest wspólny, można wybrać tylko mody ze stable. Pokoje założone w stable są na tej samej liście. Do pokoi Tag i z innym warunkiem wygranej wejdzie tylko stable. Wyniki z pokoi zapisują się jak każde inne, a rozegrane mecze są na stronie w [Meczach multiplayer](/matches). Modów TSG!cheat w multi nie ma.
 
+## TSG!tilt
+
+Pojedynek na trzy zakryte mapy, z graczem albo z tsgsamą. Kto pierwszy straci nerwy, ten przegrywa. Zasady, karty i duszki są opisane [tutaj](/docs/tilt).
+
 ## TSG!cheat
 
 Cheaty włączasz w wyborze modów. Są w osobnej grupie i działają w każdym trybie, każdy ma swój zestaw.
