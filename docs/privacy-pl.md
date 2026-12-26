@@ -33,6 +33,7 @@ Serwer zbiera tylko to, czego potrzebuje do działania i pilnowania [regulaminu]
 | Zgłoszenia graczy i komentarzy z TSG Lazer | Rozpatruje je obsługa |
 | Błędy TSG Lazer: opis błędu, wersja gry, system, mapa, mody i ostatnie linie logu gry | Naprawianie gry. Gra wysyła je sama, gdy coś się zepsuje. Nazwa twojego folderu użytkownika jest usuwana, zanim raport opuści komputer. |
 | Powiadomienia (np. o zaakceptowanym replayu albo zabranym #1) | Dzwonek na stronie |
+| Identyfikator telefonu nadany przez Google, jeśli zalogujesz się w aplikacji TSG na Androida | Powiadomienia na telefon. Znika, gdy się w niej wylogujesz, usuniesz konto albo telefon przestanie je odbierać. |
 | Adres IP i wersja klienta przy logowaniu z gry (z ostatnich 90 dni) | Bezpieczeństwo i wykrywanie nadużyć |
 | Skróty identyfikatorów sprzętu wysyłane przez klienta osu! (karty sieciowej, dysku, instalacji) | Wykrywanie niezgłoszonych drugich kont. Serwer dostaje tylko skróty (hashe), nie same numery. |
 | Adres IP, przeglądarka i przybliżony kraj przy logowaniu na stronę | Lista aktywnych sesji w ustawieniach konta |
@@ -62,6 +63,7 @@ Nie ma ciasteczek reklamowych ani śledzących, dlatego strona nie pokazuje bane
 - **DB-IP** - kraj na podstawie adresu IP serwer sprawdza w ich bazie, która leży na serwerze taksiegra, więc twój adres nie jest nigdzie wysyłany. Baza: [IP Geolocation by DB-IP](https://db-ip.com), licencja CC BY 4.0.
 - **Brevo** - wysyła maile z resetem hasła i potwierdzeniem zmiany hasła. Dostaje twój adres e-mail, nick i treść maila.
 - **osu! (ppy.sh)** - okładki i podglądy muzyki map na stronie i w TSG Lazer ładują się prosto z serwerów osu!, więc widzą one twój adres IP.
+- **Google (Firebase)** - tylko w aplikacji TSG na Androida. Przez ich serwery telefon dostaje sygnał, że jest coś nowego. W sygnale jest sam rodzaj powiadomienia, a treść aplikacja pobiera prosto z taksiegra.
 - **YouTube** - filmy, które gracze wstawiają na swoje strony profilu, ładują się z serwerów YouTube (youtube-nocookie.com). Gdy oglądasz taki profil, YouTube widzi twój adres IP.
 
 ## Twoje dane

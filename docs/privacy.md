@@ -33,6 +33,7 @@ The server only collects what it needs to run and to enforce the [rules](/docs/r
 | Reports of players and comments from TSG Lazer | Reviewed by the staff |
 | TSG Lazer errors: description of the error, game version, system, map, mods and the last lines of the game log | Fixing the game. The game sends them on its own when something breaks. The name of your user folder is removed before a report leaves your computer. |
 | Notifications (e.g. an accepted replay or a lost #1) | The bell on the website |
+| Identifier of your phone given by Google, if you log in in the TSG app for Android | Notifications on the phone. It disappears when you log out there, delete your account or the phone stops receiving them. |
 | IP address and client version when you log in from the game (last 90 days) | Security and abuse detection |
 | Hashes of hardware identifiers sent by the osu! client (network adapter, disk, installation) | Detecting undeclared second accounts. The server only receives hashes, never the raw values. |
 | IP address, browser and approximate country when you log in on the website | The active sessions list in your account settings |
@@ -62,6 +63,7 @@ There are no advertising or tracking cookies, which is why there is no cookie ba
 - **DB-IP**: the server looks up your country from your IP address in their database, which is stored on the taksiegra server, so your address isn't sent anywhere. Database: [IP Geolocation by DB-IP](https://db-ip.com), licensed under CC BY 4.0.
 - **Brevo**: sends the password reset and password changed e-mails. It receives your e-mail address, username and the e-mail itself.
 - **osu! (ppy.sh)**: map covers and music previews on the website and in TSG Lazer load straight from the osu! servers, so they see your IP address.
+- **Google (Firebase)**: only in the TSG app for Android. Their servers pass a signal to the phone that there is something new. The signal holds only the kind of notification, and the app takes the text straight from taksiegra.
 - **YouTube**: videos that players put on their profile pages load from YouTube's servers (youtube-nocookie.com). When you view such a profile, YouTube sees your IP address.
 
 ## Your data
