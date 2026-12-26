@@ -25,7 +25,7 @@ The server only collects what it needs to run and to enforce the [rules](/docs/r
 | TSG!tilt duels: who you played with, on which maps and with what result | History of duels and progress with tsgsama |
 | Avatar, banner, profile page, Discord name (if you add it) | Your profile |
 | Which Discord account belongs to which player, if you link them with the bot's button | Bot commands without typing a username and pings for a taken #1. `=unlink` in the bot removes it. |
-| Replays you send to the website or the Discord bot to get a video, your video settings and skins you add | Recording the video. The replay is deleted right after that, the video after 7 days. The video is on the [list on the website](/videos), unless you turn that off in the settings of videos, then only those with the link can see it. A skin stays until you remove it and everybody can use it. |
+| Replays you send to the website or the Discord bot to get a video, your video settings and skins you add | Recording the video. The replay is deleted right after that, the video after 30 days. The video is on the [list on the website](/videos), unless you turn that off in the settings of videos, then only those with the link can see it. A skin stays until you remove it and everybody can use it. |
 | Skin and settings of the game (dim, volume, cursor and so on), only when you press the button in the settings of TSG Lazer | So that your videos look like your game. Nobody else can use this skin. |
 | Comments and private messages | Comments on the website, delivering messages, conversation history in the website chat |
 | Latest messages of public channels (7 days) | Channel history in the website chat |
