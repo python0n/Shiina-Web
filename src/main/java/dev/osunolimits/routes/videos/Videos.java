@@ -8,6 +8,7 @@ import java.util.HashMap;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 
@@ -127,6 +128,30 @@ public abstract class Videos extends Shiina {
         return out;
     }
 
+    /** What a player did, in one line, for previews of links to a video. */
+    static String preview(Map<String, Object> v) {
+        List<String> parts = new ArrayList<>();
+        if (v.get("celnosc") instanceof Double accuracy) {
+            parts.add(String.format(Locale.ROOT, "%.2f%%", accuracy));
+        }
+        if (v.get("combo") instanceof Double combo) {
+            parts.add(combo.intValue() + "x");
+        }
+        if (v.get("miss") instanceof Double misses) {
+            parts.add(misses == 0 ? "FC" : misses.intValue() + " miss");
+        }
+        if (v.get("pp") instanceof Double pp) {
+            parts.add(Math.round(pp) + "pp");
+        }
+        if (v.get("dlugosc") instanceof Double length) {
+            parts.add(String.format(Locale.ROOT, "%d:%02d", length.intValue() / 60, length.intValue() % 60));
+        }
+        if (v.get("mapper") instanceof String mapper) {
+            parts.add("map by " + mapper);
+        }
+        return String.join(" | ", parts);
+    }
+
     /** Names of players whose profiles nobody can see. Their videos are not on the list either. */
     static Set<String> hidden(MySQL mysql, List<JsonObject> videos) throws Exception {
         Set<String> names = new HashSet<>();
@@ -206,10 +231,14 @@ public abstract class Videos extends Shiina {
             SEOBuilder seo = new SEOBuilder(v.get("nick") + " - " + v.getOrDefault("tytul", "replay"),
                     v.getOrDefault("artysta", "") + " - " + v.getOrDefault("tytul", "") + " [" + v.getOrDefault("trudnosc", "") + "] +" + v.get("mody"),
                     String.valueOf(v.getOrDefault("okladka", "")));
-            shiina.data.put("seo", seo);
             if (ready) {
+                // the preview of the link on Discord and other sites
+                seo.setTitle(v.get("nick") + " | " + v.getOrDefault("artysta", "") + " - " + v.getOrDefault("tytul", "") + " [" + v.getOrDefault("trudnosc", "") + "] +" + v.get("mody"));
+                seo.setDescription(preview(v));
+                shiina.data.put("ogUrl", App.env.get("DOMAIN") + "/videos/" + v.get("id"));
                 shiina.data.put("ogVideo", v.get("url"));
             }
+            shiina.data.put("seo", seo);
             return renderTemplate("videos/video.html", shiina, res, req);
         }
     }

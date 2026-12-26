@@ -41,7 +41,10 @@
     <meta name="robots" content="index, follow">
     <#if ogVideo??>
     <meta property="og:type" content="video.other" />
+    <meta property="og:url" content="${ogUrl!""}">
     <meta property="og:video" content="${ogVideo}">
+    <meta property="og:video:url" content="${ogVideo}">
+    <meta property="og:video:secure_url" content="${ogVideo}">
     <meta property="og:video:type" content="video/mp4">
     <meta property="og:video:width" content="1280">
     <meta property="og:video:height" content="720">
@@ -49,7 +52,13 @@
     <meta property="og:type" content="website" />
     </#if>
     <meta property="og:site_name" content="${(t["seo.site_name"]!"{server}")?replace("{server}", (c.serverName)!"osu!")}">
+    <#if ogVideo??>
+    <meta property="og:image:width" content="640">
+    <meta property="og:image:height" content="360">
+    <meta name="theme-color" content="#f0a500">
+    <#else>
     <meta name="twitter:card" content="summary">
+    </#if>
     <!-- <meta property="og:url" content="" />
     <meta name="twitter:url" content="" />
     <link rel="canonical" href=""/> -->
