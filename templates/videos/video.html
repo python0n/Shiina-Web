@@ -19,7 +19,7 @@
       <h1 class="h4 mb-1">${v.artysta!""}<#if v.tytul??> - ${v.tytul}<#else>${t["videos.replay"]}</#if><#if v.trudnosc??> [${v.trudnosc}]</#if></h1>
       <p class="mb-3">
         <#if playerId??><a href="/u/${playerId?c}">${v.nick}</a><#else>${v.nick}</#if>
-        <span class="text-muted">| +${v.mody} | ${v.celnosc?string("0.00")}% | ${v.combo?c}x | <#if v.miss == 0>FC<#else>${v.miss?c} miss</#if><#if v.pp??> | <b>${v.pp?round?c}pp</b></#if><#if v.cheat> | ${t["videos.cheat"]}</#if></span>
+        <span class="text-muted">| <#if v.gwiazdki??>${v.gwiazdki?string("0.00")}&#9733; | </#if>+${v.mody} | ${v.celnosc?string("0.00")}% | ${v.combo?c}x | <#if v.miss == 0>FC<#else>${v.miss?c} miss</#if><#if v.pp??> | <b>${v.pp?round?c}pp</b></#if><#if v.cheat> | ${t["videos.cheat"]}</#if></span>
       </p>
       <div class="d-flex flex-wrap gap-2">
         <#if ready>

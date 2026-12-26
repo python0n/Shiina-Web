@@ -43,9 +43,9 @@
         <#if v.pp??><b class="shiina-video-pp">${v.pp?round?c}pp</b></#if>
       </span>
       <span class="shiina-video-text">
-        <strong>${v.tytul!"..."}</strong>
+        <strong><#if v.artysta??>${v.artysta} - </#if>${v.tytul!"..."}</strong>
         <span>${v.trudnosc!""}</span>
-        <span>${v.nick} | ${v.celnosc?string("0.00")}% | +${v.mody}<#if v.cheat> | ${t["videos.cheat"]}</#if></span>
+        <span>${v.nick} | <#if v.gwiazdki??>${v.gwiazdki?string("0.00")}&#9733; | </#if>${v.celnosc?string("0.00")}% | +${v.mody}<#if v.cheat> | ${t["videos.cheat"]}</#if></span>
         <span class="text-muted">${t["videos.views"]?replace("{n}", v.odslony?c)}<#if v.koniec??> | <span data-timestamp-format="date" data-timestamp="${(v.koniec * 1000)?long?number_to_datetime?iso_utc}">${(v.koniec * 1000)?long?number_to_date?iso_utc}</span></#if><#if !v.publiczny> | ${t["videos.hidden"]}</#if></span>
       </span>
     </a>

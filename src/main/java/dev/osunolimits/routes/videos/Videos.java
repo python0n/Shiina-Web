@@ -128,6 +128,14 @@ public abstract class Videos extends Shiina {
         return out;
     }
 
+    /** The whole name of a video: stars, who, on what, with which mods and how well. */
+    static String fullName(Map<String, Object> v) {
+        String stars = v.get("gwiazdki") instanceof Double s ? String.format(Locale.ROOT, "[%.2f \u2605] ", s) : "";
+        String accuracy = v.get("celnosc") instanceof Double a ? String.format(Locale.ROOT, " %.2f%%", a) : "";
+        return stars + v.get("nick") + " | " + v.getOrDefault("artysta", "") + " - " + v.getOrDefault("tytul", "")
+                + " [" + v.getOrDefault("trudnosc", "") + "] +" + v.get("mody") + accuracy;
+    }
+
     /** What a player did, in one line, for previews of links to a video. */
     static String preview(Map<String, Object> v) {
         List<String> parts = new ArrayList<>();
@@ -233,10 +241,10 @@ public abstract class Videos extends Shiina {
                     String.valueOf(v.getOrDefault("okladka", "")));
             if (ready) {
                 // the preview of the link on Discord and other sites
-                seo.setTitle(v.get("nick") + " | " + v.getOrDefault("artysta", "") + " - " + v.getOrDefault("tytul", "") + " [" + v.getOrDefault("trudnosc", "") + "] +" + v.get("mody"));
+                seo.setTitle(fullName(v));
                 seo.setDescription(preview(v));
                 shiina.data.put("ogUrl", App.env.get("DOMAIN") + "/videos/" + v.get("id"));
-                shiina.data.put("ogVideo", v.get("url"));
+                shiina.data.put("ogVideo", v.getOrDefault("podglad", v.get("url")));
             }
             shiina.data.put("seo", seo);
             return renderTemplate("videos/video.html", shiina, res, req);

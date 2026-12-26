@@ -18,6 +18,12 @@ class PreviewTest {
     }
 
     @Test
+    void wholeName() {
+        assertEquals("[8.52 \u2605] MarShy2 | Vickeblanka - Black Rover (TV Size) [Extra] +DT 96.74%", Videos.fullName(Videos.forPage(JsonParser.parseString(
+                "{\"id\":\"abc\",\"info\":{\"gwiazdki\":8.52,\"nick\":\"MarShy2\",\"artysta\":\"Vickeblanka\",\"tytul\":\"Black Rover (TV Size)\",\"trudnosc\":\"Extra\",\"mody\":\"DT\",\"celnosc\":96.74}}").getAsJsonObject())));
+    }
+
+    @Test
     void missesAndNothingElse() {
         assertEquals("90.00% | 12x | 3 miss", preview("{\"celnosc\":90,\"combo\":12,\"miss\":3}"));
     }
