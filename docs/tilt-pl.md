@@ -101,6 +101,20 @@ tsgsama dopiero uczy się grać i missuje bardzo dużo. Dlatego jej missy liczą
 
 W pojedynkach między graczami duszki nic nie zmieniają. Oboje macie od początku wszystkie karty.
 
+## Nerwy, miejsce i tytuł
+
+Na profilu gracza, w trybie osu!, nad statystykami jest przełącznik na **TSG!tilt**. Pokazuje pojedynki, zebrane duszki i **nerwy**, czyli punkty tego trybu.
+
+| Co się stało | Nerwy |
+|---|---|
+| Wygrana z graczem | +30 |
+| Wygrana z tsgsamą na poziomie 1 / 2 / 3 / 4 | +10 / +20 / +30 / +40 |
+| Wygrana przez totalny tilt (przeciwnik 10 lub więcej ponad limitem) | dodatkowo +10 |
+| Przegrana | -10 |
+| Wyjście od stołu | -20 |
+
+Poniżej zera się nie spada. Z tą samą osobą liczą się 3 pojedynki na dobę, z tsgsamą wszystkie. Od liczby nerwów zależy miejsce i tytuł: Rage quit (0), Nerwus (50), Opanowany (150), Zimna krew (300), Nerwy ze stali (500) i Boss stołu (800).
+
 ## Dobrze wiedzieć
 
 - Na wybór masz od 30 do 60 sekund. Potem serwer wybiera za ciebie, a po trzech takich ruchach z rzędu przegrywasz.

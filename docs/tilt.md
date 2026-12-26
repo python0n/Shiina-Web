@@ -101,6 +101,20 @@ tsgsama is still learning to play and misses a lot. That is why her misses are c
 
 In duels between players ghosts change nothing. You both have all the cards from the start.
 
+## Nerves, place and title
+
+On the profile of a player, in osu!, a switch above the statistics opens **TSG!tilt**. It shows duels, collected ghosts and **nerves**, the points of this mode.
+
+| What happened | Nerves |
+|---|---|
+| A win against a player | +30 |
+| A win against tsgsama on level 1 / 2 / 3 / 4 | +10 / +20 / +30 / +40 |
+| A win by total tilt (the opponent 10 or more over the limit) | another +10 |
+| A loss | -10 |
+| Leaving the table | -20 |
+
+They never fall below zero. With the same person 3 duels count in 24 hours, with tsgsama all of them. Nerves decide your place and title: Rage quit (0), Nervous (50), Calm (150), Cold blood (300), Nerves of steel (500) and Boss of the table (800).
+
 ## Good to know
 
 - You have 30 to 60 seconds for a choice. After that the server chooses for you, and after three such moves in a row you lose.

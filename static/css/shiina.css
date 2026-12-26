@@ -3673,3 +3673,35 @@ END LEADERBOARD */
   .shiina-navbar .navbar-nav .nav-link { padding-inline: .15rem; font-size: .8rem; }
   .shiina-navbar .navbar-brand img { width: 64px; }
 }
+
+/* TSG!tilt on a profile */
+[data-profile-stats][hidden] { display: none !important; }
+.shiina-tilt-title { --tilt: #9aa7bd; display: flex; align-items: center; gap: 16px; }
+.shiina-tilt-title .hexagon { background: var(--tilt); color: #10151d; flex-shrink: 0; }
+.shiina-tilt-title .hexagon::before { border-bottom-color: var(--tilt); }
+.shiina-tilt-title .hexagon::after { border-top-color: var(--tilt); }
+.shiina-tilt-title b { color: var(--tilt); font-size: 1.1rem; white-space: nowrap; }
+.shiina-tilt-title .shiina-level-bar-progress { background: var(--tilt); }
+.shiina-tilt-title-1 { --tilt: #ff8a80; }
+.shiina-tilt-title-2 { --tilt: #8ce99a; }
+.shiina-tilt-title-3 { --tilt: #7ad7f0; }
+.shiina-tilt-title-4 { --tilt: #c9a2ff; }
+.shiina-tilt-title-5 { --tilt: #ffd966; }
+.shiina-tilt-recent { display: flex; flex-wrap: wrap; gap: 8px; }
+.shiina-tilt-recent a { --mark: #f0616d; position: relative; width: 36px; height: 36px; }
+.shiina-tilt-recent a.won { --mark: #4cc38a; }
+.shiina-tilt-recent img { width: 36px; height: 36px; object-fit: cover; border-radius: 8px; border: 2px solid var(--mark); }
+.shiina-tilt-recent i { position: absolute; right: -4px; bottom: -4px; width: 16px; height: 16px; border-radius: 50%; background: var(--mark); color: #10151d; font-size: 10px; line-height: 16px; text-align: center; }
+.shiina-ghosts { display: flex; flex-wrap: wrap; gap: 10px; }
+.shiina-ghost { position: relative; line-height: 0; --ghost: #ebebf5; }
+.shiina-ghost path { fill: var(--ghost); }
+.shiina-ghost .eye { fill: rgba(0, 0, 0, .78); }
+.shiina-ghost b { position: absolute; right: -6px; bottom: -3px; min-width: 16px; padding: 0 3px; border-radius: 8px; background: var(--bs-body-bg); color: var(--ghost); font-size: 11px; line-height: 16px; text-align: center; }
+.shiina-ghost-fullcombo { --ghost: #ffd966; }
+.shiina-ghost-retry { --ghost: #ff7b7b; }
+.shiina-ghost-afk { --ghost: #9fb8d9; }
+.shiina-ghost-farm { --ghost: #8ce99a; }
+.shiina-ghost-energy { --ghost: #7af0e4; }
+.shiina-ghost-sniper { --ghost: #c9a2ff; }
+.shiina-ghost-choke { --ghost: #ff9ccf; }
+.shiina-ghost-sleep { --ghost: #8fa8ff; }

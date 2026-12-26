@@ -238,6 +238,10 @@ public class User extends Shiina {
         }
         shiina.data.put("u", user);
         shiina.data.put("mode", mode);
+        // duels are played in osu!, so the switch is only there
+        if (mode == 0) {
+            shiina.data.put("tilt", dev.osunolimits.api.TiltStats.of(shiina.mysql, id));
+        }
         shiina.data.put("status", userStatus);
         // link preview: rank, pp, accuracy and plays in the mode that is open
         String seoDesc = App.customization.get("homeDescription").toString();

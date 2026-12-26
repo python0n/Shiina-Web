@@ -1465,3 +1465,43 @@ if (!window.shiinaNotifInit) (function () {
         }
     });
 })();
+
+/* The switch on a profile between the usual statistics and duels of TSG!tilt; #tilt in the address opens the second one. */
+function showProfileStats(which) {
+    document.querySelectorAll('[data-profile-stats]').forEach(part => { part.hidden = part.dataset.profileStats !== which; });
+    document.querySelectorAll('[data-profile-switch]').forEach(button => {
+        const on = button.dataset.profileSwitch === which;
+        button.classList.toggle('btn-primary', on);
+        button.classList.toggle('btn-secondary', !on);
+        button.setAttribute('aria-pressed', on);
+    });
+    const canvas = document.getElementById('tiltChart');
+    if (which !== 'tilt' || !canvas) return;
+    shiinaWithChart(() => {
+        if (Chart.getChart(canvas)) return;
+        const values = canvas.dataset.values.split(',').map(Number);
+        new Chart(canvas, {
+            type: 'line',
+            data: {
+                labels: values.map((_, i) => '#' + (i + 1)),
+                datasets: [{ label: canvas.dataset.label, data: values, borderColor: getBsPrimaryColor(), pointRadius: 0, tension: 0 }]
+            },
+            options: {
+                responsive: true,
+                interaction: { mode: 'index', intersect: false },
+                plugins: { legend: { display: false } },
+                scales: { x: { display: false }, y: { display: false } }
+            }
+        });
+    });
+}
+
+document.addEventListener('click', event => {
+    const button = event.target.closest('[data-profile-switch]');
+    if (!button) return;
+    showProfileStats(button.dataset.profileSwitch);
+    history.replaceState(history.state, '', button.dataset.profileSwitch === 'tilt' ? '#tilt' : location.pathname + location.search);
+});
+document.addEventListener('turbo:load', () => {
+    if (location.hash === '#tilt' && document.querySelector('[data-profile-switch]')) showProfileStats('tilt');
+});

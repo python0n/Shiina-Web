@@ -82,9 +82,12 @@
                 ${module?no_esc}
             </#list>
 
+            <div data-profile-stats="solo">
             <#include "user/rankgraph.html">
 
             <#include "user/ppgraph.html">
+            </div>
+            <#include "user/tiltgraph.html">
 
             <#include "user/userpage.html">
 
