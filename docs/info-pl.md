@@ -116,7 +116,7 @@ Najwięcej pracy poszło w szczegóły:
 - **TSG Lazer** (C#) - klient na bazie osu!lazer.
 - **pp-lab** - kalkulator pp i reworki.
 - **osz2-service** - obsługa map wysyłanych z edytora.
-- **Bot na Discorda**, strona statusu i codzienne kopie zapasowe.
+- **Bot na Discorda**, strona statusu i codzienne kopie zapasowe. Bot robi też filmy z replayów, nagrywa je [danser](https://github.com/Wieku/danser-go) (Wieku).
 - **MySQL, Redis, Docker i nginx** pod spodem, na jednym serwerze w domu.
 
 Projekty, na których to stoi, mają swoich autorów: [bancho.py](https://github.com/osuAkatsuki/bancho.py) (cmyui i osu!Akatsuki), [bancho.py-ex i Shiina-Web](https://github.com/osu-NoLimits) (osu!NoLimits) i [osu!](https://github.com/ppy/osu) (ppy).

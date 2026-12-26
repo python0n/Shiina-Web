@@ -25,6 +25,7 @@ The server only collects what it needs to run and to enforce the [rules](/docs/r
 | TSG!tilt duels: who you played with, on which maps and with what result | History of duels and progress with tsgsama |
 | Avatar, banner, profile page, Discord name (if you add it) | Your profile |
 | Which Discord account belongs to which player, if you link them with the bot's button | Bot commands without typing a username and pings for a taken #1. `=unlink` in the bot removes it. |
+| Replays you send to the Discord bot to get a video, your video settings and skins you add | Recording the video. The replay is deleted right after that, the video after 7 days. Anyone who has the link can watch it. A skin stays until you remove it and everybody can use it. |
 | Comments and private messages | Comments on the website, delivering messages, conversation history in the website chat |
 | Latest messages of public channels (7 days) | Channel history in the website chat |
 | Chat of multiplayer matches | Match history, visible only to the staff |

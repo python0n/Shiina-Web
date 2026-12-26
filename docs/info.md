@@ -116,7 +116,7 @@ Most of the work went into details:
 - **TSG Lazer** (C#): the client based on osu!lazer.
 - **pp-lab**: the pp calculator and reworks.
 - **osz2-service**: handles maps sent from the editor.
-- **The Discord bot**, the status page and daily backups.
+- **The Discord bot**, the status page and daily backups. The bot also turns replays into videos, recorded with [danser](https://github.com/Wieku/danser-go) (Wieku).
 - **MySQL, Redis, Docker and nginx** underneath, on one server at home.
 
 The projects it is built on have their own authors: [bancho.py](https://github.com/osuAkatsuki/bancho.py) (cmyui and osu!Akatsuki), [bancho.py-ex and Shiina-Web](https://github.com/osu-NoLimits) (osu!NoLimits) and [osu!](https://github.com/ppy/osu) (ppy).
