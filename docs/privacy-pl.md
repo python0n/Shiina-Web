@@ -27,6 +27,7 @@ Serwer zbiera tylko to, czego potrzebuje do działania i pilnowania [regulaminu]
 | Komentarze i wiadomości prywatne | Komentarze na stronie, dostarczanie wiadomości, historia rozmów w czacie na stronie |
 | Ostatnie wiadomości z kanałów publicznych (7 dni) | Historia kanałów w czacie na stronie |
 | Czat meczów multiplayer | Historia meczu, widoczna tylko dla obsługi |
+| Notatki tsgsamy: pojedyncze zdania z otwartych kanałów i z wiadomości do niej | Żeby pamiętała, o czym rozmawialiście. Szczegóły niżej. |
 | Tagi, które dajesz mapom w TSG Lazer | Opisy map w grze. Inni widzą liczbę głosów, nie nicki. |
 | Zrzuty ekranu wysłane z gry | Link do pokazania innym. Zobaczy go każdy, kto zna adres. |
 | Suma kontrolna gry i tempo gry zmierzone na serwerze przy wynikach z TSG Lazer | Bezpieczeństwo i wykrywanie nadużyć |
@@ -45,6 +46,18 @@ Logi serwera i strony, w których jest adres IP, są usuwane najpóźniej po 30 
 - Wiadomości prywatne są zapisywane na serwerze bez limitu czasu: dzięki temu docierają do osób offline, a w czacie na stronie widzisz historię swoich rozmów. Historię rozmowy widzą tylko jej uczestnicy.
 - Ostatnie wiadomości z kanałów publicznych (np. #osu) są widoczne w czacie na stronie przez 7 dni.
 - Czat meczów multiplayer (z gry, z TSG Lazer, ze strony i z IRC, także w pokojach z hasłem) jest zapisywany przy historii meczu. Widzi go tylko obsługa serwera, na przykład przy sprawdzaniu zgłoszeń.
+
+## Co pamięta tsgsama
+
+tsgsama to bot. Żeby dało się z nią normalnie rozmawiać, zapamiętuje pojedyncze zdania o planach i zainteresowaniach, na przykład "jutro mam turniej".
+
+- Bierze je z kanałów otwartych dla wszystkich (w grze i na naszym Discordzie) oraz z wiadomości, które sam jej wyślesz. Nie widzi Twoich rozmów z innymi ani czatu w pokojach multi.
+- Wraca do nich tylko w wiadomościach prywatnych. To, co było na otwartym kanale, może tam powtórzyć innym. To, co napisałeś jej prywatnie, przypomni tylko Tobie.
+- Filtr odrzuca zdania o zdrowiu, związkach, pieniądzach, wierze, polityce, hasła, adresy i numery. Filtr może czegoś nie wyłapać, więc nie pisz jej takich rzeczy.
+- Zdania z kanałów znikają po 30 dniach, z prywatnych wiadomości po 90. O jednej osobie pamięta najwyżej 15. Skasowanie wiadomości na Discordzie kasuje też notatkę.
+- Wszystko zostaje na naszym serwerze i nie trafia do żadnej zewnętrznej usługi AI.
+
+Napisz do niej "co o mnie pamiętasz?", żeby to zobaczyć, "zapomnij o mnie", żeby skasować, albo "nie zapamiętuj mnie", żeby nic więcej o Tobie nie zapisywała. Jeśli konta w grze i na Discordzie masz niepołączone, napisz to w obu miejscach.
 
 ## Ciasteczka
 

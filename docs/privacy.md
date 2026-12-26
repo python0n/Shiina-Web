@@ -27,6 +27,7 @@ The server only collects what it needs to run and to enforce the [rules](/docs/r
 | Comments and private messages | Comments on the website, delivering messages, conversation history in the website chat |
 | Latest messages of public channels (7 days) | Channel history in the website chat |
 | Chat of multiplayer matches | Match history, visible only to the staff |
+| Notes of tsgsama: single sentences from open channels and from messages to her | So that she remembers what you talked about. Details below. |
 | Tags you give to maps in TSG Lazer | Describing maps in the game. Others see the number of votes, not names. |
 | Screenshots uploaded from the game | A link to show to others. Anyone who knows the address can see it. |
 | Checksum of the game and the speed of the play measured on the server, for scores from TSG Lazer | Security and detecting abuse |
@@ -45,6 +46,18 @@ Server and website logs that contain IP addresses are deleted within 30 days.
 - Private messages are stored on the server with no time limit: this way they reach players who are offline, and the chat on the website shows the history of your conversations. Only the people in a conversation can see its history.
 - The latest messages of public channels (e.g. #osu) are visible in the chat on the website for 7 days.
 - The chat of multiplayer matches (from the game, TSG Lazer, the website and IRC, also in rooms with a password) is saved with the match history. Only the server staff can see it, for example when checking reports.
+
+## What tsgsama remembers
+
+tsgsama is a bot. To make talking with her feel normal, she remembers single sentences about plans and interests, for example "i have a tournament tomorrow".
+
+- They come from channels open to everyone (in the game and on our Discord) and from messages you send her yourself. She doesn't see your conversations with others or the chat in multiplayer rooms.
+- She brings them up only in private messages. What was written on an open channel she may repeat there to others. What you wrote to her privately, she reminds only you about.
+- A filter drops sentences about health, relationships, money, religion and politics, as well as passwords, addresses and numbers. It can miss something, so please don't write her such things.
+- Sentences from channels disappear after 30 days, from private messages after 90. She remembers at most 15 about one person. Deleting a message on Discord deletes the note too.
+- Everything stays on our server and isn't sent to any outside AI service.
+
+Write "what do you remember about me?" to see it, "forget me" to delete it, or "don't remember me" to stop her from saving anything about you. If your game and Discord accounts aren't linked, write it in both places.
 
 ## Cookies
 
