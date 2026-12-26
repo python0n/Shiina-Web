@@ -79,7 +79,7 @@ Co drugą rundę boss wymyśla nową zasadę: wybiera jedną z dwóch, które mu
 
 ## tsgsama i duszki
 
-Pojedynki z tsgsamą mają cztery poziomy. Po trzech wygranych wchodzisz na następny, a jej limit rośnie: 32, 40, 48 i 58.
+Pojedynki z tsgsamą mają cztery poziomy. Po trzech wygranych wchodzisz na następny, a jej limit rośnie: 30, 35, 40 i 45.
 
 Zaczynasz z pięcioma pierwszymi kartami z tabelki. Po każdej wygranej wylatują z niej **duszki zmarnowanych nut** i jednego z trzech możesz zatrzymać na zawsze:
 
@@ -97,7 +97,7 @@ Zaczynasz z pięcioma pierwszymi kartami z tabelki. Po każdej wygranej wylatuj�
 
 Ten sam duszek wzięty jeszcze raz wzmacnia swoją kartę, najwyżej do trzeciego poziomu.
 
-tsgsama dopiero uczy się grać i missuje bardzo dużo. Dlatego jej missy liczą się w porównaniu z tym, jak zwykle jej idzie: gra dobra jak na nią daje mało tiltu, a słaba jak na nią dużo. Jej mapy z pojedynków nie trafiają na jej profil ani do rankingów, zapisują się tylko przy pojedynku.
+Przy stole tsgsama gra osobną, wytrenowaną wersją siebie, dobraną do Twojego poziomu, od około 1 do 6 gwiazdek. Na swoim profilu dalej uczy się od zera. Na trudnych mapach missuje więcej niż ludzie, więc jej missy liczą się tam łagodniej, ale nigdy gorzej, niż widać: czysto zagrana mapa liczy się jako czysta. Jej mapy z pojedynków nie trafiają na jej profil ani do rankingów, zapisują się tylko przy pojedynku.
 
 W pojedynkach między graczami duszki nic nie zmieniają. Oboje macie od początku wszystkie karty.
 

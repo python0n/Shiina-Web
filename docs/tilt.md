@@ -79,7 +79,7 @@ Every second round the boss makes up a new rule: they choose one of two drawn fo
 
 ## tsgsama and the ghosts
 
-Duels with tsgsama have four levels. Three wins take you to the next one, and her limit grows: 32, 40, 48 and 58.
+Duels with tsgsama have four levels. Three wins take you to the next one, and her limit grows: 30, 35, 40 and 45.
 
 You start with the first five cards of the table. After each win **ghosts of wasted notes** fly out of her, and you can keep one of three for good:
 
@@ -97,7 +97,7 @@ You start with the first five cards of the table. After each win **ghosts of was
 
 The same ghost taken again makes its card stronger, up to the third level.
 
-tsgsama is still learning to play and misses a lot. That is why her misses are compared with how she usually does: a play which is good for her gives little tilt, and one which is bad for her a lot. Her maps from duels do not go to her profile or the rankings, they are kept only with the duel.
+At the table tsgsama plays as a separate, trained version of herself, picked to match your level, from about 1 to 6 stars. On her own profile she is still learning from zero. On hard maps she misses more than people do, so her misses count for less there, but never for more than you can see: a clean map counts as a clean one. Her maps from duels do not go to her profile or the rankings, they are kept only with the duel.
 
 In duels between players ghosts change nothing. You both have all the cards from the start.
 
