@@ -107,7 +107,7 @@ public class DataExporter {
             rs = mysql.Query("SELECT `id`, `challenger_id`, `boss_id`, `winner_id`, `reason`, `rounds`, `story_level`, `started_at`, `ended_at` FROM `duels` WHERE `challenger_id` = ? OR `boss_id` = ?", userId, userId);
             exportResultSetAsCSVZip("duels", rs);
 
-            rs = mysql.Query("SELECT `duel_id`, `number`, `map_id`, `score_id`, `power`, `mods`, `misses`, `passed`, `gained` FROM `duel_maps` WHERE `user_id` = ?", userId);
+            rs = mysql.Query("SELECT `duel_id`, `number`, `map_id`, `score_id`, `power`, `mods`, `misses`, `passed`, `gained`, `accuracy`, `max_combo` FROM `duel_maps` WHERE `user_id` = ?", userId);
             exportResultSetAsCSVZip("duel_maps", rs);
 
             rs = mysql.Query("SELECT `wins`, `losses`, `ghosts` FROM `duel_story` WHERE `user_id` = ?", userId);

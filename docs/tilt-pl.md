@@ -97,7 +97,7 @@ Zaczynasz z pięcioma pierwszymi kartami z tabelki. Po każdej wygranej wylatuj�
 
 Ten sam duszek wzięty jeszcze raz wzmacnia swoją kartę, najwyżej do trzeciego poziomu.
 
-tsgsama dopiero uczy się grać i missuje bardzo dużo. Dlatego jej missy liczą się w porównaniu z tym, jak zwykle jej idzie: gra dobra jak na nią daje mało tiltu, a słaba jak na nią dużo.
+tsgsama dopiero uczy się grać i missuje bardzo dużo. Dlatego jej missy liczą się w porównaniu z tym, jak zwykle jej idzie: gra dobra jak na nią daje mało tiltu, a słaba jak na nią dużo. Jej mapy z pojedynków nie trafiają na jej profil ani do rankingów, zapisują się tylko przy pojedynku.
 
 W pojedynkach między graczami duszki nic nie zmieniają. Oboje macie od początku wszystkie karty.
 

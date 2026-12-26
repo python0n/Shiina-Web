@@ -97,7 +97,7 @@ You start with the first five cards of the table. After each win **ghosts of was
 
 The same ghost taken again makes its card stronger, up to the third level.
 
-tsgsama is still learning to play and misses a lot. That is why her misses are compared with how she usually does: a play which is good for her gives little tilt, and one which is bad for her a lot.
+tsgsama is still learning to play and misses a lot. That is why her misses are compared with how she usually does: a play which is good for her gives little tilt, and one which is bad for her a lot. Her maps from duels do not go to her profile or the rankings, they are kept only with the duel.
 
 In duels between players ghosts change nothing. You both have all the cards from the start.
 
