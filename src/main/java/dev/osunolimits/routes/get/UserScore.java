@@ -115,7 +115,7 @@ public class UserScore extends Shiina {
             }
         }
         shiina.data.put("canWatch", canWatch);
-        shiina.data.put("canRecord", shiina.loggedIn && playerMode == 0 && dev.osunolimits.modules.videos.Recorder.available());
+        shiina.data.put("canRecord", shiina.loggedIn && dev.osunolimits.modules.videos.Recorder.available());
         // the analyzer opens for the player who set the score and for the staff
         boolean staff = shiina.loggedIn && dev.osunolimits.utils.osu.PermissionHelper.hasPrivileges(shiina.user.priv,
                 dev.osunolimits.utils.osu.PermissionHelper.Privileges.MODERATOR);
