@@ -9,7 +9,7 @@ behindLogin:false
 
 TSG!tilt to pojedynek na nerwy w [TSG Lazer](/docs/lazer). Na stole leżą trzy zakryte mapy. Trudne mapy i missy podbijają twój tilt, a kto pierwszy dobije do limitu, przegrywa. Każdy dostaje mapy na swoim poziomie, więc słabszy gracz też ma szansę.
 
-W grze: **Play**, potem **tilt**. Możesz poszukać przeciwnika albo zagrać z tsgsamą. Stable tego trybu nie ma.
+W grze: **Play**, potem **tilt**. Możesz poszukać przeciwnika albo zagrać z tsgsamą. Gdy przez pół minuty nikt się nie znajdzie, tsgsama przychodzi sama. Stable tego trybu nie ma.
 
 ## Jak wygląda runda
 

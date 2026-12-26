@@ -9,7 +9,7 @@ behindLogin:false
 
 TSG!tilt is a duel of nerves in [TSG Lazer](/docs/lazer). Three maps lie face down on the table. Hard maps and misses raise your tilt, and whoever reaches their limit first loses. Everybody gets maps of their own level, so a weaker player has a chance too.
 
-In the game: **Play**, then **tilt**. You can look for an opponent or play with tsgsama. Stable does not have this mode.
+In the game: **Play**, then **tilt**. You can look for an opponent or play with tsgsama. When nobody comes for half a minute, tsgsama does. Stable does not have this mode.
 
 ## A round
 
