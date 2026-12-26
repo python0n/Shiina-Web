@@ -62,6 +62,15 @@ A score is saved with every lazer mod. Mods from stable, Classic and the ones th
 
 Choose Multi in the menu. A new room is **shared with stable** at first: players of both games see it, play in it and talk in one chat, and `!mp` commands work. Such a room has up to 16 places, one map at a time and the mods of stable, and it is played for the score (Head To Head or Team VS). When you choose something that only lazer has, such as an own speed, another mod, freestyle or a shared playlist, sharing turns off by itself and the game says why. You can also turn "Shared with stable" off yourself. Such a room has everything lazer can do, also more players, countdowns and watching the whole match. In a room that is already shared only the mods of stable can be chosen. Rooms made in stable are on the same list, except for Tag and other win conditions, which only stable can play. Scores from rooms are saved like any other, and the matches are on the website in [Multiplayer matches](/matches). There are no TSG!cheat mods in multiplayer.
 
+## Training center
+
+Choose Play in the menu, then Training center. The game counts from your replays how you hit jumps and streams and suggests what to train. You can add the replays of osu!stable on your computer: only the numbers are sent, the replays stay with you.
+
+- **Plan for today**: exercises with maps of your level. In each of them you can take easier, harder or other maps.
+- **Practise what you want**: choose a skill, such as jumps, streams, tech or reading, and mods.
+
+Only you can see your numbers, also [on the website](/training-center).
+
 ## TSG!tilt
 
 A duel over three covered maps, with a player or with tsgsama. Whoever loses their temper first, loses. The rules, cards and ghosts are described [here](/docs/tilt).
@@ -72,7 +81,7 @@ You turn cheats on in mod select. They have a group of their own and work in eve
 
 osu!:
 
-- **Aim Assist**: helps the cursor hit the notes, in a few kinds.
+- **Aim Assist**: helps the cursor hit the notes, in a few kinds, and stay on sliders. It adds only what is missing, so you still have to follow a slider yourself.
 - **Relax Cheat**: the game taps for you. It is not the Relax mod: pp is counted as usual.
 - **Timewarp**: the speed you play at, from 0.5x to 2.0x. It does not change pp.
 - **AR Changer**: your own AR.
@@ -81,14 +90,14 @@ osu!:
 Timewarp, Hidden Remover and Flashlight Remover are in the other modes too. Besides them:
 
 - **osu!taiko**: Relax Cheat and **Scroll Speed Changer** (your own speed of the notes).
-- **osu!catch**: **Auto Dash** (the game dashes for you), **Catch Assist** (helps to catch: a brake, a magnet or a wider plate) and AR Changer.
+- **osu!catch**: **Auto Dash** (the game dashes for you), **Catch Assist** (helps to catch: a brake, a magnet or a wider plate) and AR Changer. The magnet knows where to stand to catch even a whole wall of fruit and helps you to stay there, but you have to go there yourself. AR does not matter to it.
 - **osu!mania**: Relax Cheat, every key is the right one. You can choose whether one key hits a whole chord.
 
 pp is counted as if there were no cheats. These scores have [rankings](/leaderboard?mode=12) and profile tabs of their own, next to Relax and AutoPilot: **Cheat** and **Cheat + Relax** (cheats together with the normal Relax mod). They never go to the normal modes or medals. The rules are [here](/docs/rules#tsgcheat).
 
 ## What is not there yet
 
-- Matches together with stable. Rooms in lazer are only for players of lazer.
+- Rooms shared with stable do not have the mods and settings that only lazer knows.
 - Playlists, daily challenge, quick play and ranked play are hidden, because taksiegra does not have them.
 
 ## Something is broken?

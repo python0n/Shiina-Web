@@ -58,6 +58,19 @@ still applies. This page lists what the fork changes and the extra settings it n
 - `/ss/<file>`: screenshots uploaded from the game, saved by bancho.
 - Everything about TSG Lazer stays hidden from players until `LAZER_PUBLIC=true`.
 
+### Training center
+- `/training-center`: how a player hits jumps and streams, counted from their replays, compared with the rest of the
+  server and with their own past, with tips what to train. Only the player sees it.
+- Plays from other servers can be added by TSG Lazer from the replays on the player's computer (numbers only).
+
+### TSG!tilt
+- Duels of TSG Lazer on profiles: a switch above the statistics shows the place, title, last duels and nerves. The rules are
+  in `docs/tilt.md`.
+
+### Phones
+- Pages fit on a phone: account, bell and chat in the top bar, tables as lists.
+- Notifications for our Android app through Firebase, off without a key. The app is not on GitHub.
+
 ### Beatmaps
 - Interface for bancho.py-ex's beatmap submission (BSS): maps can be uploaded straight from the editor.
 - One tile per mapset on the beatmap list, newest first.
@@ -114,6 +127,7 @@ still applies. This page lists what the fork changes and the extra settings it n
 - Map statuses from the panel: only the statuses the panel offers, only maps of the chosen set,
   written by bancho alone.
 - Badges: links only `http(s)`, images must be real PNG files.
+- The admin panel can ask for a code from the phone (TOTP). Secrets are encrypted with `TWO_FACTOR_KEY`.
 
 ### Security
 - HTML auto-escaping in every FreeMarker template (2.3.34); intended HTML is marked with `?no_esc`.
@@ -154,6 +168,8 @@ still applies. This page lists what the fork changes and the extra settings it n
 | `CRON_THREADS` | threads for the background jobs (default 3) |
 | `CHAT_WS_URL` | address of bancho's chat WebSocket, e.g. `wss://api.taksiegra.ovh/ws/chat`; empty = `/ws/chat` on the site's own host |
 | `BREVO_API_KEY`, `MAIL_FROM`, `MAIL_FROM_NAME` | sending password reset e-mails through the Brevo API; without them the reset form only says that e-mail reset is unavailable |
+| `TWO_FACTOR_KEY` | any long random text; turns on codes from the phone before the admin panel, empty = off |
+| `FIREBASE_KEY_FILE`, `STATUS_NOW_URL` | key file of a Firebase service account for notifications in the phone app, and the address of the status data for news about outages; empty = off |
 | `ANALYZER_OSZ_URL` | where the replay player downloads a beatmap set for its music and background, with `{id}` for the set id; default is the server's own `/d/{id}` mirror proxy |
 
 Everything else is described in `.config/.env.example`.

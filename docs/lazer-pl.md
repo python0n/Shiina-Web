@@ -62,6 +62,15 @@ Zapisuje się wynik z każdym modem lazera. Rankingowe są mody ze stable, Class
 
 W menu wybierz Multi. Nowy pokój jest na początku **wspólny ze stable**: gracze obu gier go widzą, grają w nim razem i mają jeden czat, działają też komendy `!mp`. Taki pokój ma do 16 miejsc, jedną mapę naraz i mody ze stable, a gra się na punkty (Head To Head albo Team VS). Gdy przy tworzeniu wybierzesz coś, co ma tylko lazer, np. własne tempo, inny mod, freestyle albo wspólną playlistę, pokój sam przestaje być wspólny, a gra pisze dlaczego. „Shared with stable” możesz też wyłączyć ręcznie. Taki pokój ma wszystko, co potrafi lazer, także więcej graczy, odliczanie i oglądanie całego meczu. W pokoju, który już jest wspólny, można wybrać tylko mody ze stable. Pokoje założone w stable są na tej samej liście. Do pokoi Tag i z innym warunkiem wygranej wejdzie tylko stable. Wyniki z pokoi zapisują się jak każde inne, a rozegrane mecze są na stronie w [Meczach multiplayer](/matches). Modów TSG!cheat w multi nie ma.
 
+## Training center
+
+W menu wybierz Play, potem Training center. Gra liczy z powtórek, jak trafiasz skoki i streamy, i podpowiada, co trenować. Możesz dodać powtórki z osu!stable na swoim komputerze: wysyłane są same liczby, a powtórki zostają u Ciebie.
+
+- **Plan na dziś** - ćwiczenia z mapami na Twoim poziomie. W każdej kategorii osobno możesz wziąć łatwiejsze, trudniejsze albo inne mapy.
+- **Poćwicz, co chcesz** - wybierasz umiejętność, np. skoki, streamy, tech albo czytanie, i mody.
+
+Swoje liczby widzisz tylko Ty, także [na stronie](/training-center).
+
 ## TSG!tilt
 
 Pojedynek na trzy zakryte mapy, z graczem albo z tsgsamą. Kto pierwszy straci nerwy, ten przegrywa. Zasady, karty i duszki są opisane [tutaj](/docs/tilt).
@@ -72,7 +81,7 @@ Cheaty włączasz w wyborze modów. Są w osobnej grupie i działają w każdym 
 
 osu!:
 
-- **Aim Assist** - pomaga trafić kursorem w nuty, w kilku rodzajach.
+- **Aim Assist** - pomaga trafić kursorem w nuty, w kilku rodzajach, i utrzymać się na sliderach. Dokłada tylko tyle, ile brakuje, więc za sliderem dalej musisz iść sam.
 - **Relax Cheat** - gra klika za ciebie. To nie jest mod Relax: pp liczy się normalnie.
 - **Timewarp** - tempo, w którym grasz, od 0.5x do 2.0x. Nie zmienia pp.
 - **AR Changer** - własne AR.
@@ -81,14 +90,14 @@ osu!:
 Timewarp, Hidden Remover i Flashlight Remover są też w pozostałych trybach. Do tego:
 
 - **osu!taiko** - Relax Cheat i **Scroll Speed Changer** (własna prędkość nut).
-- **osu!catch** - **Auto Dash** (gra sama włącza dash), **Catch Assist** (pomaga łapać: hamulec, magnes albo szerszy talerz) i AR Changer.
+- **osu!catch** - **Auto Dash** (gra sama włącza dash), **Catch Assist** (pomaga łapać: hamulec, magnes albo szerszy talerz) i AR Changer. Magnes wie, gdzie stanąć, żeby złapać też całą ścianę owoców, i pomaga tam zostać, ale dojść musisz sam. AR nie ma dla niego znaczenia.
 - **osu!mania** - Relax Cheat: każdy klawisz jest dobry. Możesz ustawić, czy jeden klawisz trafia cały akord.
 
 pp liczy się tak, jakby cheatów nie było. Takie wyniki mają osobne [rankingi](/leaderboard?mode=12) i zakładki na profilu, obok Relax i AutoPilot: **Cheat** i **Cheat + Relax** (cheaty razem ze zwykłym modem Relax). Do zwykłych trybów i medali nie trafiają nigdy. Zasady są w [regulaminie](/docs/rules#tsgcheat).
 
 ## Czego jeszcze nie ma
 
-- Wspólnych meczów ze stable. Pokoje w lazerze są tylko dla graczy lazera.
+- W pokojach wspólnych ze stable nie ma modów i ustawień, które zna tylko lazer.
 - Playlisty, daily challenge, quick play i ranked play są ukryte, bo taksiegra ich nie ma.
 
 ## Coś nie działa?
