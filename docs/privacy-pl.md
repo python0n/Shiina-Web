@@ -24,6 +24,7 @@ Serwer zbiera tylko to, czego potrzebuje do działania i pilnowania [regulaminu]
 | Liczby policzone z Twoich powtórek: jak trafiasz skoki i streamy (widzisz je tylko Ty). Z powtórek na Twoim komputerze liczy je TSG Lazer, gdy sam to włączysz, i wysyła same liczby, bez powtórek. Do tego playcount z bancho, jeśli go wpiszesz | Training center |
 | Pojedynki TSG!tilt: z kim grałeś, na jakich mapach i z jakim wynikiem | Historia pojedynków i postęp z tsgsamą |
 | Avatar, baner, opis profilu, nick Discorda (jeśli go podasz) | Profil |
+| Które konto Discord należy do którego gracza, jeśli je połączysz przyciskiem bota | Komendy bota bez wpisywania nicku i pingi za zabrane #1. `=unlink` u bota to usuwa. |
 | Komentarze i wiadomości prywatne | Komentarze na stronie, dostarczanie wiadomości, historia rozmów w czacie na stronie |
 | Ostatnie wiadomości z kanałów publicznych (7 dni) | Historia kanałów w czacie na stronie |
 | Czat meczów multiplayer | Historia meczu, widoczna tylko dla obsługi |

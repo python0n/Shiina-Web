@@ -357,6 +357,8 @@ shiinaDocs.initializeDocs();
         WebServer.post("/settings/userpage", new HandleUserpageChange());
         WebServer.post("/settings/userpage/preview", new HandleUserpagePreview());
         WebServer.post("/settings/discord", new dev.osunolimits.routes.post.settings.customization.HandleDiscordChange());
+        WebServer.get("/settings/discord/link/:code", new dev.osunolimits.routes.get.settings.DiscordLink(false));
+        WebServer.post("/settings/discord/link/:code", new dev.osunolimits.routes.get.settings.DiscordLink(true));
         WebServer.post("/settings/banner", new HandleBannerChange());
         WebServer.post("/settings/clans/create", new HandleClanCreation());
 

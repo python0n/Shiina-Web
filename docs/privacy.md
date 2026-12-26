@@ -24,6 +24,7 @@ The server only collects what it needs to run and to enforce the [rules](/docs/r
 | Numbers counted from your replays: how your jumps and streams land (visible only to you). Replays on your computer are counted by TSG Lazer when you start it yourself, and only the numbers are sent, not the replays. Also your playcount from bancho if you type it in | Training center |
 | TSG!tilt duels: who you played with, on which maps and with what result | History of duels and progress with tsgsama |
 | Avatar, banner, profile page, Discord name (if you add it) | Your profile |
+| Which Discord account belongs to which player, if you link them with the bot's button | Bot commands without typing a username and pings for a taken #1. `=unlink` in the bot removes it. |
 | Comments and private messages | Comments on the website, delivering messages, conversation history in the website chat |
 | Latest messages of public channels (7 days) | Channel history in the website chat |
 | Chat of multiplayer matches | Match history, visible only to the staff |
