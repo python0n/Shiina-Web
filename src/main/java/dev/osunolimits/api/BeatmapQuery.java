@@ -31,7 +31,7 @@ public class BeatmapQuery extends APIQuery {
     }
 
     public BeatmapQuery() {
-        super("beatmaps", 30, 25);
+        super("beatmaps", 1800, 25);
     }
 
     public BeatmapResponse getBeatmaps(int page, int pageSize, int status, Optional<String> artist,

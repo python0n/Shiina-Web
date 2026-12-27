@@ -75,7 +75,7 @@ Swoje liczby widzisz tylko Ty, także [na stronie](/training-center).
 
 Z każdego replaya można zrobić film, w osu!, taiko, catchu i manii: przyciskiem przy wyniku, wrzucając .osr na stronie [Filmy](/videos) albo przez bota na Discordzie (`=render` nagrywa Twój ostatni wynik). Filmy zostają 30 dni.
 
-Żeby wyglądały jak Twoja gra, wybierz **Użyj tego wyglądu w filmach z replayów** w ustawieniach TSG Lazer, w sekcji Skórka. Wysyła to Twój skin i ustawienia, takie jak przyciemnienie, głośność i kursor. Po zmianach w grze naciśnij go jeszcze raz. Wszystko możesz też ustawić na stronie, w [ustawieniach filmów](/videos/settings), a skin dodać tam jako plik .osk, także bez TSG Lazer. Bot używa tego samego skina i ustawień tylko wtedy, gdy masz połączonego Discorda z kontem TSG.
+Żeby wyglądały jak Twoja gra, wybierz **Użyj tego wyglądu w filmach z replayów** w ustawieniach TSG Lazer, w sekcji Skórka. Wysyła to Twój skin i ustawienia, takie jak przyciemnienie, głośność, kursor i prędkość przewijania w osu!mania. Po zmianach w grze naciśnij go jeszcze raz. Wszystko możesz też ustawić na stronie, w [ustawieniach filmów](/videos/settings), a skin dodać tam jako plik .osk, także bez TSG Lazer. Bot używa tego samego skina i ustawień tylko wtedy, gdy masz połączonego Discorda z kontem TSG.
 
 Gdy ta gra jest już nagrana, dostaniesz pytanie, czy chcesz tamten film, czy nowy, na przykład po zmianie ustawień.
 
@@ -101,7 +101,7 @@ Timewarp, Hidden Remover i Flashlight Remover są też w pozostałych trybach. D
 - **osu!catch** - **Auto Dash** (gra sama włącza dash), **Catch Assist** (pomaga łapać: hamulec, magnes albo szerszy talerz) i AR Changer. Magnes wie, gdzie stanąć, żeby złapać też całą ścianę owoców, i pomaga tam zostać, ale dojść musisz sam. AR nie ma dla niego znaczenia. **Catch Guide** pokazuje strzałkami, gdzie zaraz jechać: gdy strzałka spadnie do kreski nad talerzem, czas na ruch. Sam niczego nie rusza, więc dobrze się na nim uczy map.
 - **osu!mania** - Relax Cheat: każdy klawisz jest dobry. Możesz ustawić, czy jeden klawisz trafia cały akord.
 
-pp liczy się tak, jakby cheatów nie było. Takie wyniki mają osobne [rankingi](/leaderboard?mode=12) i zakładki na profilu, obok Relax i AutoPilot: **Cheat** i **Cheat + Relax** (cheaty razem ze zwykłym modem Relax). Do zwykłych trybów i medali nie trafiają nigdy. Zasady są w [regulaminie](/docs/rules#tsgcheat).
+pp liczy się tak, jakby cheatów nie było. Takie wyniki mają osobne [rankingi](/leaderboard?mode=12) i zakładki na profilu, obok Relax i AutoPilot: **Cheat** i **Cheat + Relax** (cheaty razem ze zwykłym modem Relax). Do zwykłych trybów i medali nie trafiają nigdy. Co trzy miesiące, razem z kwartałem, zaczyna się nowy sezon i te rankingi ruszają od zera, a stare zostają na [stronie sezonów](/seasons/cheat). Zasady są w [regulaminie](/docs/rules#tsgcheat).
 
 ## Czego jeszcze nie ma
 

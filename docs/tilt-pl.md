@@ -114,6 +114,10 @@ Na profilu gracza, w trybie osu!, nad statystykami jest przełącznik na **TSG!t
 
 Poniżej zera się nie spada. Z tą samą osobą liczą się 3 pojedynki na dobę, z tsgsamą wszystkie. Od liczby nerwów zależy miejsce i tytuł: Rage quit (0), Nerwus (50), Opanowany (150), Zimna krew (300), Nerwy ze stali (500) i Boss stołu (800).
 
+## Sezony
+
+Sezon trwa trzy miesiące i zaczyna się razem z kwartałem: 1 stycznia, 1 kwietnia, 1 lipca i 1 października. Wtedy nerwy, wygrane z tsgsamą, jej poziomy i duszki zaczynają się od nowa u wszystkich. Poprzednie sezony, z miejscami i tytułami, zostają na [stronie sezonów](/seasons/tilt) i na profilach. Sezon 0 to wszystko sprzed 27 grudnia 2026.
+
 ## Dobrze wiedzieć
 
 - Na wybór masz od 30 do 60 sekund. Potem serwer wybiera za ciebie, a po trzech takich ruchach z rzędu przegrywasz.

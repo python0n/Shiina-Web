@@ -34,7 +34,7 @@ public class BanchoStats extends APIQuery {
     }
 
     public BanchoStats() {
-        super("stats", 5, 20);
+        super("stats", 300, 20);
     }
 
     public CustomCountResponse getCustomCount() {
@@ -65,8 +65,7 @@ public class BanchoStats extends APIQuery {
     public PlayerCountResponse getPlayerCount() {
         Request request = APIRequest.build("/v1/get_player_count");
 
-        try {
-            Response response = client.newCall(request).execute();
+        try (Response response = App.sharedClient.newCall(request).execute()) {
             JsonElement playerCountElement = JsonParser.parseString(response.body().string());
             JsonElement counts = playerCountElement.getAsJsonObject().get("counts");
             PlayerCountResponse playerCount = new PlayerCountResponse();

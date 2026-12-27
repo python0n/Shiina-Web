@@ -55,6 +55,8 @@ public class TiltStats {
     private List<Duel> recent = new ArrayList<>();
     /** Nerves after each duel, the oldest first. */
     private List<Integer> history = new ArrayList<>();
+    private Seasons.Season season;
+    private List<Seasons.Line> past = new ArrayList<>();
 
     @Data
     public static class Duel {
@@ -73,6 +75,10 @@ public class TiltStats {
 
     public int getWinPercent() {
         return duels == 0 ? 0 : Math.round(100f * wins / duels);
+    }
+
+    static int levelFor(int storyWins) {
+        return Math.min(LEVELS, 1 + storyWins / WINS_FOR_LEVEL);
     }
 
     static int titleFor(int nerves) {
@@ -102,15 +108,19 @@ public class TiltStats {
         }
     }
 
+    /** Only the season which is on, the past ones are on their own page. */
     public static TiltStats of(MySQL mysql, int userId) throws SQLException {
         TiltStats stats = new TiltStats();
+        stats.season = Seasons.current(mysql, Seasons.TILT);
+        stats.past = Seasons.pastTilt(mysql, userId);
+        String since = stats.season == null ? "2026-01-01 00:00:00" : Seasons.sql(stats.season.getStarts());
         Map<String, Integer> cards = new HashMap<>();
         ResultSet rs = mysql.Query("SELECT d.`challenger_id`, d.`winner_id`, d.`reason`, d.`total`, d.`rounds`, d.`story_level`, d.`log`, "
                 + "DATE_FORMAT(d.`ended_at`, '%d.%m.%Y') AS `day`, "
                 + "IF(d.`challenger_id` = ?, d.`challenger_nerves`, d.`boss_nerves`) AS `nerves`, "
                 + "u.`id` AS `other_id`, u.`name` AS `other` FROM `duels` d "
                 + "LEFT JOIN `users` u ON u.`id` = IF(d.`challenger_id` = ?, d.`boss_id`, d.`challenger_id`) "
-                + "WHERE d.`challenger_id` = ? OR d.`boss_id` = ? ORDER BY d.`id` DESC", userId, userId, userId, userId);
+                + "WHERE (d.`challenger_id` = ? OR d.`boss_id` = ?) AND d.`ended_at` >= ? ORDER BY d.`id` DESC", userId, userId, userId, userId, since);
         while (rs.next()) {
             boolean challenger = rs.getInt("challenger_id") == userId;
             boolean won = rs.getInt("winner_id") == userId;
@@ -157,7 +167,8 @@ public class TiltStats {
         cards.entrySet().stream().max(Map.Entry.comparingByValue()).ifPresent(most -> stats.card = most.getKey());
 
         rs = mysql.Query("SELECT COUNT(*) AS `maps`, COALESCE(SUM(`passed` AND `misses` = 0), 0) AS `clean`, "
-                + "COALESCE(AVG(`missed`), 0) AS `missed` FROM `duel_maps` WHERE `user_id` = ?", userId);
+                + "COALESCE(AVG(`missed`), 0) AS `missed` FROM `duel_maps` m "
+                + "JOIN `duels` d ON d.`id` = m.`duel_id` WHERE m.`user_id` = ? AND d.`ended_at` >= ?", userId, since);
         if (rs.next()) {
             stats.maps = rs.getInt("maps");
             stats.cleanMaps = rs.getInt("clean");
@@ -165,7 +176,7 @@ public class TiltStats {
         }
         rs = mysql.Query("SELECT `wins`, `ghosts` FROM `duel_story` WHERE `user_id` = ?", userId);
         if (rs.next()) {
-            stats.level = Math.min(LEVELS, 1 + rs.getInt("wins") / WINS_FOR_LEVEL);
+            stats.level = levelFor(rs.getInt("wins"));
             Map<String, Integer> kept = GSON.fromJson(rs.getString("ghosts"), new TypeToken<Map<String, Integer>>() { }.getType());
             for (String ghost : List.of("fullcombo", "retry", "afk", "farm", "energy", "sniper", "choke", "teacher", "sleep")) {
                 if (kept.containsKey(ghost)) {

@@ -25,9 +25,9 @@ public class APIQuery {
         this.client = App.sharedClient;
     }
 
-    protected APIQuery(String cacheDir, int minutes, int maxIdleConnection) {
+    protected APIQuery(String cacheDir, int seconds, int maxIdleConnection) {
         this.client = new OkHttpClient.Builder()
-                .addNetworkInterceptor(new CacheInterceptor(minutes, TimeUnit.MINUTES))
+                .addNetworkInterceptor(new CacheInterceptor(seconds, TimeUnit.SECONDS))
                 .cache(new Cache(new File(".cache/" + cacheDir), 100L * 1024L * 1024L))
                 .connectionPool(new ConnectionPool(maxIdleConnection, 1, TimeUnit.MINUTES)).build();
     }

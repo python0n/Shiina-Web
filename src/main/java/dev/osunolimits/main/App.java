@@ -289,6 +289,8 @@ shiinaDocs.initializeDocs();
         WebServer.get("/matches/:id", new MatchView());
         WebServer.get("/mp/:id", new MpRedirect());
 
+        // seasons of TSG!cheat and TSG!tilt
+        WebServer.get("/seasons/:kind", new dev.osunolimits.routes.get.SeasonsPage());
         // replays as videos, also those from the Discord bot
         WebServer.get("/videos", new Videos.ListPage());
         WebServer.get("/videos/settings", new Videos.SettingsPage());
@@ -417,6 +419,7 @@ shiinaDocs.initializeDocs();
         WebServer.get("/api/v1/get_first_places", new GetFirstPlaces());
         WebServer.get("/api/v1/get_player_scores", new GetPlayerScores());
         WebServer.get("/api/v1/get_rank_cache", new GetRankCache());
+        WebServer.get("/api/v1/live", new dev.osunolimits.routes.api.get.LiveStatus());
         WebServer.get("/api/v1/get_pp_history", new GetPpHistory());
         WebServer.get("/api/v1/get_playcount_graph", new GetPlaycountGraph());
         WebServer.get("/api/v1/search", new Search());

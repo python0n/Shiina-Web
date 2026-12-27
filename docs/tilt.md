@@ -114,6 +114,10 @@ On the profile of a player, in osu!, a switch above the statistics opens **TSG!t
 
 They never fall below zero. With the same person 3 duels count in 24 hours, with tsgsama all of them. Nerves decide your place and title: Rage quit (0), Nervous (50), Calm (150), Cold blood (300), Nerves of steel (500) and Boss of the table (800).
 
+## Seasons
+
+A season lasts three months and begins with a quarter: 1 January, 1 April, 1 July and 1 October. Then nerves, wins with tsgsama, her levels and ghosts start again for everybody. The past ones, with places and titles, stay on [the page of seasons](/seasons/tilt) and on profiles. Season 0 is everything from before 27 December 2026.
+
 ## Good to know
 
 - You have 30 to 60 seconds for a choice. After that the server chooses for you, and after three such moves in a row you lose.

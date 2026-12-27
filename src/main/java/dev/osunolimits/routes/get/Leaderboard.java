@@ -70,6 +70,7 @@ public class Leaderboard extends Shiina {
             leaderboardResponse.setLeaderboard(trimmedLeaderboard);
         }
 
+        if (cheat) shiina.data.put("season", dev.osunolimits.api.Seasons.current(shiina.mysql, dev.osunolimits.api.Seasons.CHEAT));
         shiina.data.put("countries", CountryLeaderboardTask.get(mode));
         shiina.data.put("leaderboard", leaderboardResponse.getLeaderboard());
 

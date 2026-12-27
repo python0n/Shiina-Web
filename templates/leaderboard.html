@@ -25,6 +25,11 @@
         </div>
 
 
+        <#if season??>
+        <#include "/freemarker/season.ftl">
+        <div class="card mt-4 px-3"><@seasonLine season=season kind="cheat" query="&mode=${mode?c}"/></div>
+        </#if>
+
         <div class="card mt-4 d-flex justify-content-center align-items-center">
             <div class="px-auto row d-flex justify-content-center align-items-center w-100">
                 <button onclick="removeParam('country')"

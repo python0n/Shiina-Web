@@ -75,7 +75,7 @@ Only you can see your numbers, also [on the website](/training-center).
 
 Any replay can become a video, in osu!, taiko, catch and mania: with the button next to a score, by sending an .osr on the [Videos](/videos) page, or with the Discord bot (`=render` records your last play). Videos stay for 30 days.
 
-To make them look like your game, choose **Use this look in replay videos** in the settings of TSG Lazer, in the Skin section. It sends your skin and settings such as dim, volume and cursor. After changes in the game press it again. Everything can also be set on the website, in the [settings of videos](/videos/settings), and you can add a skin there as an .osk file without TSG Lazer. The bot uses the same skin and settings only when your Discord is linked to your TSG account.
+To make them look like your game, choose **Use this look in replay videos** in the settings of TSG Lazer, in the Skin section. It sends your skin and settings such as dim, volume, cursor and the scroll speed of osu!mania. After changes in the game press it again. Everything can also be set on the website, in the [settings of videos](/videos/settings), and you can add a skin there as an .osk file without TSG Lazer. The bot uses the same skin and settings only when your Discord is linked to your TSG account.
 
 When a play has been recorded already, you are asked whether you want that video or a new one, for example after changing the settings.
 
@@ -101,7 +101,7 @@ Timewarp, Hidden Remover and Flashlight Remover are in the other modes too. Besi
 - **osu!catch**: **Auto Dash** (the game dashes for you), **Catch Assist** (helps to catch: a brake, a magnet or a wider plate) and AR Changer. The magnet knows where to stand to catch even a whole wall of fruit and helps you to stay there, but you have to go there yourself. AR does not matter to it. **Catch Guide** shows with arrows where to go next: when an arrow falls to the line above the plate, it is time for the movement. It never moves the plate, so it is good for learning maps.
 - **osu!mania**: Relax Cheat, every key is the right one. You can choose whether one key hits a whole chord.
 
-pp is counted as if there were no cheats. These scores have [rankings](/leaderboard?mode=12) and profile tabs of their own, next to Relax and AutoPilot: **Cheat** and **Cheat + Relax** (cheats together with the normal Relax mod). They never go to the normal modes or medals. The rules are [here](/docs/rules#tsgcheat).
+pp is counted as if there were no cheats. These scores have [rankings](/leaderboard?mode=12) and profile tabs of their own, next to Relax and AutoPilot: **Cheat** and **Cheat + Relax** (cheats together with the normal Relax mod). They never go to the normal modes or medals. Every three months, with the quarter, a new season begins and these rankings start from zero, while the old ones stay on [the page of seasons](/seasons/cheat). The rules are [here](/docs/rules#tsgcheat).
 
 ## What is not there yet
 

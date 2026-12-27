@@ -1505,3 +1505,30 @@ document.addEventListener('click', event => {
 document.addEventListener('turbo:load', () => {
     if (location.hash === '#tilt' && document.querySelector('[data-profile-switch]')) showProfileStats('tilt');
 });
+
+// what a player does and how many are online, without reloading the page
+if (!window.shiinaLiveInit) (function () {
+    window.shiinaLiveInit = true;
+    var EVERY = 4000;
+    function get(url, then) {
+        fetch(url, { credentials: 'same-origin' })
+            .then(function (r) { return r.ok ? r.json() : null; })
+            .then(function (d) { if (d && d.online !== undefined) then(d); })
+            .catch(function () {});
+    }
+    function look() {
+        if (document.hidden) return;
+        var user = document.querySelector('[data-live-user]');
+        if (user) get('/api/v1/live?user=' + user.dataset.liveUser, function (d) {
+            if (!document.body.contains(user)) return;
+            user.classList.toggle('d-none', !d.online);
+            if (d.online) user.querySelector('[data-live-text]').textContent = d.text;
+            var dot = document.querySelector('[data-live-dot]');
+            if (dot) dot.hidden = !d.online;
+        });
+        var count = document.querySelector('[data-live-online]');
+        if (count) get('/api/v1/live', function (d) { count.textContent = d.online; });
+    }
+    setInterval(look, EVERY);
+    document.addEventListener('visibilitychange', look);
+})();

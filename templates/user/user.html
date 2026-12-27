@@ -32,10 +32,8 @@
                             <img src="${avatarServer}/${u.player.info.id?c}?v=${avatarV!""}" alt="Profile picture"
                                 class="img-fluid rounded shadow-lg"
                                 style="width: 150px; height: 150px; object-fit: cover;">
-                            <#if status.player_status.online==true>
-                                <div class="position-absolute bottom-0 end-0 bg-success rounded-circle border border-white border-2"
-                                    style="width: 30px; height: 30px;"></div>
-                            </#if>
+                            <div data-live-dot <#if !status.player_status.online>hidden</#if> class="position-absolute bottom-0 end-0 bg-success rounded-circle border border-white border-2"
+                                style="width: 30px; height: 30px;"></div>
                         </div>
                     </div>
                     <!-- Player Name -->
@@ -52,18 +50,10 @@
                                 </#list>
                             </div>
                         </div>
-                        <#if status.player_status.online==true>
-                            <div
-                                class="d-flex align-items-center bg-gradient bg-opacity-20 rounded-pill px-3 py-2 w-fit">
-                                <div class="bg-success rounded-circle me-2" style="width: 8px; height: 8px;"></div>
-                                <span class="fw-medium">
-                                    <#if status.player_status.status.action==0>${t["profile.idle"]}
-                                        <#elseif status.player_status.status.action==1>${t["profile.online"]}
-                                            <#else>${t["profile.playing"]} ${status.player_status.status.info_text}
-                                    </#if>
-                                </span>
-                            </div>
-                        </#if>
+                        <div data-live-user="${id?c}" class="<#if !status.player_status.online>d-none </#if>d-flex align-items-center bg-gradient bg-opacity-20 rounded-pill px-3 py-2 w-fit">
+                            <div class="bg-success rounded-circle me-2" style="width: 8px; height: 8px;"></div>
+                            <span class="fw-medium" data-live-text>${statusText}</span>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -75,6 +65,10 @@
                 </div>
             </#if>
 
+            <#if season??>
+            <#include "/freemarker/season.ftl">
+            <div class="mx-3 mx-md-4 mt-3"><@seasonLine season=season kind="cheat" query="&mode=${mode?c}" past=pastSeasons/></div>
+            </#if>
             <#include "user/stats.html">
             <#include "user/badges.html">
 

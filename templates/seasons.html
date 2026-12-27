@@ -1,0 +1,77 @@
+<#include "/assets/base.html">
+<#assign modeNames = {"12": "osu!", "13": "taiko", "14": "catch", "15": "mania", "16": "osu! + Relax", "17": "taiko + Relax", "18": "catch + Relax"}>
+<div class="container mb-4">
+    <div class="card p-3 d-flex flex-row flex-wrap gap-3 align-items-center">
+        <div class="btn-group" role="group" aria-label="TSG!cheat, TSG!tilt">
+            <a href="/seasons/cheat" class="btn btn-<#if kind == "cheat">primary<#else>secondary</#if>">TSG!cheat</a>
+            <a href="/seasons/tilt" class="btn btn-<#if kind == "tilt">primary<#else>secondary</#if>">TSG!tilt</a>
+        </div>
+        <div class="btn-group flex-wrap" role="group" aria-label="${t["season.title"]}">
+            <#list seasons as s>
+            <a href="/seasons/${kind}?season=${s.number}<#if kind == "cheat">&mode=${mode?c}</#if>" class="btn btn-<#if s.number == season.number>primary<#else>secondary</#if>">${t["season.number"]?replace("{n}", s.number)}</a>
+            </#list>
+        </div>
+        <#if kind == "cheat" && (modes?size > 1 || modes?size == 1 && modes[0] != mode)>
+        <div class="btn-group flex-wrap" role="group" aria-label="${t["season.mode"]}">
+            <#list modes as m>
+            <a href="/seasons/cheat?season=${season.number}&mode=${m?c}" class="btn btn-<#if m == mode>primary<#else>secondary</#if>">${modeNames[m?c]}</a>
+            </#list>
+        </div>
+        </#if>
+    </div>
+
+    <div class="card mt-4 p-3 p-md-4">
+        <h1 class="h4 mb-1"><#if kind == "cheat">TSG!cheat ${modeNames[mode?c]}<#else>TSG!tilt</#if>, ${t["season.number"]?replace("{n}", season.number)}</h1>
+        <p class="text-muted mb-3">${season.from} - ${season.to}<#if season.on>, ${t["season.days_left"]?replace("{n}", season.daysLeft?c)}<#else>, ${t["season.over"]}</#if></p>
+        <#if lines?size == 0>
+        <p class="text-center text-muted py-4 mb-0">${t["season.empty"]}</p>
+        <#else>
+        <div class="table-responsive">
+        <table class="table shiina-season-table align-middle mb-0">
+            <thead><tr>
+                <th>#</th><th>${t["season.player"]}</th>
+                <#if kind == "cheat">
+                <th class="text-end">pp</th><th class="text-end">${t["stats.accuracy"]}</th><th class="text-end d-none d-md-table-cell">${t["season.plays"]}</th><th class="text-end d-none d-md-table-cell">${t["stats.ranked_score"]}</th>
+                <#else>
+                <th class="text-end">${t["tilt.nerves"]}</th><th class="d-none d-md-table-cell">${t["season.rank_title"]}</th><th class="text-end">${t["season.won_lost"]}</th><th class="text-end d-none d-md-table-cell">${t["season.level"]}</th><th class="text-end d-none d-md-table-cell">${t["season.ghosts"]}</th>
+                </#if>
+            </tr></thead>
+            <tbody>
+            <#list lines as line>
+            <tr>
+                <td>${line.place}</td>
+                <td><a href="/u/${line.playerId?c}<#if kind == "cheat">?mode=${mode?c}</#if>" class="d-inline-flex align-items-center gap-2"><img src="${avatarServer}/${line.playerId?c}?v=${avatarV!""}" alt="" width="32" height="32" class="rounded" loading="lazy">${line.name}</a></td>
+                <#if kind == "cheat">
+                <td class="text-end"><b>${line.pp}</b></td><td class="text-end">${line.acc?string("0.00")}%</td><td class="text-end d-none d-md-table-cell">${line.plays}</td><td class="text-end d-none d-md-table-cell">${line.score}</td>
+                <#else>
+                <td class="text-end"><b>${line.nerves}</b></td><td class="d-none d-md-table-cell">${t["tilt.title." + line.title]}</td><td class="text-end">${line.won} - ${line.lost}</td><td class="text-end d-none d-md-table-cell">${line.level}</td><td class="text-end d-none d-md-table-cell">${line.ghosts}</td>
+                </#if>
+            </tr>
+            </#list>
+            </tbody>
+        </table>
+        </div>
+        </#if>
+    </div>
+
+    <#if kind == "cheat" && plays?size gt 0>
+    <div class="card mt-4 p-3 p-md-4">
+        <h2 class="h5 mb-3">${t["season.best_plays"]}</h2>
+        <div class="table-responsive">
+        <table class="table shiina-season-table align-middle mb-0">
+            <tbody>
+            <#list plays as play>
+            <tr>
+                <td><a href="/scores/${play.id?c}">${play.map}</a></td>
+                <td><a href="/u/${play.playerId?c}?mode=${mode?c}">${play.player}</a></td>
+                <td class="text-end">${play.acc?string("0.00")}%</td>
+                <td class="text-end"><b>${play.pp?string("0")}pp</b></td>
+            </tr>
+            </#list>
+            </tbody>
+        </table>
+        </div>
+    </div>
+    </#if>
+</div>
+<#include "/assets/footer.html">

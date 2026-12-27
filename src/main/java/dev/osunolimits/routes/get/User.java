@@ -124,6 +124,8 @@ public class User extends Shiina {
 
         if (LazerRelease.isCheatMode(mode)) {
             player.getStats().put(String.valueOf(mode), cheatStats(shiina, user, id, mode));
+            shiina.data.put("season", dev.osunolimits.api.Seasons.current(shiina.mysql, dev.osunolimits.api.Seasons.CHEAT));
+            shiina.data.put("pastSeasons", dev.osunolimits.api.Seasons.pastCheat(shiina.mysql, id, mode));
         }
 
         UserInfoObject userInfo = gson.fromJson(App.appCache.get("shiina:user:" + id), UserInfoObject.class);
@@ -243,6 +245,7 @@ public class User extends Shiina {
             shiina.data.put("tilt", dev.osunolimits.api.TiltStats.of(shiina.mysql, id));
         }
         shiina.data.put("status", userStatus);
+        shiina.data.put("statusText", dev.osunolimits.routes.api.get.LiveStatus.text(shiina, userStatus));
         // link preview: rank, pp, accuracy and plays in the mode that is open
         String seoDesc = App.customization.get("homeDescription").toString();
         FullUser.UserStats seoStats = user.getPlayer().getStats().get(String.valueOf(mode));

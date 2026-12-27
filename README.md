@@ -61,6 +61,8 @@ still applies. This page lists what the fork changes and the extra settings it n
   Without its address the pages say that videos are off.
 
 ### TSG Lazer
+- Seasons of TSG!cheat and TSG!tilt: `/seasons/cheat` and `/seasons/tilt` show the one which is on and all of the past ones. bancho begins a new
+  one every quarter, and what a player did in the past ones is also on their profile.
 - TSG!cheat: Cheat and Cheat + Relax next to Relax and AutoPilot on `/leaderboard` and on profiles, for plays with
   the cheats of our lazer client (bancho modes 12 and 16). They are not in the normal modes or the public API.
 - Scores from lazer are marked on their page, with the mods as lazer sent them (e.g. `NC 1.25x`). The replay
