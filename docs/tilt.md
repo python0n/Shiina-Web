@@ -78,7 +78,7 @@ Every second round the boss makes up a new rule (against tsgsama it is always he
 
 ## tsgsama and the ghosts
 
-Duels with tsgsama have four levels. Three wins take you to the next one, and her limit grows: 35, 42, 48 and 54. She does not use cards, she has her rules instead.
+Duels with tsgsama have four levels. Three wins take you to the next one, and her limit grows: 32, 37, 42 and 47. She does not use cards, she has her rules instead.
 
 You start with the first five cards of the table. After each win **ghosts of wasted notes** fly out of her, and you can keep one of three for good:
 
@@ -123,4 +123,4 @@ A season lasts three months and begins with a quarter: 1 January, 1 April, 1 Jul
 - You have 30 to 60 seconds for a choice. After that the server chooses for you, and after three such moves in a row you lose.
 - Maps are downloaded by themselves, also those you watch.
 - Leaving the table means losing.
-- Your level comes from the maps you have been passing cleanly.
+- Your level comes from the maps you have been passing cleanly. The usual maps are a little below it, because you play each one only once. A map with power 7 is about 0.2 stars above it and one with power 9 about 0.5.

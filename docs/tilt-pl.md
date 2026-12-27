@@ -78,7 +78,7 @@ Co drugą rundę boss (z tsgsamą zawsze ona, a między graczami ktoś z Was, wy
 
 ## tsgsama i duszki
 
-Pojedynki z tsgsamą mają cztery poziomy. Po trzech wygranych wchodzisz na następny, a jej limit rośnie: 35, 42, 48 i 54. Ona nie używa kart, ma za to swoje zasady.
+Pojedynki z tsgsamą mają cztery poziomy. Po trzech wygranych wchodzisz na następny, a jej limit rośnie: 32, 37, 42 i 47. Ona nie używa kart, ma za to swoje zasady.
 
 Zaczynasz z pięcioma pierwszymi kartami z tabelki. Po każdej wygranej wylatują z niej **duszki zmarnowanych nut** i jednego z trzech możesz zatrzymać na zawsze:
 
@@ -123,4 +123,4 @@ Sezon trwa trzy miesiące i zaczyna się razem z kwartałem: 1 stycznia, 1 kwiet
 - Na wybór masz od 30 do 60 sekund. Potem serwer wybiera za ciebie, a po trzech takich ruchach z rzędu przegrywasz.
 - Mapy pobierają się same, także te, które oglądasz.
 - Wyjście od stołu to przegrana.
-- Twój poziom gra bierze z map, które ostatnio zdajesz czysto.
+- Twój poziom gra bierze z map, które ostatnio zdajesz czysto. Zwykłe mapy są trochę poniżej niego, bo każdą grasz tylko raz. Mapa z mocą 7 ma około 0.2 gwiazdki więcej, a z mocą 9 około 0.5.
