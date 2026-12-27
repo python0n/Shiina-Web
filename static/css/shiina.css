@@ -1487,14 +1487,6 @@ a.shiina-follower-count:hover div {
     filter: drop-shadow(0 2px 4px rgba(0,0,0,0.5));
 }
 
-.osu-grade.grade-f {
-    background: rgba(231,76,60,0.3);
-    border-color: #e74c3c;
-    color: #fff;
-    font-size: 20px;
-    font-weight: bold;
-}
-
 .osu-score-info {
     flex: 1;
     min-width: 0;
@@ -2237,12 +2229,6 @@ a.shiina-follower-count:hover div {
     filter: drop-shadow(0 4px 8px rgba(0,0,0,0.5));
 }
 
-.osu-score-hero-grade .osu-grade.grade-f {
-    background: rgba(231,76,60,0.4);
-    border-color: rgba(231,76,60,0.7);
-    font-size: 32px;
-}
-
 .hover-bg-light:hover {
     background-color: rgba(255,255,255,0.05) !important;
     transition: background-color 0.2s ease;
@@ -2522,12 +2508,6 @@ a.shiina-follower-count:hover div {
     height: 100%;
     filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.3));
 
-}
-
-.grade-f {
-    border-radius: 50%;
-    font-size: 22px;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
 }
 
 /* Score details section */

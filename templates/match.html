@@ -201,11 +201,7 @@
                                                 </td>
                                                 <td class="r-side">
                                                     <#assign g = s.grade>
-                                                    <#if ['XH','X','SH','S','A','B','C','D']?seq_contains(g)>
-                                                        <img src="/img/ranking/ranking-${g}.png" alt="${g}" title="${g}" style="height:24px;">
-                                                    <#else>
-                                                        <span class="text-danger fw-bold">F</span>
-                                                    </#if>
+                                                    <img src="/img/ranking/ranking-${['XH','X','SH','S','A','B','C','D']?seq_contains(g)?then(g, 'F')}.png" alt="${g}" title="${g}" style="height:24px;">
                                                 </td>
                                                 <td class="r-hide pe-3">
                                                     <#if s.passed>

@@ -1040,9 +1040,7 @@ function loadScorePanel(
         </div>`
     );
 
-    const gradeDisplay = grade.toLowerCase() === 'f'
-        ? `<div class="osu-grade grade-f"><i class="fas fa-times"></i></div>`
-        : `<div class="osu-grade"><img src="/img/ranking/ranking-${grade}.png" alt="Grade ${grade}"></div>`;
+    const gradeDisplay = `<div class="osu-grade"><img src="/img/ranking/ranking-${grade}.png" alt="Grade ${grade}"></div>`;
 
     let downloadButton = ``;
 
