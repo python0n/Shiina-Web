@@ -128,6 +128,10 @@ public class UserScore extends Shiina {
             }
         }
         shiina.data.put("score", s);
+        Integer season = dev.osunolimits.api.Seasons.ofPlay(shiina.mysql, id);
+        if (season != null) {
+            shiina.data.put("scoreSeason", season);
+        }
         if (shiina.loggedIn && shiina.user.id == s.getUserId()) {
             shiina.data.put("canPin", true);
             java.sql.ResultSet pinRs = shiina.mysql.Query("SELECT pinned FROM scores WHERE id = ?", id);

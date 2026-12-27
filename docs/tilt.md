@@ -16,9 +16,9 @@ In the game: **Play**, then **tilt**. You can look for an opponent or play with 
 1. **You see the powers of three maps**, from 1 (a stroll) to 9 (a wall). The challenger takes them or asks for other ones. The first change in a round is free, the second costs a token, the third two and so on. Next to the number of the round you see how long its maps are: 0:30-1:00, 1:01-2:00, 2:01-3:00, 3:01-4:00 or 4:01-5:00. The server draws it for each round. Under the power there are CS, AR and OD of the map you would play.
 2. **The maps go face down** and are shuffled. Nobody knows which one is which.
 3. **The challenger plays cards**, as many as they like, then takes one map.
-4. **The boss does the same** with the two maps that are left.
+4. **The boss does the same** with the two maps that are left. You see which one goes to them, and then both maps are turned over: the power, the title and the stars.
 5. **You play at the same time.** It starts when both of you have your maps, after 45 seconds at the latest. Whoever is done first waits, or watches the other one. Nobody waits for tsgsama: her result is there as soon as you are done.
-6. **Both results are shown together.** When somebody goes over their limit, they lose. When both do it in the same round, it is a draw: the tilt of both goes down and you play on.
+6. **Both results are shown together**: accuracy, misses, combo and the tilt it gave. The list icon next to the emotes shows them again. When somebody goes over their limit, they lose. When both do it in the same round, it is a draw: the tilt of both goes down and you play on.
 
 A duel usually takes about 7 rounds, which is around 20 minutes. The server draws who is the boss, and in duels with tsgsama it is always her.
 
@@ -116,7 +116,7 @@ They never fall below zero. With the same person 3 duels count in 24 hours, with
 
 ## Seasons
 
-A season lasts three months and begins with a quarter: 1 January, 1 April, 1 July and 1 October. Then nerves, wins with tsgsama, her levels and ghosts start again for everybody. The past ones, with places and titles, stay on [the page of seasons](/seasons/tilt) and on profiles. Season 0 is everything until 27 December 2026.
+A season lasts three months and begins with a quarter: 1 January, 1 April, 1 July and 1 October. Then nerves, wins with tsgsama, her levels and ghosts start again for everybody. The past ones, with places and titles, stay on [the page of seasons](/seasons/tilt) and on profiles. Season 0 is everything until 27 December 2026. In the game the ranking of each season is on the screen of TSG!tilt.
 
 ## Good to know
 

@@ -1032,6 +1032,12 @@ function loadScorePanel(
         ` <span class="mod-pill badge bg-warning bg-opacity-50 text-warning border border-warning">${mods.join(", ")}</span>`
     );
 
+    // plays with cheats belong to a season, and only the ones of this season count
+    const seasonDisplay = createBadge(
+        Number.isInteger(score.season),
+        ` <span class="mod-pill badge bg-secondary bg-opacity-50 border border-secondary">${tr('js.season', 'Season {n}').replace('{n}', score.season)}</span>`
+    );
+
     const weightDisplay = createBadge(
         weight > 0,
         `<div class="weight-badge badge bg-info bg-opacity-25 text-info border border-info" title="${tr('js.weight_tip', 'Weight contribution to profile pp')}">
@@ -1068,7 +1074,7 @@ function loadScorePanel(
                 <!-- Score Info -->
                 <div class="osu-score-info">
                     <div class="osu-beatmap-title">
-                        ${sanitizedName}${modsDisplay}
+                        ${sanitizedName}${modsDisplay}${seasonDisplay}
                     </div>
 
                     <div class="osu-score-stats">

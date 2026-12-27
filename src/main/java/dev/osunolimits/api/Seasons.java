@@ -109,6 +109,15 @@ public final class Seasons {
         return all(mysql, kind).stream().filter(Season::isOn).findFirst().orElse(null);
     }
 
+    /** A column with the season of a play `s`, null outside of TSG!cheat. */
+    public static final String OF_PLAY = "IF(s.`mode` >= 12, COALESCE((SELECT MAX(n.`number`) FROM `seasons` n WHERE n.`kind` = 'cheat' AND n.`starts_at` <= s.`play_time`), 0), NULL) AS `season`";
+
+    /** The season of a play in TSG!cheat, null for any other one. */
+    public static Integer ofPlay(MySQL mysql, long scoreId) throws SQLException {
+        ResultSet rs = mysql.Query("SELECT " + OF_PLAY + " FROM `scores` s WHERE s.`id` = ?", scoreId);
+        return rs != null && rs.next() ? rs.getObject("season", Integer.class) : null;
+    }
+
     /** Modes of TSG!cheat somebody has any pp in. */
     public static List<Integer> modes(MySQL mysql, Season season) throws SQLException {
         List<Integer> modes = new ArrayList<>();

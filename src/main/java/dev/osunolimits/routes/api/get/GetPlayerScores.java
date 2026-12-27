@@ -3,6 +3,7 @@ package dev.osunolimits.routes.api.get;
 import java.sql.ResultSet;
 import java.util.ArrayList;
 
+import dev.osunolimits.api.Seasons;
 import dev.osunolimits.modules.ShiinaRoute.ShiinaRequest;
 import dev.osunolimits.modules.utils.MySQLRoute;
 import dev.osunolimits.modules.ShiinaRoute;
@@ -20,7 +21,7 @@ public class GetPlayerScores extends MySQLRoute {
     private final String GET_PLAYER_SCORES_RECENT =
         "SELECT s.id AS score_id, s.userid, s.map_md5, m.id AS map_id, " +
         "m.set_id AS map_set_id, m.filename AS map_name, s.score AS max_score, " +
-        "s.pp, s.acc, s.mods, s.grade, s.play_time, s.pinned, JSON_EXTRACT(l.data, '$.mods') AS lazer_mods " +
+        "s.pp, s.acc, s.mods, s.grade, s.play_time, s.pinned, " + Seasons.OF_PLAY + ", JSON_EXTRACT(l.data, '$.mods') AS lazer_mods " +
         "FROM scores s " +
         "JOIN maps m ON s.map_md5 = m.md5 " +
         "LEFT JOIN lazer_scores l ON l.score_id = s.id " +
@@ -30,7 +31,7 @@ public class GetPlayerScores extends MySQLRoute {
     private final String GET_PLAYER_SCORES_BEST =
         "SELECT s.id AS score_id, s.userid, s.map_md5, m.id AS map_id, " +
         "m.set_id AS map_set_id, m.filename AS map_name, s.score AS max_score, " +
-        "s.pp, s.acc, s.mods, s.grade, s.play_time, s.pinned, JSON_EXTRACT(l.data, '$.mods') AS lazer_mods " +
+        "s.pp, s.acc, s.mods, s.grade, s.play_time, s.pinned, " + Seasons.OF_PLAY + ", JSON_EXTRACT(l.data, '$.mods') AS lazer_mods " +
         "FROM scores s " +
         "JOIN maps m ON s.map_md5 = m.md5 " +
         "LEFT JOIN lazer_scores l ON l.score_id = s.id " +
@@ -42,7 +43,7 @@ public class GetPlayerScores extends MySQLRoute {
         return "SELECT * FROM (" +
             "SELECT s.id AS score_id, s.userid, s.map_md5, m.id AS map_id, " +
             "m.set_id AS map_set_id, m.filename AS map_name, s.score AS max_score, " +
-            "s.pp, s.acc, s.mods, s.grade, s.play_time, s.pinned, JSON_EXTRACT(l.data, '$.mods') AS lazer_mods, " +
+            "s.pp, s.acc, s.mods, s.grade, s.play_time, s.pinned, " + Seasons.OF_PLAY + ", JSON_EXTRACT(l.data, '$.mods') AS lazer_mods, " +
             "l.score_id IS NOT NULL AS is_lazer, ROW_NUMBER() OVER (ORDER BY s.pp DESC, s.id) - 1 AS place " +
             "FROM scores s " +
             "JOIN maps m ON s.map_md5 = m.md5 " +
@@ -55,7 +56,7 @@ public class GetPlayerScores extends MySQLRoute {
     private final String GET_PLAYER_SCORES_PINNED =
         "SELECT s.id AS score_id, s.userid, s.map_md5, m.id AS map_id, " +
         "m.set_id AS map_set_id, m.filename AS map_name, s.score AS max_score, " +
-        "s.pp, s.acc, s.mods, s.grade, s.play_time, s.pinned, JSON_EXTRACT(l.data, '$.mods') AS lazer_mods " +
+        "s.pp, s.acc, s.mods, s.grade, s.play_time, s.pinned, " + Seasons.OF_PLAY + ", JSON_EXTRACT(l.data, '$.mods') AS lazer_mods " +
         "FROM scores s " +
         "JOIN maps m ON s.map_md5 = m.md5 " +
         "LEFT JOIN lazer_scores l ON l.score_id = s.id " +
@@ -145,6 +146,7 @@ public class GetPlayerScores extends MySQLRoute {
             score.setGrade(scoresQuery.getString("grade"));
             score.setPlay_time(scoresQuery.getString("play_time"));
             score.setPinned(scoresQuery.getInt("pinned"));
+            score.setSeason(scoresQuery.getObject("season", Integer.class));
             playerScores.add(score);
             iteration++;
         }
@@ -185,5 +187,7 @@ public class GetPlayerScores extends MySQLRoute {
         private String grade;
         private String play_time;
         private int pinned;
+        /** Only in TSG!cheat. */
+        private Integer season;
     }
 }

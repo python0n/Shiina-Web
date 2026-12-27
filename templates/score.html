@@ -189,6 +189,12 @@
                                     <span class="fw-medium">${t["score.play_time"]}</span>
                                     <span data-timestamp-format="local" data-timestamp="${score.playTime}">${score.playTime} UTC</span>
                                 </div>
+                                <#if scoreSeason??>
+                                <div class="d-flex justify-content-between align-items-center p-2 bg-light bg-opacity-10 rounded">
+                                    <span class="fw-medium">TSG!cheat</span>
+                                    <a href="/seasons/cheat?season=${scoreSeason?c}&mode=${score.mode}">${t["season.number"]?replace("{n}", scoreSeason?c)}</a>
+                                </div>
+                                </#if>
                                 <#if score.status??>
                                 <div class="d-flex justify-content-between align-items-center p-2 bg-light bg-opacity-10 rounded">
                                     <span class="fw-medium">${t["score.status"]}</span>

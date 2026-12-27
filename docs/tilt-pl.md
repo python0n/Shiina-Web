@@ -16,9 +16,9 @@ W grze: **Play**, potem **tilt**. Możesz poszukać przeciwnika albo zagrać z t
 1. **Widać moce trzech map**, od 1 (spacerek) do 9 (ściana). Wyzywający bierze je albo prosi o inne. Pierwsza zmiana w rundzie jest darmowa, druga kosztuje żeton, trzecia dwa i tak dalej. Obok numeru rundy widać, jak długie są jej mapy: 0:30-1:00, 1:01-2:00, 2:01-3:00, 3:01-4:00 albo 4:01-5:00. Losuje to serwer, osobno na każdą rundę. Pod mocą są CS, AR i OD mapy, którą zagrasz.
 2. **Mapy idą na stół zakryte** i są tasowane. Nikt nie wie, która jest która.
 3. **Wyzywający gra karty**, ile chce, a potem bierze jedną mapę.
-4. **Boss robi to samo** z dwiema mapami, które zostały.
+4. **Boss robi to samo** z dwiema mapami, które zostały. Widać, którą zabiera, a potem obie mapy się odkrywają: moc, tytuł i gwiazdki.
 5. **Gracie w tym samym czasie.** Start jest, gdy oboje macie swoje mapy pobrane, najpóźniej po 45 sekundach. Kto skończy pierwszy, czeka albo włącza oglądanie przeciwnika. Z tsgsamą się nie czeka: jej wynik jest, gdy tylko skończysz.
-6. **Oba wyniki pokazują się razem.** Gdy ktoś przebije limit, runda się kończy i ten ktoś przegrywa. Jeśli oboje przebiją limit w tej samej rundzie, jest remis: tilt obu spada i gracie dalej.
+6. **Oba wyniki pokazują się razem**: celność, missy, combo i ile tiltu z tego wyszło. Można do nich wrócić ikoną listy obok emotek. Gdy ktoś przebije limit, runda się kończy i ten ktoś przegrywa. Jeśli oboje przebiją limit w tej samej rundzie, jest remis: tilt obu spada i gracie dalej.
 
 Pojedynek to zwykle około 7 rund, razem jakieś 20 minut. Kto jest bossem, losuje serwer, a z tsgsamą bossem jest zawsze ona.
 
@@ -116,7 +116,7 @@ Poniżej zera się nie spada. Z tą samą osobą liczą się 3 pojedynki na dob�
 
 ## Sezony
 
-Sezon trwa trzy miesiące i zaczyna się razem z kwartałem: 1 stycznia, 1 kwietnia, 1 lipca i 1 października. Wtedy nerwy, wygrane z tsgsamą, jej poziomy i duszki zaczynają się od nowa u wszystkich. Poprzednie sezony, z miejscami i tytułami, zostają na [stronie sezonów](/seasons/tilt) i na profilach. Sezon 0 to wszystko do 27 grudnia 2026.
+Sezon trwa trzy miesiące i zaczyna się razem z kwartałem: 1 stycznia, 1 kwietnia, 1 lipca i 1 października. Wtedy nerwy, wygrane z tsgsamą, jej poziomy i duszki zaczynają się od nowa u wszystkich. Poprzednie sezony, z miejscami i tytułami, zostają na [stronie sezonów](/seasons/tilt) i na profilach. Sezon 0 to wszystko do 27 grudnia 2026. W grze ranking każdego sezonu jest na ekranie TSG!tilt.
 
 ## Dobrze wiedzieć
 
