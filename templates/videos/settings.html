@@ -6,6 +6,7 @@
     <div class="card-body">
       <h1 class="h4 mb-2"><i class="fa-solid fa-sliders me-2"></i>${t["videos.settings_title"]}</h1>
       <p class="mb-0 text-muted">${t["videos.settings_intro"]} <#if fromGame>${t["videos.from_game"]}<#else>${t["videos.from_game_how"]}</#if></p>
+      <p class="mb-0 mt-1 small text-muted">${t["videos.std_mark"]?cap_first}: ${t["videos.std_only"]}</p>
     </div>
   </div>
   <form data-turbo="false" method="post" action="/videos/settings" id="videoSettings">
@@ -22,11 +23,11 @@
         <legend class="h5">${g.name}</legend>
         <#list g.options as o>
           <#if o.type == "bool">
-          <label class="shiina-video-option"><span>${o.name}</span><input class="form-check-input" type="checkbox" name="${o.key}" value="1" <#if o.on>checked</#if>></label>
+          <label class="shiina-video-option"><span>${o.name}<#if o.stdOnly> <small class="text-muted" title="${t["videos.std_only"]}">(${t["videos.std_mark"]})</small></#if></span><input class="form-check-input" type="checkbox" name="${o.key}" value="1" <#if o.on>checked</#if>></label>
           <#elseif o.type == "number">
-          <label class="shiina-video-option"><span>${o.name}</span><output>${o.value?c}</output><input class="form-range" type="range" name="${o.key}" min="${o.min?c}" max="${o.max?c}" value="${o.value?c}" oninput="this.previousElementSibling.value = this.value"></label>
+          <label class="shiina-video-option"><span>${o.name}<#if o.stdOnly> <small class="text-muted" title="${t["videos.std_only"]}">(${t["videos.std_mark"]})</small></#if></span><output>${o.value?c}</output><input class="form-range" type="range" name="${o.key}" min="${o.min?c}" max="${o.max?c}" value="${o.value?c}" oninput="this.previousElementSibling.value = this.value"></label>
           <#else>
-          <label class="shiina-video-option"><span>${o.name}</span><select class="form-select form-select-sm" name="${o.key}"><#list o.choices as value, name><option value="${value}" <#if value == o.value>selected</#if>>${name}</option></#list></select></label>
+          <label class="shiina-video-option"><span>${o.name}<#if o.stdOnly> <small class="text-muted" title="${t["videos.std_only"]}">(${t["videos.std_mark"]})</small></#if></span><select class="form-select form-select-sm" name="${o.key}"><#list o.choices as value, name><option value="${value}" <#if value == o.value>selected</#if>>${name}</option></#list></select></label>
           </#if>
         </#list>
       </div></fieldset>

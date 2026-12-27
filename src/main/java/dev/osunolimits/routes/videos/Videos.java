@@ -297,6 +297,7 @@ public abstract class Videos extends Shiina {
                     line.put("key", e.getKey());
                     line.put("name", o.get(polish ? "name_pl" : "name").getAsString());
                     line.put("type", type);
+                    line.put("stdOnly", o.has("danser_only") && o.get("danser_only").getAsBoolean());
                     JsonElement value = values.get(e.getKey());
                     if ("bool".equals(type)) {
                         line.put("on", value.getAsBoolean());
