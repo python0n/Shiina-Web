@@ -1,17 +1,17 @@
-# Shiina-Web - taksiegra fork
+# Shiina-Web - taksiegra
 
 ![GitHub last commit](https://img.shields.io/github/last-commit/python0n/Shiina-Web/dev?label=Last%20commit&color=1783a3)
 ![GitHub License](https://img.shields.io/github/license/python0n/Shiina-Web?label=License&color=1783a3)
-![Upstream](https://img.shields.io/badge/upstream-osu--NoLimits%2FShiina--Web-1783a3)
+![Based on](https://img.shields.io/badge/based%20on-osu--NoLimits%2FShiina--Web-1783a3)
 
-Web frontend of the [taksiegra](https://osu.taksiegra.ovh) osu! private server, a fork of
-[Shiina-Web](https://github.com/osu-NoLimits/Shiina-Web) by osu!NoLimits. It runs next to our
-fork of [bancho.py-ex](https://github.com/python0n/bancho.py-ex) and reads the same database.
+Web frontend of the [taksiegra](https://osu.taksiegra.ovh) osu! private server, based on
+[Shiina-Web](https://github.com/osu-NoLimits/Shiina-Web) by osu!NoLimits. It started as a fork and is now
+developed on its own. It runs next to our [bancho.py-ex](https://github.com/python0n/bancho.py-ex) and reads the same database.
 
-Setup and theming work like upstream, so the [upstream wiki](https://osu-nolimits.github.io/wiki/)
-still applies. This page lists what the fork changes and the extra settings it needs.
+Setup and theming work like in the original, so the [original wiki](https://osu-nolimits.github.io/wiki/)
+still applies. This page lists what we changed and the extra settings it needs.
 
-## What the fork adds
+## What we added
 
 ### Players and scores
 - Pinned scores on profiles, with drag and drop ordering.
@@ -196,8 +196,8 @@ Everything else is described in `.config/.env.example`.
 
 ## License and credits
 
-MIT, see [LICENSE](/LICENSE). The original work is copyright osu!NoLimits (2024-2025); this fork
-keeps their notice and the same licence.
+MIT, see [LICENSE](/LICENSE). The original work is copyright osu!NoLimits (2024-2025); this
+version keeps their notice and the same licence.
 
 Built on [Shiina-Web](https://github.com/osu-NoLimits/Shiina-Web) by osu!NoLimits and its contributors:
 
@@ -205,4 +205,4 @@ Built on [Shiina-Web](https://github.com/osu-NoLimits/Shiina-Web) by osu!NoLimit
   <img src="https://contrib.rocks/image?repo=osu-NoLimits/Shiina-Web" alt="Shiina-Web contributors" />
 </a>
 
-Fork maintained by [python0n](https://github.com/python0n).
+Maintained by [python0n](https://github.com/python0n).
