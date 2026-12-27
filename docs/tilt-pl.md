@@ -13,7 +13,7 @@ W grze: **Play**, potem **tilt**. Możesz poszukać przeciwnika albo zagrać z t
 
 ## Jak wygląda runda
 
-1. **Widać moce trzech map**, od 1 (spacerek) do 9 (ściana). Wyzywający bierze je albo prosi o inne. Pierwsza zmiana w rundzie jest darmowa, druga kosztuje żeton, trzecia dwa i tak dalej. Obok numeru rundy widać, jak długie są jej mapy: 0:30-1:00, 1:01-2:00, 2:01-3:00 albo 3:01-5:00. Losuje to serwer, osobno na każdą rundę.
+1. **Widać moce trzech map**, od 1 (spacerek) do 9 (ściana). Wyzywający bierze je albo prosi o inne. Pierwsza zmiana w rundzie jest darmowa, druga kosztuje żeton, trzecia dwa i tak dalej. Obok numeru rundy widać, jak długie są jej mapy: 0:30-1:00, 1:01-2:00, 2:01-3:00, 3:01-4:00 albo 4:01-5:00. Losuje to serwer, osobno na każdą rundę. Pod mocą są CS, AR i OD mapy, którą zagrasz.
 2. **Mapy idą na stół zakryte** i są tasowane. Nikt nie wie, która jest która.
 3. **Wyzywający gra karty**, ile chce, a potem bierze jedną mapę.
 4. **Boss robi to samo** z dwiema mapami, które zostały.
@@ -43,7 +43,7 @@ Po każdej mapie dostajesz kartę, po mocnych mapach częściej te lepsze. Na r�
 
 | Karta | Co robi (poziom 1 / 2 / 3) |
 |---|---|
-| Podgląd | Pokazuje moc jednej zakrytej mapy. Na wyższych poziomach z szansą 40% / 80% także drugiej |
+| Podgląd | Pokazuje moc, CS, AR i OD jednej zakrytej mapy. Na wyższych poziomach z szansą 40% / 80% także drugiej |
 | Dwa naraz | Grasz dwie mapy pod rząd, a przeciwnik dostaje to, co zostanie. Z szansą 10% / 25% / 50% pierwsza daje połowę tiltu |
 | Głęboki wdech | Zabiera 6 / 8 / 10 tiltu, ale twój limit spada o 3 na stałe |
 | Teraz mnie widzisz | Następna mapa przeciwnika jest z Hidden |

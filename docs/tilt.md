@@ -13,7 +13,7 @@ In the game: **Play**, then **tilt**. You can look for an opponent or play with 
 
 ## A round
 
-1. **You see the powers of three maps**, from 1 (a stroll) to 9 (a wall). The challenger takes them or asks for other ones. The first change in a round is free, the second costs a token, the third two and so on. Next to the number of the round you see how long its maps are: 0:30-1:00, 1:01-2:00, 2:01-3:00 or 3:01-5:00. The server draws it for each round.
+1. **You see the powers of three maps**, from 1 (a stroll) to 9 (a wall). The challenger takes them or asks for other ones. The first change in a round is free, the second costs a token, the third two and so on. Next to the number of the round you see how long its maps are: 0:30-1:00, 1:01-2:00, 2:01-3:00, 3:01-4:00 or 4:01-5:00. The server draws it for each round. Under the power there are CS, AR and OD of the map you would play.
 2. **The maps go face down** and are shuffled. Nobody knows which one is which.
 3. **The challenger plays cards**, as many as they like, then takes one map.
 4. **The boss does the same** with the two maps that are left.
@@ -43,7 +43,7 @@ You get a card after each map, and after strong maps the better ones come more o
 
 | Card | What it does (level 1 / 2 / 3) |
 |---|---|
-| Peek | Shows the power of one covered map. On higher levels with a 40% / 80% chance of another one too |
+| Peek | Shows the power, CS, AR and OD of one covered map. On higher levels with a 40% / 80% chance of another one too |
 | Two at once | You play two maps in a row and the opponent gets what is left. With a 10% / 25% / 50% chance the first one gives half of its tilt |
 | Deep breath | Takes away 6 / 8 / 10 tilt, but your limit falls by 3 for good |
 | Now you see me | The next map of the opponent is with Hidden |
