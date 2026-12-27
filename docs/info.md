@@ -93,7 +93,7 @@ Over the next year the server put together over the holidays grew into something
 - **May and June 2026**: the end of CGNAT. The server got its own public IP and a certificate, and support for the tournament client opened the way to tournaments on taksiegra.
 - **October 2026**: the [status page](https://taksiegra.ovh/status/), rules, API documentation, pp reworks and a big clean-up of scores, maps and accounts.
 - **November 2026**: the [pp calculator](/pp), [chat on the website](/chat), encrypted IRC, notifications, password reset by e-mail and a full security review. The system disk died too: the server ran from a spare one for a while and then moved to a new SSD without losing any data. The [replay analyzer](/analyzer) learned all four modes and got a player in the browser and anticheat hints for the staff.
-- **December 2026**: TSG Lazer.
+- **December 2026**: TSG Lazer, with multiplayer shared with stable, the [training center](/training-center) and duels of [TSG!tilt](/docs/tilt). Also [videos of replays](/videos) and seasons in TSG!cheat and TSG!tilt.
 
 ## TSG Lazer
 
@@ -116,7 +116,7 @@ Most of the work went into details:
 - **TSG Lazer** (C#): the client based on osu!lazer.
 - **pp-lab**: the pp calculator and reworks.
 - **osz2-service**: handles maps sent from the editor.
-- **The Discord bot**, the status page and daily backups. The bot also turns replays into videos, recorded with [danser](https://github.com/Wieku/danser-go) (Wieku).
+- **The Discord bot**, the status page and daily backups. The bot and the website also turn replays into videos: osu! is recorded with [danser](https://github.com/Wieku/danser-go) (Wieku), and taiko, catch and mania with TSG Lazer.
 - **MySQL, Redis, Docker and nginx** underneath, on one server at home.
 
 The projects it is built on have their own authors: [bancho.py](https://github.com/osuAkatsuki/bancho.py) (cmyui and osu!Akatsuki), [bancho.py-ex and Shiina-Web](https://github.com/osu-NoLimits) (osu!NoLimits) and [osu!](https://github.com/ppy/osu) (ppy).

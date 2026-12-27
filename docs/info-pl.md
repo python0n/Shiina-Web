@@ -93,7 +93,7 @@ Przez następny rok z postawionego w święta serwera zrobiło się coś dużo w
 - **Maj i czerwiec 2026** - koniec CGNAT. Serwer dostał własne publiczne IP i certyfikat, a obsługa klienta turniejowego otworzyła drogę do turniejów na taksiegra.
 - **Październik 2026** - [strona statusu](https://taksiegra.ovh/status/), regulamin, dokumentacja API, reworki pp i duże porządki w wynikach, mapach i kontach.
 - **Listopad 2026** - [kalkulator pp](/pp), [czat na stronie](/chat), szyfrowany IRC, powiadomienia, reset hasła przez e-mail i pełny przegląd bezpieczeństwa. Padł też dysk systemowy: serwer przez chwilę działał z zapasowego, a potem przeniósł się na nowy SSD bez utraty danych. [Analizator powtórek](/analyzer) nauczył się wszystkich czterech trybów i dostał odtwarzacz w przeglądarce oraz wskazówki anticheatu dla obsługi.
-- **Grudzień 2026** - TSG Lazer.
+- **Grudzień 2026** - TSG Lazer, a w nim wspólne multi ze stable, [training center](/training-center) i pojedynki [TSG!tilt](/docs/tilt). Do tego [filmy z replayów](/videos) i sezony w TSG!cheat i TSG!tilt.
 
 ## TSG Lazer
 
@@ -116,7 +116,7 @@ Najwięcej pracy poszło w szczegóły:
 - **TSG Lazer** (C#) - klient na bazie osu!lazer.
 - **pp-lab** - kalkulator pp i reworki.
 - **osz2-service** - obsługa map wysyłanych z edytora.
-- **Bot na Discorda**, strona statusu i codzienne kopie zapasowe. Bot robi też filmy z replayów, nagrywa je [danser](https://github.com/Wieku/danser-go) (Wieku).
+- **Bot na Discorda**, strona statusu i codzienne kopie zapasowe. Bot i strona robią też filmy z replayów: osu! nagrywa [danser](https://github.com/Wieku/danser-go) (Wieku), a taiko, catcha i manię TSG Lazer.
 - **MySQL, Redis, Docker i nginx** pod spodem, na jednym serwerze w domu.
 
 Projekty, na których to stoi, mają swoich autorów: [bancho.py](https://github.com/osuAkatsuki/bancho.py) (cmyui i osu!Akatsuki), [bancho.py-ex i Shiina-Web](https://github.com/osu-NoLimits) (osu!NoLimits) i [osu!](https://github.com/ppy/osu) (ppy).
