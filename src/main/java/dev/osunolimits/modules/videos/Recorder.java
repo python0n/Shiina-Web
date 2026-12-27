@@ -178,11 +178,29 @@ public class Recorder {
     /**
      * Puts a replay into the queue. When the play is on the server, the video gets its exact score
      * and, if the player wants one, the leaderboard of the map.
+     *
+     * @return where its page is under /videos/. When the same play has been recorded already, it is the page
+     *         of that video, which asks whether to record it again.
      */
     public static String record(MySQL mysql, int userId, byte[] replay) throws Exception {
-        JsonObject peek = object(call("POST", "/peek", Map.of(), RequestBody.create(replay, BYTES)));
+        JsonObject peek = object(call("POST", "/peek", Map.of("user", person(userId)), RequestBody.create(replay, BYTES)));
         Map<String, Object> data = new LinkedHashMap<>();
         data.put("user", person(userId));
+        if (peek.has("nagrany") && peek.get("nagrany").isJsonObject()) {
+            JsonObject recorded = peek.getAsJsonObject("nagrany");
+            String id = recorded.get("id").getAsString();
+            boolean mine = recorded.get("moj").getAsBoolean();
+            boolean ready = "gotowe".equals(recorded.get("stan").getAsString());
+            if (ready && recorded.get("ponow").getAsBoolean()) {
+                return id + "?recorded=1";
+            }
+            if (!ready && mine) {
+                return id;
+            }
+            if (mine) {
+                data.put("replace", id);  // from before replays were kept, so it cannot be done from its page
+            }
+        }
         long scoreId = peek.get("id_wyniku").getAsLong();
         if (scoreId > 0) {
             JsonArray hits = peek.getAsJsonArray("trafienia");
@@ -201,6 +219,12 @@ public class Recorder {
                 .addFormDataPart("replay", "replay.osr", RequestBody.create(replay, BYTES))
                 .addFormDataPart("data", GSON.toJson(data)).build()));
         return job.get("id").getAsString();
+    }
+
+    /** The same play once more, with the settings the player has now. Their old video goes away when the new one is ready. */
+    public static String again(String id, int userId) throws RecorderException {
+        JsonObject job = object(call("POST", "/renders/" + id + "/again", Map.of(), json(Map.of("user", person(userId)))));
+        return job == null ? null : job.get("id").getAsString();
     }
 
     private static List<Map<String, Object>> leaderboard(MySQL mysql, String md5, int mode, int without) throws Exception {

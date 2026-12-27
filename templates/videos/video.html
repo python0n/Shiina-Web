@@ -1,5 +1,7 @@
 <#include "/assets/base.html">
 <div class="container mb-4">
+  <#if error??><div class="alert alert-danger">${msg(error)}</div></#if>
+  <#if recorded><div class="alert alert-info">${t["videos.recorded"]}<#if canRepeat> ${t["videos.recorded_again"]} ${t[mine?then("videos.again_mine", "videos.again_other")]}</#if></div></#if>
   <div class="card shiina-video-page">
     <#if ready>
     <video controls preload="metadata" playsinline <#if v.okladka??>poster="${v.okladka}"</#if> src="${v.url}"></video>
@@ -28,6 +30,11 @@
         </#if>
         <#if v.id_wyniku?? && v.id_wyniku gt 0 && playerId??><a class="btn btn-secondary" href="/scores/${v.id_wyniku?c}">${t["videos.score"]}</a></#if>
         <#if mapId??><a class="btn btn-secondary" href="/b/${mapId?c}">${t["videos.map"]}</a></#if>
+        <#if canRepeat>
+        <form data-turbo="false" method="post" action="/videos/${v.id}/again"<#if !recorded> onsubmit="return confirm(this.dataset.ask)" data-ask="${t["videos.again_ask"]}"</#if>>
+          <button class="btn btn-secondary" type="submit"><i class="fa-solid fa-rotate-right me-2"></i>${t["videos.again"]}</button>
+        </form>
+        </#if>
         <#if mine && ready>
         <form data-turbo="false" method="post" action="/videos/${v.id}/show">
           <input type="hidden" name="public" value="${v.publiczny?then("0", "1")}">

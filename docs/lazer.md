@@ -75,7 +75,9 @@ Only you can see your numbers, also [on the website](/training-center).
 
 Any replay can become a video, in osu!, taiko, catch and mania: with the button next to a score, by sending an .osr on the [Videos](/videos) page, or with the Discord bot (`=render` records your last play). Videos stay for 30 days.
 
-To make them look like your game, choose **Use this look in replay videos** in the settings of TSG Lazer, in the Skin section. It sends your skin and settings such as dim, volume and cursor. After changes in the game press it again. Everything can also be set on the website, in the [settings of videos](/videos/settings), and you can add a skin there as an .osk file without TSG Lazer.
+To make them look like your game, choose **Use this look in replay videos** in the settings of TSG Lazer, in the Skin section. It sends your skin and settings such as dim, volume and cursor. After changes in the game press it again. Everything can also be set on the website, in the [settings of videos](/videos/settings), and you can add a skin there as an .osk file without TSG Lazer. The bot uses the same skin and settings only when your Discord is linked to your TSG account.
+
+When a play has been recorded already, you are asked whether you want that video or a new one, for example after changing the settings.
 
 ## TSG!tilt
 

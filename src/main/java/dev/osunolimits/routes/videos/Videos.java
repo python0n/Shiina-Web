@@ -236,6 +236,10 @@ public abstract class Videos extends Shiina {
             shiina.data.put("ready", ready);
             shiina.data.put("mine", mine(shiina, video));
             shiina.data.put("canDelete", mine(shiina, video) || staff(shiina));
+            boolean recorded = ready && req.queryParams("recorded") != null;
+            shiina.data.put("recorded", recorded);
+            shiina.data.put("canRepeat", ready && shiina.loggedIn && Boolean.TRUE.equals(v.get("ponow")) && (recorded || mine(shiina, video)));
+            shiina.data.put("error", req.queryParams("error"));
             SEOBuilder seo = new SEOBuilder(v.get("nick") + " - " + v.getOrDefault("tytul", "replay"),
                     v.getOrDefault("artysta", "") + " - " + v.getOrDefault("tytul", "") + " [" + v.getOrDefault("trudnosc", "") + "] +" + v.get("mody"),
                     String.valueOf(v.getOrDefault("okladka", "")));
@@ -379,6 +383,22 @@ public abstract class Videos extends Shiina {
                 replay = answer.body().bytes();
             }
             return redirect(res, shiina, PATH + "/" + Recorder.record(shiina.mysql, shiina.user.id, replay));
+        }
+    }
+
+    public static class Again extends Change {
+        @Override
+        Object show(ShiinaRequest shiina, Request req, Response res) throws Exception {
+            String id = req.params("id");
+            JsonObject video = Recorder.video(id);
+            if (video == null || (!mine(shiina, video) && !staff(shiina) && !hidden(shiina.mysql, List.of(video)).isEmpty())) {
+                return notFound(res, shiina);
+            }
+            try {
+                return redirect(res, shiina, PATH + "/" + Recorder.again(id, shiina.user.id));
+            } catch (RecorderException e) {
+                return back(res, shiina, PATH + "/" + id, e.getMessage());
+            }
         }
     }
 

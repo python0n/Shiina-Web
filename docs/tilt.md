@@ -58,14 +58,12 @@ You get a card after each map, and after strong maps the better ones come more o
 
 ## Silly rules
 
-Every second round the boss makes up a new rule: they choose one of two drawn for them. The challenger can agree or pay to have it swapped for another one. A rule lasts for one round.
+Every second round the boss makes up a new rule (against tsgsama it is always her, otherwise one of you, drawn at the start): they choose one of two drawn for them. The challenger can agree or pay to have it swapped for another one. A rule lasts for one round.
 
 | Rule | What it changes |
 |---|---|
 | Double | The power of every map counts twice, and so do tokens |
-| Lights out | Everything is with Flashlight |
-| Backwards | The more you miss, the less tilt, but you have to survive the map |
-| Exactly 3 misses | Three misses are perfect, each one more or less is 2 tilt |
+| Fast forward | Every map is played at 1.2x speed |
 | Breather | One of the maps takes tilt away |
 | No mercy | Only maps with power 5 and more |
 | Card tax | Every card costs a token |
@@ -74,7 +72,7 @@ Every second round the boss makes up a new rule: they choose one of two drawn fo
 | Last call | The boss loses only when 5 over the limit |
 | Brain lag | The challenger needs 10 more tilt for every card |
 | Shaky hands | One card of the challenger is gone, and in this round each map gives them 2 more tilt |
-| I like it hard | The power of a map calms the boss down instead |
+| I like it hard | The power of a map takes tilt off the boss instead of adding it, only the boss's own misses add tilt |
 | Coward tax | When the challenger doesn't take a stronger map than the boss, their limit falls by 4 |
 | All or nothing | Only breathers and walls |
 

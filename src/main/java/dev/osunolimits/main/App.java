@@ -302,6 +302,7 @@ shiinaDocs.initializeDocs();
         WebServer.post("/videos/skins/delete", new Videos.RemoveSkin());
         WebServer.post("/videos/:id/show", new Videos.Show());
         WebServer.post("/videos/:id/delete", new Videos.Delete());
+        WebServer.post("/videos/:id/again", new Videos.Again());
 
         WebServer.get("/replays", new ReplayList());
         WebServer.post("/replays/submit", new HandleReplaySubmit());

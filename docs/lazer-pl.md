@@ -75,7 +75,9 @@ Swoje liczby widzisz tylko Ty, także [na stronie](/training-center).
 
 Z każdego replaya można zrobić film, w osu!, taiko, catchu i manii: przyciskiem przy wyniku, wrzucając .osr na stronie [Filmy](/videos) albo przez bota na Discordzie (`=render` nagrywa Twój ostatni wynik). Filmy zostają 30 dni.
 
-Żeby wyglądały jak Twoja gra, wybierz **Użyj tego wyglądu w filmach z replayów** w ustawieniach TSG Lazer, w sekcji Skórka. Wysyła to Twój skin i ustawienia, takie jak przyciemnienie, głośność i kursor. Po zmianach w grze naciśnij go jeszcze raz. Wszystko możesz też ustawić na stronie, w [ustawieniach filmów](/videos/settings), a skin dodać tam jako plik .osk, także bez TSG Lazer.
+Żeby wyglądały jak Twoja gra, wybierz **Użyj tego wyglądu w filmach z replayów** w ustawieniach TSG Lazer, w sekcji Skórka. Wysyła to Twój skin i ustawienia, takie jak przyciemnienie, głośność i kursor. Po zmianach w grze naciśnij go jeszcze raz. Wszystko możesz też ustawić na stronie, w [ustawieniach filmów](/videos/settings), a skin dodać tam jako plik .osk, także bez TSG Lazer. Bot używa tego samego skina i ustawień tylko wtedy, gdy masz połączonego Discorda z kontem TSG.
+
+Gdy ta gra jest już nagrana, dostaniesz pytanie, czy chcesz tamten film, czy nowy, na przykład po zmianie ustawień.
 
 ## TSG!tilt
 

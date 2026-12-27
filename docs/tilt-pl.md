@@ -58,14 +58,12 @@ Po każdej mapie dostajesz kartę, po mocnych mapach częściej te lepsze. Na r�
 
 ## Głupie zasady
 
-Co drugą rundę boss wymyśla nową zasadę: wybiera jedną z dwóch, które mu się wylosują. Wyzywający może się zgodzić albo zapłacić za wymianę na inną. Zasada działa przez jedną rundę.
+Co drugą rundę boss (z tsgsamą zawsze ona, a między graczami ktoś z Was, wylosowany na początku) wymyśla nową zasadę: wybiera jedną z dwóch, które mu się wylosują. Wyzywający może się zgodzić albo zapłacić za wymianę na inną. Zasada działa przez jedną rundę.
 
 | Zasada | Co zmienia |
 |---|---|
 | Podwójnie | Moc każdej mapy liczy się dwa razy, żetony też |
-| Po ciemku | Wszystko jest z Flashlight |
-| Na odwrót | Im więcej missów, tym mniej tiltu, ale mapę trzeba przeżyć |
-| Dokładnie 3 missy | Trzy missy to ideał, każdy ponad albo poniżej to 2 tiltu |
+| Na przyspieszeniu | Każdą mapę gra się w tempie 1.2x |
 | Oddech | Jedna z map zabiera tilt |
 | Bez litości | Tylko mapy o mocy 5 i więcej |
 | Podatek od kart | Każda karta kosztuje żeton |
@@ -74,7 +72,7 @@ Co drugą rundę boss wymyśla nową zasadę: wybiera jedną z dwóch, które mu
 | Ostatnia kolejka | Boss przegrywa dopiero 5 ponad limitem |
 | Lag mózgu | Wyzywający potrzebuje do każdej karty o 10 tiltu więcej |
 | Trzęsące się ręce | Jedna karta wyzywającego przepada, a w tej rundzie każda mapa daje mu o 2 tiltu więcej |
-| Lubię trudne | Moc mapy uspokaja bossa, zamiast go tiltować |
+| Lubię trudne | Moc mapy zabiera bossowi tilt, zamiast go dodawać, tilt dodają mu tylko jego własne missy |
 | Podatek od tchórzy | Jeśli wyzywający nie weźmie mocniejszej mapy niż boss, jego limit spada o 4 |
 | Wszystko albo nic | Same oddechy i ściany |
 

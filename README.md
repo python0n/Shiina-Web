@@ -55,6 +55,7 @@ still applies. This page lists what the fork changes and the extra settings it n
 - `/videos/settings`: resolution, sounds, background, cursor, counters and more, with a skin of your own. A player of
   [TSG Lazer](https://github.com/python0n/osu) can send the skin and settings of the game with one button instead.
   The same settings are used by the Discord bot, when the accounts are linked.
+- A play which has been recorded already is not recorded again without asking. The owner can do it with new settings, which replaces the old video.
 - Links to videos can be watched right on Discord. A video can be taken off the list or deleted by its owner.
 - The website only talks to the recorder, which is a service of its own and is not a part of this repository.
   Without its address the pages say that videos are off.
