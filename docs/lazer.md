@@ -71,6 +71,12 @@ Choose Play in the menu, then Training center. The game counts from your replays
 
 Only you can see your numbers, also [on the website](/training-center).
 
+## Videos of replays
+
+Any replay can become a video, in osu!, taiko, catch and mania: with the button next to a score, by sending an .osr on the [Videos](/videos) page, or with the Discord bot (`=render` records your last play). Videos stay for 30 days.
+
+To make them look like your game, choose **Use this look in replay videos** in the settings of TSG Lazer, in the Skin section. It sends your skin and settings such as dim, volume and cursor. After changes in the game press it again. Everything can also be set on the website, in the [settings of videos](/videos/settings), and you can add a skin there as an .osk file without TSG Lazer.
+
 ## TSG!tilt
 
 A duel over three covered maps, with a player or with tsgsama. Whoever loses their temper first, loses. The rules, cards and ghosts are described [here](/docs/tilt).
@@ -105,6 +111,7 @@ pp is counted as if there were no cheats. These scores have [rankings](/leaderbo
 Errors of the game are sent by themselves and reach the admin. [Privacy](/docs/privacy#what-the-server-stores) says what exactly is in a report. If you want to add something, message Python- or write to **python@taksiegra.ovh**.
 
 - **A score was not saved**: the reason is in a notification in the game. Most often the map on your disk is another version than the one on the server: download it again.
+- **Linux: Wayland or XWayland** - the settings say it, in Graphics, under the renderer. XWayland can add latency. To run the game directly on Wayland, start it with `SDL_VIDEO_DRIVER=wayland`.
 - **"Incorrect credentials"**: use your taksiegra account, not the one from official osu!.
 
 ---

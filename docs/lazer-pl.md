@@ -71,6 +71,12 @@ W menu wybierz Play, potem Training center. Gra liczy z powtórek, jak trafiasz 
 
 Swoje liczby widzisz tylko Ty, także [na stronie](/training-center).
 
+## Filmy z replayów
+
+Z każdego replaya można zrobić film, w osu!, taiko, catchu i manii: przyciskiem przy wyniku, wrzucając .osr na stronie [Filmy](/videos) albo przez bota na Discordzie (`=render` nagrywa Twój ostatni wynik). Filmy zostają 30 dni.
+
+Żeby wyglądały jak Twoja gra, wybierz **Użyj tego wyglądu w filmach z replayów** w ustawieniach TSG Lazer, w sekcji Skórka. Wysyła to Twój skin i ustawienia, takie jak przyciemnienie, głośność i kursor. Po zmianach w grze naciśnij go jeszcze raz. Wszystko możesz też ustawić na stronie, w [ustawieniach filmów](/videos/settings), a skin dodać tam jako plik .osk, także bez TSG Lazer.
+
 ## TSG!tilt
 
 Pojedynek na trzy zakryte mapy, z graczem albo z tsgsamą. Kto pierwszy straci nerwy, ten przegrywa. Zasady, karty i duszki są opisane [tutaj](/docs/tilt).
@@ -105,6 +111,7 @@ pp liczy się tak, jakby cheatów nie było. Takie wyniki mają osobne [rankingi
 Błędy gry wysyłają się same i trafiają do admina. Co dokładnie jest w raporcie, opisuje [Prywatność](/docs/privacy#co-serwer-przechowuje). Jeśli chcesz coś dodać, napisz do Python- albo na **python@taksiegra.ovh**.
 
 - **Wynik się nie zapisał** - powód widać w powiadomieniu w grze. Najczęściej mapa na dysku jest inną wersją niż ta na serwerze: pobierz ją jeszcze raz.
+- **Linux: Wayland czy XWayland** - widać to w ustawieniach grafiki, pod rendererem. XWayland może dodawać opóźnienie. Żeby gra działała bezpośrednio na Waylandzie, uruchom ją z `SDL_VIDEO_DRIVER=wayland`.
 - **„Incorrect credentials”** - użyj konta taksiegra, nie konta z oficjalnego osu!.
 
 ---

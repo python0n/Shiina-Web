@@ -23,6 +23,7 @@ still applies. This page lists what the fork changes and the extra settings it n
 - IRC key shown on the account settings page, created when missing.
 - Active sessions list in the settings, with logging out of single sessions. The page only gets a hash
   of each session, never the session token.
+- Discord linked with one click: the bot gives a link, the player confirms it here.
 - Password reset by e-mail (sent through the Brevo API): one-time links that expire after 30 minutes and
   are stored only as hashes. After a reset every other session is logged out, also in the game, on IRC
   and in the website chat (through bancho), and the IRC key is replaced.
@@ -48,6 +49,16 @@ still applies. This page lists what the fork changes and the extra settings it n
   downloaded once from the mirror and only the audio and background are kept (`data/analyzer-media`,
   the last 300 sets).
 
+### Videos of replays
+- `/videos`: a list of videos recorded from replays, with a search and a tab of your own. A video is made from an uploaded
+  `.osr` or with a button next to a score, in osu!, taiko, catch and mania, and stays for 30 days.
+- `/videos/settings`: resolution, sounds, background, cursor, counters and more, with a skin of your own. A player of
+  [TSG Lazer](https://github.com/python0n/osu) can send the skin and settings of the game with one button instead.
+  The same settings are used by the Discord bot, when the accounts are linked.
+- Links to videos can be watched right on Discord. A video can be taken off the list or deleted by its owner.
+- The website only talks to the recorder, which is a service of its own and is not a part of this repository.
+  Without its address the pages say that videos are off.
+
 ### TSG Lazer
 - TSG!cheat: Cheat and Cheat + Relax next to Relax and AutoPilot on `/leaderboard` and on profiles, for plays with
   the cheats of our lazer client (bancho modes 12 and 16). They are not in the normal modes or the public API.
@@ -56,6 +67,7 @@ still applies. This page lists what the fork changes and the extra settings it n
 - `/ap/lazer`: errors of the client (the same error is one entry with a counter, reopened when it comes back
   in another version) and reports of players and comments.
 - `/ss/<file>`: screenshots uploaded from the game, saved by bancho.
+- The documents describe the client, TSG!tilt and the training center in English and Polish (`docs/`).
 - Everything about TSG Lazer stays hidden from players until `LAZER_PUBLIC=true`.
 
 ### Training center
@@ -165,6 +177,7 @@ still applies. This page lists what the fork changes and the extra settings it n
 | `DISALLOWED_NAMES`, `DISALLOWED_PASSWORDS` | comma separated, checked on registration and nick changes |
 | `LAZER_URL` | address of the lazer gateway, where the list of map tags comes from (default `https://lazer.taksiegra.ovh`) |
 | `LAZER_PUBLIC` | `true` shows the TSG Lazer pages to everybody; otherwise only developers see them |
+| `RENDER_URL`, `RENDER_KEY` | address and key of the service which records videos of replays; empty = off |
 | `CRON_THREADS` | threads for the background jobs (default 3) |
 | `CHAT_WS_URL` | address of bancho's chat WebSocket, e.g. `wss://api.taksiegra.ovh/ws/chat`; empty = `/ws/chat` on the site's own host |
 | `BREVO_API_KEY`, `MAIL_FROM`, `MAIL_FROM_NAME` | sending password reset e-mails through the Brevo API; without them the reset form only says that e-mail reset is unavailable |
