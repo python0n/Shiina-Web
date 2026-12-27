@@ -13,13 +13,14 @@ W grze: **Play**, potem **tilt**. Możesz poszukać przeciwnika albo zagrać z t
 
 ## Jak wygląda runda
 
-1. **Widać moce trzech map**, od 1 (spacerek) do 9 (ściana). Wyzywający bierze je albo prosi o inne. Pierwsza zmiana w rundzie jest darmowa, druga kosztuje żeton, trzecia dwa i tak dalej.
+1. **Widać moce trzech map**, od 1 (spacerek) do 9 (ściana). Wyzywający bierze je albo prosi o inne. Pierwsza zmiana w rundzie jest darmowa, druga kosztuje żeton, trzecia dwa i tak dalej. Obok numeru rundy widać, jak długie są jej mapy: 0:30-1:00, 1:01-2:00, 2:01-3:00 albo 3:01-5:00. Losuje to serwer, osobno na każdą rundę.
 2. **Mapy idą na stół zakryte** i są tasowane. Nikt nie wie, która jest która.
-3. **Wyzywający gra karty**, ile chce, a potem bierze jedną mapę i ją gra. Przeciwnik ogląda na żywo.
+3. **Wyzywający gra karty**, ile chce, a potem bierze jedną mapę.
 4. **Boss robi to samo** z dwiema mapami, które zostały.
-5. Gdy ktoś przebije limit, runda się kończy i ten ktoś przegrywa. Jeśli oboje przebiją limit w tej samej rundzie, jest remis: tilt obu spada i gracie dalej.
+5. **Gracie w tym samym czasie.** Start jest, gdy oboje macie swoje mapy pobrane, najpóźniej po 45 sekundach. Kto skończy pierwszy, czeka albo włącza oglądanie przeciwnika. Z tsgsamą się nie czeka: jej wynik jest, gdy tylko skończysz.
+6. **Oba wyniki pokazują się razem.** Gdy ktoś przebije limit, runda się kończy i ten ktoś przegrywa. Jeśli oboje przebiją limit w tej samej rundzie, jest remis: tilt obu spada i gracie dalej.
 
-Pojedynek to zwykle około 11 krótkich map (od 30 do 75 sekund), razem kilkanaście minut. Kto jest bossem, losuje serwer, a z tsgsamą bossem jest zawsze ona.
+Pojedynek to zwykle około 7 rund, razem jakieś 20 minut. Kto jest bossem, losuje serwer, a z tsgsamą bossem jest zawsze ona.
 
 ## Ile tiltu daje mapa
 
@@ -47,7 +48,7 @@ Po każdej mapie dostajesz kartę, po mocnych mapach częściej te lepsze. Na r�
 | Głęboki wdech | Zabiera 6 / 8 / 10 tiltu, ale twój limit spada o 3 na stałe |
 | Teraz mnie widzisz | Następna mapa przeciwnika jest z Hidden |
 | Małe kółka | Następna mapa przeciwnika jest z Hard Rock. Działa od 14 tiltu |
-| Rzut monetą | Zmienia jedną mapę w oddech albo w ścianę, nikt nie wie w co |
+| Rzut monetą | Zmienia jedną mapę w oddech albo w ścianę, tylko ty widzisz w co |
 | Młotek | Rozbija jedną mapę, a ty w tej rundzie nie grasz |
 | Bis | Z szansą 50% / 65% / 80% przeciwnik gra obie mapy, które zostawisz. Działa od 8 tiltu |
 | Hype | Mnoży moc jednej mapy przez 2 / 2,5 / 3. Działa od 8 tiltu |
@@ -57,7 +58,7 @@ Po każdej mapie dostajesz kartę, po mocnych mapach częściej te lepsze. Na r�
 
 ## Głupie zasady
 
-Co drugą rundę boss wymyśla nową zasadę: wybiera jedną z dwóch, które mu się wylosują. Wyzywający może się zgodzić albo zapłacić za wymianę na inną. Od czwartej rundy działają dwie naraz.
+Co drugą rundę boss wymyśla nową zasadę: wybiera jedną z dwóch, które mu się wylosują. Wyzywający może się zgodzić albo zapłacić za wymianę na inną. Zasada działa przez jedną rundę.
 
 | Zasada | Co zmienia |
 |---|---|
@@ -72,14 +73,14 @@ Co drugą rundę boss wymyśla nową zasadę: wybiera jedną z dwóch, które mu
 | Foch | Boss zabiera ze stołu najłatwiejszą mapę |
 | Ostatnia kolejka | Boss przegrywa dopiero 5 ponad limitem |
 | Lag mózgu | Wyzywający potrzebuje do każdej karty o 10 tiltu więcej |
-| Trzęsące się ręce | Jedna karta wyzywającego przepada, a przez trzy rundy każda mapa daje mu o 2 tiltu więcej |
+| Trzęsące się ręce | Jedna karta wyzywającego przepada, a w tej rundzie każda mapa daje mu o 2 tiltu więcej |
 | Lubię trudne | Moc mapy uspokaja bossa, zamiast go tiltować |
 | Podatek od tchórzy | Jeśli wyzywający nie weźmie mocniejszej mapy niż boss, jego limit spada o 4 |
 | Wszystko albo nic | Same oddechy i ściany |
 
 ## tsgsama i duszki
 
-Pojedynki z tsgsamą mają cztery poziomy. Po trzech wygranych wchodzisz na następny, a jej limit rośnie: 30, 35, 40 i 45.
+Pojedynki z tsgsamą mają cztery poziomy. Po trzech wygranych wchodzisz na następny, a jej limit rośnie: 35, 42, 48 i 54. Ona nie używa kart, ma za to swoje zasady.
 
 Zaczynasz z pięcioma pierwszymi kartami z tabelki. Po każdej wygranej wylatują z niej **duszki zmarnowanych nut** i jednego z trzech możesz zatrzymać na zawsze:
 
@@ -118,6 +119,6 @@ Poniżej zera się nie spada. Z tą samą osobą liczą się 3 pojedynki na dob�
 ## Dobrze wiedzieć
 
 - Na wybór masz od 30 do 60 sekund. Potem serwer wybiera za ciebie, a po trzech takich ruchach z rzędu przegrywasz.
-- Mapy pobierają się same, tobie i temu, kto ogląda.
+- Mapy pobierają się same, także te, które oglądasz.
 - Wyjście od stołu to przegrana.
 - Twój poziom gra bierze z map, które ostatnio zdajesz czysto.

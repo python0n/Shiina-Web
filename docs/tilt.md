@@ -13,13 +13,14 @@ In the game: **Play**, then **tilt**. You can look for an opponent or play with 
 
 ## A round
 
-1. **You see the powers of three maps**, from 1 (a stroll) to 9 (a wall). The challenger takes them or asks for other ones. The first change in a round is free, the second costs a token, the third two and so on.
+1. **You see the powers of three maps**, from 1 (a stroll) to 9 (a wall). The challenger takes them or asks for other ones. The first change in a round is free, the second costs a token, the third two and so on. Next to the number of the round you see how long its maps are: 0:30-1:00, 1:01-2:00, 2:01-3:00 or 3:01-5:00. The server draws it for each round.
 2. **The maps go face down** and are shuffled. Nobody knows which one is which.
-3. **The challenger plays cards**, as many as they like, then takes one map and plays it. The opponent watches live.
+3. **The challenger plays cards**, as many as they like, then takes one map.
 4. **The boss does the same** with the two maps that are left.
-5. When somebody goes over their limit, the round ends and they lose. When both do it in the same round, it is a draw: the tilt of both goes down and you play on.
+5. **You play at the same time.** It starts when both of you have your maps, after 45 seconds at the latest. Whoever is done first waits, or watches the other one. Nobody waits for tsgsama: her result is there as soon as you are done.
+6. **Both results are shown together.** When somebody goes over their limit, they lose. When both do it in the same round, it is a draw: the tilt of both goes down and you play on.
 
-A duel usually takes about 11 short maps (30 to 75 seconds), which is a quarter of an hour. The server draws who is the boss, and in duels with tsgsama it is always her.
+A duel usually takes about 7 rounds, which is around 20 minutes. The server draws who is the boss, and in duels with tsgsama it is always her.
 
 ## How much tilt a map gives
 
@@ -47,7 +48,7 @@ You get a card after each map, and after strong maps the better ones come more o
 | Deep breath | Takes away 6 / 8 / 10 tilt, but your limit falls by 3 for good |
 | Now you see me | The next map of the opponent is with Hidden |
 | Small circles | The next map of the opponent is with Hard Rock. Works from 14 tilt |
-| Coin toss | Turns one map into a breather or into a wall, nobody knows which |
+| Coin toss | Turns one map into a breather or into a wall, only you see which |
 | Smash | Breaks one map and you don't play in this round |
 | Encore | With a 50% / 65% / 80% chance the opponent plays both maps you leave. Works from 8 tilt |
 | Hype | Multiplies the power of one map by 2 / 2.5 / 3. Works from 8 tilt |
@@ -57,7 +58,7 @@ You get a card after each map, and after strong maps the better ones come more o
 
 ## Silly rules
 
-Every second round the boss makes up a new rule: they choose one of two drawn for them. The challenger can agree or pay to have it swapped for another one. From the fourth round two of them work at once.
+Every second round the boss makes up a new rule: they choose one of two drawn for them. The challenger can agree or pay to have it swapped for another one. A rule lasts for one round.
 
 | Rule | What it changes |
 |---|---|
@@ -72,14 +73,14 @@ Every second round the boss makes up a new rule: they choose one of two drawn fo
 | Sulking | The boss takes the easiest map off the table |
 | Last call | The boss loses only when 5 over the limit |
 | Brain lag | The challenger needs 10 more tilt for every card |
-| Shaky hands | One card of the challenger is gone, and for three rounds each map gives them 2 more tilt |
+| Shaky hands | One card of the challenger is gone, and in this round each map gives them 2 more tilt |
 | I like it hard | The power of a map calms the boss down instead |
 | Coward tax | When the challenger doesn't take a stronger map than the boss, their limit falls by 4 |
 | All or nothing | Only breathers and walls |
 
 ## tsgsama and the ghosts
 
-Duels with tsgsama have four levels. Three wins take you to the next one, and her limit grows: 30, 35, 40 and 45.
+Duels with tsgsama have four levels. Three wins take you to the next one, and her limit grows: 35, 42, 48 and 54. She does not use cards, she has her rules instead.
 
 You start with the first five cards of the table. After each win **ghosts of wasted notes** fly out of her, and you can keep one of three for good:
 
@@ -118,6 +119,6 @@ They never fall below zero. With the same person 3 duels count in 24 hours, with
 ## Good to know
 
 - You have 30 to 60 seconds for a choice. After that the server chooses for you, and after three such moves in a row you lose.
-- Maps are downloaded by themselves, for you and for the one who watches.
+- Maps are downloaded by themselves, also those you watch.
 - Leaving the table means losing.
 - Your level comes from the maps you have been passing cleanly.
