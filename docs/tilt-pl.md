@@ -116,7 +116,7 @@ Poniżej zera się nie spada. Z tą samą osobą liczą się 3 pojedynki na dob�
 
 ## Sezony
 
-Sezon trwa trzy miesiące i zaczyna się razem z kwartałem: 1 stycznia, 1 kwietnia, 1 lipca i 1 października. Wtedy nerwy, wygrane z tsgsamą, jej poziomy i duszki zaczynają się od nowa u wszystkich. Poprzednie sezony, z miejscami i tytułami, zostają na [stronie sezonów](/seasons/tilt) i na profilach. Sezon 0 to wszystko sprzed 27 grudnia 2026.
+Sezon trwa trzy miesiące i zaczyna się razem z kwartałem: 1 stycznia, 1 kwietnia, 1 lipca i 1 października. Wtedy nerwy, wygrane z tsgsamą, jej poziomy i duszki zaczynają się od nowa u wszystkich. Poprzednie sezony, z miejscami i tytułami, zostają na [stronie sezonów](/seasons/tilt) i na profilach. Sezon 0 to wszystko do 27 grudnia 2026.
 
 ## Dobrze wiedzieć
 

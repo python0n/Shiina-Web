@@ -116,7 +116,7 @@ They never fall below zero. With the same person 3 duels count in 24 hours, with
 
 ## Seasons
 
-A season lasts three months and begins with a quarter: 1 January, 1 April, 1 July and 1 October. Then nerves, wins with tsgsama, her levels and ghosts start again for everybody. The past ones, with places and titles, stay on [the page of seasons](/seasons/tilt) and on profiles. Season 0 is everything from before 27 December 2026.
+A season lasts three months and begins with a quarter: 1 January, 1 April, 1 July and 1 October. Then nerves, wins with tsgsama, her levels and ghosts start again for everybody. The past ones, with places and titles, stay on [the page of seasons](/seasons/tilt) and on profiles. Season 0 is everything until 27 December 2026.
 
 ## Good to know
 
